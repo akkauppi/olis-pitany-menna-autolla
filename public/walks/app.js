@@ -1,0 +1,902 @@
+import { lang, t, bindLanguageSwitch } from '../atlas/i18n.js';
+import { installAreaPicker, loadGeography, appURL, areaId } from '../atlas/area-picker.js';
+import { prepare, cohort } from '../atlas/model.js';
+import { project, unproject, extent, geographicBox, footprintArea, inside } from '../atlas/spatial.js';
+import { makeServiceScorer, homeScore, measuredWalk, walkCredit } from '../atlas/service-score.js';
+import { readSource } from '../atlas/source-requests.js';
+import { parseServices } from '../atlas/walk-source.js';
+import { studyServices, serviceGroups, groupStations } from '../atlas/service-catalogue.js';
+import { makeColourScale, residentialScale } from './colour-scale.js';
+import { colourKey, displayScore, scoreReading, showRating } from './colour-key.js';
+import { scoreMap } from './map.js';
+import { setupJobs } from './jobs.js';
+
+import {
+  $,
+  fmt,
+  labels,
+  cats,
+  options,
+  reading,
+  getSaved,
+  putSaved,
+  download,
+  tableHeader,
+  rowInto,
+  settings,
+  proMode,
+  profileControls,
+  readingLink,
+  destinationName,
+  destinationCell
+} from './controls.js';
+import { routeOverlay, routeStyle, routeCategory } from './routes.js';
+import { cityRoutes } from '../atlas/workplaces.js';
+const cityView = !areaId() && new URL(location.href).searchParams.get('view') !== 'reference';
+
+let picker;
+function copy() {
+  document.documentElement.lang = lang;
+  const headline = t('Should’ve taken the car?', 'Olis pitäny mennä autolla?');
+  document.title = headline + ' · ' + t('Espoo on foot', 'Espoo jalan');
+  document.querySelector('meta[name="description"]').content = t(
+    'Measure access to services, homes and workplaces on the Espoo walking network.',
+    'Mittaa kotien, palvelujen ja työpaikkojen saavutettavuutta Espoon kävelyverkossa.'
+  );
+  $('brand').ariaLabel = t('Espoo on foot', 'Espoo jalan');
+  $('headline').textContent = headline;
+  $('options-label').textContent = t('Map settings', 'Kartan valinnat');
+  const compactLayout = matchMedia('(max-width: 760px), (max-width: 900px) and (min-height: 501px)');
+  const mapOptions = $('map-options');
+  let mobileOpen = false;
+  const syncLayout = () => {
+    mapOptions.open = !compactLayout.matches || mobileOpen || mapOptions.contains(document.activeElement);
+  };
+  syncLayout();
+  compactLayout.addEventListener('change', syncLayout);
+  mapOptions.addEventListener('toggle', () => {
+    if (compactLayout.matches) mobileOpen = mapOptions.open;
+  });
+  $('method').ariaLabel = $('method-label').textContent = t('Methods', 'Menetelmät');
+  $('views').ariaLabel = t('Map view', 'Karttanäkymä');
+  $('area-button').textContent = t('Define study area', 'Rajaa tutkimusalue');
+  bindLanguageSwitch($('language'));
+  if (proMode) {
+    $('area-button').hidden = false;
+    picker = installAreaPicker($('area-button'), { scoring: true });
+  }
+  const scopeUrl = appURL('./');
+  scopeUrl.searchParams.delete('area');
+  $('scope-link').hidden = cityView && !proMode;
+  if (cityView) scopeUrl.searchParams.set('view', 'reference');
+  $('scope-link').href = scopeUrl;
+  $('scope-link').textContent = cityView
+    ? t('Tapiola–Otaniemi reference study', 'Tapiola–Otaniemen vertailualue')
+    : t('← All of Espoo', '← Koko Espoo');
+  const entries = {
+    subtitle: t('An Espoo hypothesis, tested one building at a time.', 'Espoolainen hypoteesi, testattuna rakennus kerrallaan'),
+    'homes-mode': t('Homes', 'Asuminen'),
+    'sites-mode': t('Business locations', 'Liikepaikat'),
+    'limit-label': t('Service walking limit', 'Palvelumatkan raja'),
+    'profile-label': t('Living situation', 'Elämäntilanne'),
+    'settings-label': t('Adjust scoring', 'Muokkaa pisteytystä'),
+    'rule-label': t('How distance earns points', 'Etäisyyden pisteytys'),
+    'home-list-label': t('Inspect a residential building', 'Tarkastele asuinrakennusta'),
+    'drop-home': t('Test a point on the map', 'Testaa karttapistettä'),
+    'category-label': t('Locations to compare', 'Vertailtavat kohteet'),
+    'site-label': t('Inspect location', 'Tarkastele kohdetta'),
+    'name-label': t('Name for a new point', 'Uuden pisteen nimi'),
+    'drop-site': t('Place a new point', 'Lisää piste kartalle'),
+    'home-title': t('From this doorstep', 'Tältä kotiovelta'),
+    'rank-title': t('Locations ranked by apartment reach', 'Kohteet saavutettavien asuntojen mukaan'),
+    'rank-description': t(
+      'Reach counts the apartment weights at buildings that can walk to each point. Extra reach counts units it would add to your selected set.',
+      'Saavutettavuus kertoo, kuinka monesta asunnosta kohteeseen voi kävellä. Lisähyöty laskee asunnot, jotka kohde lisäisi valitun joukon piiriin.'
+    ),
+    'source-label': t('STUDY DATA', 'TUTKIMUSAINEISTO'),
+    'refresh-services': t('Refresh day care from OSM', 'Päivitä päiväkodit OSM:stä'),
+    'export-score': t('Export scores ↓', 'Lataa pisteet ↓'),
+    's-fit': t('Fit map', 'Koko kartta')
+  };
+  for (const [id, v] of Object.entries(entries)) $(id).textContent = v;
+  for (const id of ['drop-home', 'drop-site']) {
+    $(id).addEventListener('click', () => {
+      if (compactLayout.matches) {
+        mapOptions.open = false;
+        $('score-map').querySelector('canvas')?.focus();
+      }
+    });
+  }
+  $('open-jobs').textContent = t('Add a workplace', 'Lisää työpaikka');
+  $('open-jobs').onclick = () => {
+    $('jobs').open = true;
+    $('jobs').scrollIntoView({ block: 'start' });
+  };
+  $('score-load').textContent = cityView
+    ? t('Loading the Espoo map…', 'Ladataan Espoon karttaa…')
+    : t('Reading the walking network…', 'Luetaan kävelyverkkoa…');
+  $('reading-link').onclick = () => {
+    if ($('reading-link').hash === '#building-inspector') $('building-inspector').open = true;
+  };
+  $('method').onclick = () => $('score-method').showModal();
+  $('method-close').onclick = () => $('score-method').close();
+  $('s-plus').ariaLabel = t('Zoom in', 'Lähennä');
+  $('s-minus').ariaLabel = t('Zoom out', 'Loitonna');
+  $('method-close').ariaLabel = t('Close', 'Sulje');
+  $('method-copy').innerHTML =
+    `<h2>${t('What the scores measure', 'Mitä pisteet mittaavat')}</h2><h3>${t('Home score · 0 to 100', 'Kodin pisteet · 0–100')}</h3><p>${t('For each category, use the shortest directed walk to a mapped service. Gradual scoring halves the credit for each target distance walked. With a 500 m target, 500 m earns half credit and 1 km earns a quarter. A home without any measured route has no estimate. Pro mode also offers full credit within a strict limit or a linear decrease to zero at the limit. Take the weighted mean across categories and optional workplaces. An active category with no reachable mapped service earns zero. Zero-weight categories are ignored.', 'Kullekin palvelulajille etsitään lyhin käveltävä reitti verkossa. Liukuvassa pisteytyksessä pisteet puolittuvat jokaista tavoitematkaa kohti. Kun tavoite on 500 m, puolen kilometrin kävelyllä saa puolet pisteistä ja kilometrin kävelyllä neljänneksen. Jos yhtään reittiä ei voida mitata, rakennukselle ei anneta arviota. Tutkimustilassa voi valita myös tiukan matkarajan tai lineaarisen pisteytyksen, jossa pisteet laskevat matkarajalla nollaan. Kokonaispisteet ovat palvelujen ja valinnaisten työpaikkojen painotettu keskiarvo. Jos painotetulle palvelulle ei löydy reittiä, sen pisteet ovat nolla. Nollapaino jättää palvelun laskennan ulkopuolelle.')}</p><p>${t('The editable profiles illustrate preferences. Groceries, pharmacies, libraries, school campuses and rail stops use a reviewed Espoo catalogue. A bus-stop point measures proximity. Timetable frequency, opening hours, gradients and step-free access need additional data.', 'Muokattavat profiilit kuvaavat esimerkkimieltymyksiä. Ruokakaupat, apteekit, kirjastot, koulujen toimipisteet ja raideliikenteen pysäkit perustuvat tarkistettuun Espoon kohdeluetteloon. Pysäkkipiste kuvaa läheisyyttä. Vuoroväli, aukioloajat, mäkisyys ja esteettömyys jäävät mittarin ulkopuolelle.')}</p><p>${t('Primary schools teach some or all of grades 1–6, lower secondary schools teach grades 7–9, and general upper secondary schools offer a lukio programme. A campus can serve several stages. The table shows the campus grade range. The nearest walk measures proximity. School assignment and admissions are determined separately.', 'Ala-asteella opetetaan yhtä tai useampaa vuosiluokkaa 1–6 ja yläasteella vuosiluokkia 7–9. Lukio tarkoittaa lukiokoulutusta. Samassa toimipisteessä voi olla useita kouluasteita. Taulukosta näet toimipisteen vuosiluokat. Lähin kävelyreitti kuvaa etäisyyttä. Koulupaikka määräytyy erikseen.')}</p><p>${t('Public libraries come from the Service Map directory. Walks end at the registered main entrance when available. Bus stops and rail, metro or tram destinations have separate weights. HSL identifies boarding points, and mapped metro entrances give a street-level destination where available.', 'Yleiset kirjastot haetaan Palvelukartasta. Reitti päättyy rekisteröidylle pääovelle, jos sen sijainti on tiedossa. Bussipysäkeillä ja raideliikenteellä on erilliset painot. Nousupaikat perustuvat HSL:n aineistoon. Metroreitti päättyy kartoitettuun sisäänkäyntiin, jos se on tiedossa.')}</p><h3>${t('How destinations were reviewed', 'Miten palvelukohteet tarkistettiin')}</h3><p>${t(
+      'On 27 November 2026 we checked sites inside Espoo against city directories, operators’ branch pages and HSL station information. We started with sites that were the closest walk for the most apartments within 500 m. For each decision we recorded the source, date and reason, including missing sites, duplicates and cases with too little evidence.',
+      'Tarkistimme 27.11.2026 Espoon rajojen sisällä olevia kohteita kaupungin hakemistoista, toimijoiden omilta sivuilta ja HSL:n asematiedoista. Aloitimme kohteista, jotka olivat mahdollisimman monen asunnon lähin palvelu enintään 500 metrin kävelymatkalla. Kirjasimme lähteen, päivämäärän ja perustelun myös silloin, kun kohde puuttui, oli merkitty kahdesti tai tieto jäi epävarmaksi.'
+    )}</p><p>${t(
+      'We checked which grades each campus teaches and who can use each service. Small general grocers qualified. Kiosks, specialist food shops, restricted-access schools and hospital supply pharmacies were excluded from the reviewed list. For rail we grouped entrances and platforms by station and mode. Bus stops come directly from HSL.',
+      'Selvitimme, mitä luokkia kussakin koulun toimipisteessä opetetaan ja kenelle palvelut on tarkoitettu. Myös pienet päivittäistavarakaupat hyväksyttiin. Kioskit, erikoiselintarvikeliikkeet, rajatulle oppilasryhmälle tarkoitetut koulut ja sairaaloiden sisäiset lääkehuoltopisteet jäivät tarkistetun luettelon ulkopuolelle. Raideliikenteen sisäänkäynnit ja laiturit ryhmiteltiin aseman ja liikennemuodon mukaan. Bussipysäkit tulevat suoraan HSL:ltä.'
+    )}</p><p>${t(
+      'The November review identified 82 school campus records, 88 general grocers, 21 public pharmacies, 16 public libraries and 29 rail destinations in Espoo. Two pharmacies were found through directories. An approximate point at a confirmed site was sufficient for the citywide comparison. A station can have several distinct street entrances.',
+      'Marraskuun tarkistuksessa Espoosta hyväksyttiin 82 koulujen toimipistemerkintää, 88 päivittäistavarakauppaa, 21 yleisölle avointa apteekkia, 16 yleistä kirjastoa ja 29 raideliikenteen kohdetta. Kaksi apteekkia löytyi hakemistojen avulla. Kaupunkitason vertailuun riitti vahvistetun toimipisteen likimääräinen sijainti. Samalle asemalle voi johtaa useita erillisiä sisäänkäyntejä.'
+    )}</p><h3>${t('How to read the colours', 'Näin luet värejä')}</h3><p>${t(
+      'The public comparison uses the median service access of scored buildings in Espoo, or the current study. Each building counts once. The scale connects zero, the midpoint and 100 with straight lines. The midpoint earns 50 and uses the median bounded to 25–75, so each access point changes the comparison by at most two points. This is a calibrated access index. The two older pro rules use percentile ranks with ties at their midpoint and zero retained. Missing buildings are excluded. Zooming keeps the same reference. Select Service access to compare profiles and areas on a fixed scale.',
+      'Julkinen vertailu perustuu Espoon tai tutkimusalueen pisteytettyjen rakennusten saavutettavuuden mediaaniin. Jokainen rakennus lasketaan kerran. Asteikko yhdistää nollan, keskikohdan ja sadan suorilla viivoilla. Keskikohta saa 50 pistettä. Se asetetaan mediaaniin, kuitenkin välille 25–75, joten yhden saavutettavuuspisteen ero muuttaa vertailua enintään kaksi pistettä. Tutkimustilan kahdessa vanhemmassa mallissa vertailu kertoo sijoituksen pistejakaumassa. Niissä tasapisteet saavat yhteisen keskisijan ja nolla säilyy nollana. Puuttuvat arviot jätetään vertailusta pois. Vertailualue pysyy samana lähennettäessä. Saavutettavuus-valinta näyttää kiinteän asteikon eri profiilien ja alueiden vertailuun.'
+    )}</p><h3>${t('Business locations', 'Liikepaikat')}</h3><p>${t('Endpoints use the nearest mapped walking vertex. For an otherwise isolated registered home, a mapped local path or an estimated route along connected driveways can supply the first leg to a public street. The walk includes that distance. Count residential building units within the limit, following streets from homes towards the destination. The combined count includes each apartment once. Rankings describe potential walking reach. Demand, competition and sales need separate data.', 'Reitin päät yhdistetään lähimpään kävelyverkon solmuun. Jos asuinrakennus jää erilliselle verkonosalle, kartoitettu polku tai tonttiteitä pitkin arvioitu kulkuyhteys voi yhdistää sen yleiselle kadulle. Alkuosa lasketaan mukaan kävelymatkaan. Asuinrakennusten huoneistot lasketaan mukaan, jos matka kodista kohteeseen alittaa rajan tai on yhtä pitkä. Kohdejoukon kattavuudessa asunto lasketaan vain kerran. Kysyntä, kilpailu ja myynti vaativat omat aineistonsa.')}</p><p>${t('Building interior points and service centres approximate entrances. Missing mapped services and disconnected streets can lower scores. A neighbourhood study counts only the residential origins inside its boundary.', 'Rakennusten sisäpisteet ja palvelukohteiden keskipisteet arvioivat sisäänkäyntien sijaintia. Puuttuvat kohteet ja katkonainen kävelyverkko voivat laskea pisteitä. Tutkimukseen lasketaan vain alueen sisällä olevat asuinrakennukset.')}</p><p><a href="https://www.espoo.fi/fi/paikkatiedon-avoin-data">Espoo · CC BY 4.0</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors · ODbL</a> · <a href="https://hri.fi/data/en/dataset/vaestotietoruudukko">HSY · CC BY 4.0</a> · <a href="https://servicemap.hel.fi">City of Helsinki Service Map · CC BY 4.0</a> · <a href="https://www.hsl.fi/en/hsl/open-data">HSL · CC BY 4.0</a>.</p><p>${t('Locator boundaries and land geometry', 'Paikannuskartan aluerajat ja maa-alueet')}: Espoo, Statistics Finland & HSY (CC BY 4.0). <a href="./vendor/PROJ4-LICENSE.txt">Proj4js · MIT</a> · <a href="./fonts/BARLOW-CONDENSED-LICENSE.txt">Barlow Condensed · OFL</a> · <a href="./fonts/INTER-LICENSE.txt">Inter · OFL</a> · <a href="./fonts/MONO-LICENSE.txt">JetBrains Mono · OFL</a>.</p>`;
+}
+copy();
+
+async function start() {
+  let data = await loadGeography();
+  if (data.cityNodes) {
+    const { loadCityHomes, studyHomeEntries } = await import('./city-data.js');
+    data = studyHomeEntries(data, await loadCityHomes());
+  }
+  const snapId = data.provenance.snapshot,
+    crs = data.provenance.crs;
+  const translatedStudy = data.provenance.study.replace('Finland', t('Finland', 'Suomi'));
+  $('place-title').textContent = translatedStudy.toLocaleUpperCase(lang);
+  const model = cohort(prepare(data), true),
+    scorer = makeServiceScorer(data);
+  const studyBounds = extent(data.cells.flatMap((c) => c.rings[0]));
+  const absolute = (p) => p.map((n, i) => n + data.origin[i]);
+  const relative = (p) => p.map((n, i) => n - data.origin[i]);
+  const saveKey = 'walk-settings-v1/' + snapId;
+  let catchmentKey = '',
+    catchment = [];
+  const catchmentScorer = makeServiceScorer(data);
+  const { state, save } = settings(saveKey);
+  const showKey = colourKey(state, save, render, false);
+  const selection = new Set(state.portfolio);
+  let source = getSaved('walk-services-v2/' + snapId, null),
+    fetching = false,
+    dropped = null,
+    locations = [],
+    amenityBatch = [],
+    residence,
+    business,
+    selectedHome,
+    site,
+    drop = '',
+    movingSite,
+    serviceError = '',
+    jobResult = null,
+    jobPending = false,
+    redraw;
+  const siteNodes = data.sites.map((s) => ({
+    id: 'site-' + s.id,
+    name: t('Candidate ', 'Ehdokas ') + s.id,
+    category: 'candidate',
+    point: data.nodes[s.node],
+    source: 'candidate'
+  }));
+  const labelSite = destinationName;
+  const map = scoreMap($('score-map'), data, {
+    onPick(hit) {
+      if (drop && !inside(hit.point, studyBounds)) {
+        $('map-hint').textContent = t(
+          'Place the point inside the study area.',
+          'Sijoita piste tutkimusalueen sisälle.'
+        );
+        return;
+      }
+      if (drop === 'site' || drop === 'move') {
+        const p = hit.point;
+        const id = drop === 'move' ? movingSite : 'placed-' + crypto.randomUUID();
+        if (drop === 'move') {
+          const item = state.custom.find((s) => s.id === id);
+          if (!item) {
+            drop = '';
+            render();
+            return;
+          }
+          item.point = p;
+          site = id;
+          if ($('site-name').value.trim()) item.name = $('site-name').value.trim();
+          drop = '';
+          save();
+          rebuildLocations();
+          return;
+        }
+        state.custom.push({
+          id,
+          name:
+            $('site-name').value.trim() ||
+            t('Proposed site ', 'Ehdotettu kohde ') + (state.custom.length + 1),
+          point: p,
+          category: 'custom',
+          source: 'manual'
+        });
+        state.filter = 'custom';
+        site = id;
+        drop = '';
+        save();
+        rebuildLocations();
+        return;
+      }
+      if (drop === 'home') {
+        dropped = hit.point;
+        selectedHome = 'point';
+        drop = '';
+        state.homePoint = dropped;
+        save();
+        calculateHomes();
+        jobs.refreshPoint();
+        render();
+        return;
+      }
+      if (state.mode === 'homes' && hit.buildingId && residence.homes.some((b) => b.id === hit.buildingId)) {
+        selectedHome = hit.buildingId;
+        dropped = null;
+        state.homePoint = null;
+        save();
+        jobs.refreshPoint();
+      }
+      if (state.mode === 'sites' && hit.locationId) {
+        site = hit.locationId;
+        if (!filtered().some((l) => l.id === site)) {
+          state.filter = 'all';
+          save();
+        }
+      }
+      render();
+    }
+  });
+  const schedule = () => {
+    if (!redraw)
+      redraw = requestAnimationFrame(() => {
+        redraw = 0;
+        render();
+      });
+  };
+  const overlay = routeOverlay(schedule, (pts) => map.frame(pts));
+  const jobs = setupJobs(data, state, {
+    save,
+    point: () => dropped,
+    onResult: (result, pending) => {
+      jobResult = result;
+      jobPending = pending;
+      schedule();
+    }
+  });
+  const syncProfile = profileControls(state, save, render, schedule);
+  options(
+    $('business-category'),
+    [
+      ['all', t('All compared locations', 'Kaikki vertailukohteet')],
+      ['candidate', t('Model candidate sites', 'Mallin ehdokaspaikat')],
+      ...Object.entries(labels)
+    ],
+    state.filter
+  );
+  $('score-limit').value = state.limit;
+  $('score-limit').onchange = () => {
+    state.limit = +$('score-limit').value;
+    save();
+    calculate();
+    render();
+  };
+  $('drop-home').onclick = () => {
+    drop = drop === 'home' ? '' : 'home';
+    render();
+  };
+  $('drop-site').onclick = () => {
+    drop = drop === 'site' ? '' : 'site';
+    render();
+  };
+  $('homes-mode').onclick = () => {
+    state.mode = 'homes';
+    drop = '';
+    save();
+    render();
+  };
+  $('sites-mode').onclick = () => {
+    state.mode = 'sites';
+    drop = '';
+    save();
+    render();
+  };
+  $('s-minus').onclick = () => map.zoom(0.68);
+  $('s-plus').onclick = () => map.zoom(1.5);
+  $('s-fit').onclick = () => map.fit();
+  $('business-category').onchange = () => {
+    state.filter = $('business-category').value;
+    site = null;
+    save();
+    render();
+  };
+  $('site-list').onchange = () => {
+    site = $('site-list').value;
+    render();
+  };
+  $('home-list').onchange = () => {
+    selectedHome = $('home-list').value;
+    if (selectedHome !== 'point') {
+      const home = model.buildings.find((b) => b.id === selectedHome);
+      if (home) map.focus(home.point);
+      dropped = null;
+      state.homePoint = null;
+      save();
+      jobs.refreshPoint();
+    }
+    render();
+  };
+  $('toggle-site').onclick = () => {
+    if (!site) return;
+    if (selection.has(site)) selection.delete(site);
+    else selection.add(site);
+    state.portfolio = [...selection];
+    save();
+    calculateBusiness();
+    render();
+  };
+  function calculateHomes() {
+    residence = scorer.score(
+      model,
+      amenityBatch,
+      amenityBatch.map((s) => s.id),
+      cats,
+      state.limit,
+      dropped
+    );
+  }
+  function calculateBusiness() {
+    business = scorer.score(model, locations, selection, [], state.limit);
+  }
+  function calculate() {
+    calculateHomes();
+    calculateBusiness();
+  }
+  function rebuildLocations() {
+    const known = (source?.services || []).map((s) => ({
+      ...s,
+      category: ['supermarket', 'convenience'].includes(s.category) ? 'grocery' : s.category,
+      point: relative(project([s.lon, s.lat], crs)),
+      source: s.source || 'osm'
+    }));
+    amenityBatch = state.includeCustom ? known.concat(state.custom) : known;
+    locations = [...groupStations(known, selection), ...siteNodes, ...state.custom];
+    const available = new Set(locations.map((l) => l.id));
+    for (const id of selection) if (!available.has(id)) selection.delete(id);
+    if (selection.size !== state.portfolio.length || state.portfolio.some((id) => !selection.has(id))) {
+      state.portfolio = [...selection];
+      save();
+    }
+    calculate();
+    if (!selectedHome)
+      selectedHome = residence.homes.reduce(
+        (best, b) => (!best || b.units > best.units ? b : best),
+        null
+      )?.id;
+    render();
+  }
+  function filtered() {
+    return business.locations
+      .filter((l) => state.filter === 'all' || serviceGroups(l).includes(state.filter))
+      .sort((a, b) => b.buildingUnits - a.buildingUnits || a.id.localeCompare(b.id));
+  }
+  function score(home, distances) {
+    if (!home || (!source && Object.entries(state.weights).some(([key, w]) => key !== 'custom' && w > 0)))
+      return null;
+    const hasRoute = home.nearest.some(n => measuredWalk(n.distanceMm)) ||
+      state.jobs.some(job => job.weight > 0 && measuredWalk(distances?.[job.id]));
+    if (state.rule === 'smooth' && !hasRoute) return null;
+    let sum = Object.values(state.weights).reduce((n, w) => n + w, 0);
+    let credit = sum * (homeScore(home, state.weights, state.limit, state.rule) || 0);
+    for (const job of state.jobs) {
+      if (!job.weight) continue;
+      if (jobPending || !jobResult || jobResult.jobs.find((j) => j.id === job.id)?.status !== 'snapped')
+        return null;
+      const d = distances?.[job.id];
+      const frac = walkCredit(d, state.workLimit * 1000, state.rule);
+      sum += job.weight;
+      credit += 100 * job.weight * frac;
+    }
+    return sum > 0 ? credit / sum : null;
+  }
+  function areaSummary(homes) {
+    let units = 0,
+      weighted = 0;
+    for (const home of homes) {
+      if (Number.isFinite(home.score) && home.units > 0) {
+        units += home.units;
+        weighted += home.score * home.units;
+      }
+    }
+    return { mean: units ? weighted / units : null, scoredUnits: units, totalUnits: model.total };
+  }
+  const homeName = (h) => h.id + ' · ' + fmt(h.units) + ' ' + t('units', 'huoneistoa');
+  function render() {
+    if (!residence || !business) return;
+    const isHome = state.mode === 'homes';
+    $('homes-mode').setAttribute('aria-pressed', isHome);
+    $('sites-mode').setAttribute('aria-pressed', !isHome);
+    $('home-control').hidden = $('home-reading').hidden = !isHome;
+    $('site-control').hidden = $('site-reading').hidden = isHome;
+    $('map-title').textContent = isHome
+      ? t('Everyday life on foot', 'Arki jalan')
+      : t('Apartments within reach', 'Asunnot kävelyetäisyydellä');
+    syncProfile();
+    $('business-category').value = state.filter;
+    const h = residence.homes.find((h) => h.id === selectedHome) || residence.homes[0];
+    const test = selectedHome === 'point' && dropped && residence.testHome,
+      home = test || h;
+    const homes = residence.homes.map((h) => ({
+      id: h.id,
+      point: h.point,
+      units: h.units,
+      score: score(h, jobResult?.homes.get(h.id))
+    }));
+    const focusScore = test ? score(test, jobResult?.testHome) : homes.find((b) => b.id === h?.id)?.score;
+    const ranked = filtered();
+    if (!ranked.some((l) => l.id === site)) site = ranked[0]?.id;
+    const location = business.locations.find((l) => l.id === site);
+    const scale = isHome
+      ? residentialScale(homes.map(h => h.score), state.colourMode, state.rule)
+      : makeColourScale(ranked.map(site => site.buildingUnits), 'relative', 'count');
+    const rating = isHome ? scoreReading(scale, focusScore, false) : null;
+    readingLink(isHome && home ? 'home-reading' : !isHome && ranked.length ? 'site-reading' : null);
+    const area = areaSummary(homes);
+    $('area-mean').hidden = !isHome;
+    $('area-mean').textContent = rating?.secondary || '';
+    $('area-denominator').hidden = !isHome;
+    $('area-denominator').textContent =
+      t('Average service access', 'Saavutettavuuden keskiarvo') + ' · ' + displayScore(area.mean) +
+      t(' / 100, weighted across ', ' / 100, painotettu asuntomäärillä. Mukana ') +
+      fmt(area.scoredUnits) +
+      ' / ' +
+      fmt(area.totalUnits) +
+      ' ' +
+      t('apartments.', 'asuntoa.');
+    if (isHome) showRating(rating);
+    else $('summary-score').textContent = t('Selected site', 'Valittu kohde') +
+        ' · ' +
+        fmt(location?.buildingUnits || 0) +
+        ' ' +
+        t('units', 'huoneistoa');
+    $('export-score').disabled = jobPending;
+    showKey(scale, !isHome);
+    $('map-hint').textContent = drop
+      ? t('Click the map to set the new point.', 'Aseta uusi piste napsauttamalla karttaa.')
+      : t(
+          'Click to inspect. Drag to pan, scroll to zoom.',
+          'Tarkastele napsauttamalla. Siirrä vetämällä ja lähennä vierittämällä.'
+        );
+    $('drop-home').setAttribute('aria-pressed', drop === 'home');
+    $('drop-site').setAttribute('aria-pressed', drop === 'site');
+    if (state.mode === 'sites' && location) {
+      const key = JSON.stringify([location.id, location.point, state.limit]);
+      if (key !== catchmentKey) {
+        catchmentKey = key;
+        catchment = catchmentScorer
+          .score(model, [location], [location.id], [serviceGroups(location)[0]], state.limit)
+          .homes.filter((h) => h.nearest[0].within)
+          .map((h) => ({ id: h.id, point: h.point, score: 90 }));
+      }
+    }
+    const targets =
+      isHome && home
+        ? home.nearest.flatMap((n) => {
+            const dest = amenityBatch.find((d) => d.id === n.id);
+            return dest && Number.isFinite(n.distanceMm)
+              ? [{ id: n.category, point: dest.point, title: labels[n.category] }]
+              : [];
+          })
+        : [];
+    const jobTargets = state.jobs.map((j) => ({ id: j.id, point: project([j.lon, j.lat]), title: j.name }));
+    const traceOrigin = test ? { point: dropped } : model.buildings.find((b) => b.id === h?.id);
+    const key = isHome && traceOrigin ? JSON.stringify([traceOrigin.point, targets, jobTargets]) : null;
+    overlay.set(key, async () => {
+      const services = scorer
+        .trace(traceOrigin, targets)
+        .map((r) => ({ ...r, ...routeStyle(r.id, r.title, r.distanceMm) }));
+      if (!jobTargets.length) return services;
+      const xy = project(unproject(absolute(traceOrigin.point), crs));
+      const walks = await cityRoutes(xy, jobTargets, traceOrigin.networkEntry);
+      return [
+        ...services,
+        ...walks.map((r, i) => ({
+          ...r,
+          points: r.points.map((p) => relative(project(unproject(p), crs))),
+          ...routeStyle(r.id, jobTargets[i].title, r.distanceMm)
+        }))
+      ];
+    });
+    map.update({
+      colourScale: scale,
+      routes: isHome ? overlay.visible() : [],
+      mode: state.mode,
+      homes: isHome ? homes : location ? catchment : [],
+      locations: (isHome ? [] : ranked).flatMap((l) => (l.accessPoints ?? [l.point]).map((point) => ({
+        ...l, point, coverage: l.buildingUnits, focused: l.id === site
+      }))),
+      inspectedPoint: isHome ? (test ? dropped : h?.point) : location?.point,
+      dropMode: !!drop
+    });
+    if (isHome) {
+      options(
+        $('home-list'),
+        [
+          ...(dropped ? [['point', t('Your test point', 'Oma testipiste')]] : []),
+          ...residence.homes.map((h) => [h.id, homeName(h)])
+        ],
+        test ? 'point' : h?.id
+      );
+      $('home-score').textContent = rating.primary;
+      $('home-description').textContent = home
+        ? (test ? t('Your proposed home.', 'Ehdotettu kotipiste.') : homeName(h)) +
+          ' · ' +
+          t('Nearest mapped destination in each category.', 'Kunkin palvelulajin lähin kartoitettu kohde.')
+        : t(
+            'No residential buildings with positive weights.',
+            'Alueella ei ole asuinrakennuksia, joilla on positiivinen huoneistomäärä.'
+          );
+      if (!test && h) {
+        const b = model.buildings.find((b) => b.id === h.id),
+          area = b.footprintM2 ?? footprintArea(b.rings);
+        const basis = b.weightSource?.startsWith('estimated')
+          ? t('estimated units', 'arvioitua huoneistoa')
+          : t('recorded units', 'kirjattua huoneistoa');
+        $('home-description').textContent =
+          b.id +
+          ' · ' +
+          fmt(b.units) +
+          ' ' +
+          basis +
+          (area === null
+            ? ' · ' + t('point record; footprint unavailable', 'pistekohde, ei pohjapinta-alaa')
+            : ' · ' + fmt(Math.round(area)) + ' m² ' + t('footprint', 'pohjapinta-ala')) +
+          (b.floorArea > 0
+            ? ' · ' + fmt(Math.round(b.floorArea)) + ' m² ' + t('floor area', 'kerrosala')
+            : '') +
+          (b.storeys != null ? ' · ' + fmt(b.storeys) + ' ' + t('storeys', 'kerrosta') : '') +
+          (b.useCode ? ' · ' + t('register use ', 'käyttötarkoitus ') + b.useCode : '') +
+          (Number.isFinite(b.connectorMm) ? ' · ' + t('walking connector ', 'liityntä kävelyverkkoon ') + reading(b.connectorMm) : '');
+        if (b.networkEntry?.kind === 'inferred')
+          $('home-description').textContent += ' · ' + t('Estimated first leg on mapped local access ways', 'Reitin alkuosa on arvioitu kartoitettuja tonttireittejä pitkin');
+      }
+      tableHeader('home-head', [
+        t('Category', 'Palvelu'),
+        t('Nearest destination', 'Lähin kohde'),
+        t('Walk', 'Kävelymatka'),
+        t('Weight', 'Paino')
+      ]);
+      const serviceById = new Map(amenityBatch.map((s) => [s.id, s]));
+      $('home-dist').replaceChildren();
+      for (const item of home?.nearest || [])
+        rowInto($('home-dist'), [
+          routeCategory(item.category, labels[item.category]),
+          destinationCell(serviceById.get(item.id), item.category),
+          reading(item.distanceMm),
+          String(state.weights[item.category])
+        ]);
+      for (const job of state.jobs) {
+        const distances = test ? jobResult?.testHome : jobResult?.homes.get(h?.id);
+        rowInto($('home-dist'), [
+          routeCategory(job.id, t('Workplace', 'Työpaikka')),
+          job.name,
+          jobPending ? t('Calculating…', 'Lasketaan…') : reading(distances?.[job.id]),
+          String(job.weight)
+        ]);
+      }
+    } else {
+      options(
+        $('site-list'),
+        ranked.map((l) => [l.id, labelSite(l) + ' · ' + fmt(l.buildingUnits)]),
+        site
+      );
+      $('site-detail').textContent = location
+        ? fmt(location.buildingUnits) +
+          ' ' +
+          t('units in reach', 'huoneistoa kävelyetäisyydellä') +
+          ' · ' +
+          fmt(location.selected ? location.buildingUniqueUnits : location.buildingMarginalUnits) +
+          ' ' +
+          (location.selected
+            ? t('unique to this site', 'vain tämän kohteen piirissä')
+            : t('additional units', 'lisähuoneistoa'))
+        : t('No locations in this category.', 'Tämän luokan kohteita ei ole.');
+      $('toggle-site').textContent = selection.has(site)
+        ? t('Remove from set', 'Poista joukosta')
+        : t('Add to comparison set', 'Lisää vertailujoukkoon');
+      $('toggle-site').disabled = !site;
+      $('portfolio').replaceChildren(
+        document.createTextNode(
+          t('Selected set', 'Valittu joukko') +
+            ' · ' +
+            selection.size +
+            ' ' +
+            t('locations', 'kohdetta') +
+            ' · ' +
+            fmt(business.union.buildingUnits) +
+            ' / ' +
+            fmt(model.total) +
+            ' ' +
+            t('units covered', 'huoneistoa saavutettavissa')
+        )
+      );
+      if (state.custom.length) {
+        const label = document.createElement('label'),
+          input = document.createElement('input');
+        input.type = 'checkbox';
+        input.checked = state.includeCustom;
+        input.onchange = () => {
+          state.includeCustom = input.checked;
+          save();
+          rebuildLocations();
+        };
+        label.append(
+          input,
+          ' ' +
+            t(
+              'Include placed sites as “Your places” in residential scores',
+              'Käytä lisättyjä pisteitä asumisen pisteissä omina kohteina'
+            )
+        );
+        $('portfolio').append(document.createElement('br'), label);
+      }
+      if (location?.id.startsWith('placed-')) {
+        const move = document.createElement('button');
+        move.className = 'textlink';
+        move.textContent = t('Move or rename this point', 'Siirrä tai nimeä piste');
+        move.onclick = () => {
+          drop = 'move';
+          movingSite = location.id;
+          $('site-name').value = location.name;
+          render();
+        };
+        $('portfolio').append(document.createElement('br'), move);
+        const btn = document.createElement('button');
+        btn.className = 'textlink';
+        btn.textContent = t('Delete this point', 'Poista tämä piste');
+        btn.onclick = () => {
+          state.custom = state.custom.filter((p) => p.id !== site);
+          selection.delete(site);
+          state.portfolio = [...selection];
+          site = null;
+          save();
+          rebuildLocations();
+        };
+        $('portfolio').append(document.createElement('br'), btn);
+      }
+      $('rank-meta').textContent = fmt(ranked.length) + ' ' + t('LOCATIONS', 'KOHDETTA');
+      tableHeader('rank-head', [
+        t('Location', 'Kohde'),
+        t('Type', 'Tyyppi'),
+        t('Units', 'Huoneistot'),
+        t('Extra units', 'Lisähuoneistot')
+      ]);
+      $('rank-rows').replaceChildren();
+      for (const l of ranked) {
+        const button = document.createElement('button');
+        button.textContent = labelSite(l);
+        button.onclick = () => {
+          site = l.id;
+          render();
+          map.focus(l.point);
+        };
+        rowInto($('rank-rows'), [
+          button,
+          serviceGroups(l).map((group) => labels[group] || t('Candidate', 'Ehdokas')).join(' / '),
+          fmt(l.buildingUnits),
+          fmt(l.buildingMarginalUnits)
+        ]);
+      }
+    }
+    $('service-state').textContent =
+      serviceError ||
+      (fetching
+        ? t('Fetching mapped services…', 'Haetaan kartoitettuja palveluja…')
+        : source
+          ? t('Mapped destinations', 'Kartoitettuja kohteita') +
+            ' · ' +
+            fmt(source.services.length) +
+            ' · ' + t('Destination review', 'Kohteiden tarkistus') + ' ' +
+            source.publicSources.destinationReview.reviewed + ' · ' + t('OSM day care', 'OSM-päiväkodit') + ' ' +
+            (source.timestamp || source.retrieved || '').slice(0, 10)
+          : t(
+              'Fetch mapped services to score local amenities.',
+              'Hae karttapalvelut asumisen pisteytystä varten.'
+            ));
+  }
+  async function regionalServices() {
+    const r = await fetch('./atlas/espoo-services.json');
+    if (!r.ok) throw Error(t('Could not open the service snapshot.', 'Palvelujen otosta ei voitu avata.'));
+    return r.json();
+  }
+  async function fetchServices() {
+    if (fetching) return;
+    fetching = true;
+    serviceError = '';
+    $('refresh-services').disabled = true;
+    render();
+    try {
+      const box = studyBounds.map((n, i) => n + data.origin[i % 2] + (i < 2 ? -1000 : 1000));
+      const bbox = geographicBox(box, crs);
+      const r = await readSource('services', bbox, parseServices, {
+        progress: (v) => {
+          $('service-state').textContent = t('Fetching services', 'Haetaan palveluja') + ' · ' + v;
+        }
+      });
+      const regional = await regionalServices();
+      source = {
+        ...r.value,
+        publicSources: regional.publicSources,
+        bbox,
+        url: r.url,
+        retrieved: r.retrieved,
+        services: studyServices(r.value.services, regional, box, crs)
+      };
+      putSaved('walk-services-v2/' + snapId, source);
+      rebuildLocations();
+    } catch (e) {
+      serviceError =
+        t('Service update failed. You can retry. ', 'Palvelupäivitys epäonnistui. Voit yrittää uudelleen. ') +
+        e.message;
+    } finally {
+      fetching = false;
+      $('refresh-services').disabled = false;
+      render();
+    }
+  }
+  $('refresh-services').onclick = fetchServices;
+  $('export-score').onclick = () => {
+    const scored = residence.homes.map((h) => ({
+      ...h,
+      workplaces: jobResult?.homes.get(h.id) || {},
+      score: score(h, jobResult?.homes.get(h.id))
+    }));
+    const rank = residentialScale(scored.map((h) => h.score), 'fixed', state.rule).comparison;
+    const pinScore = dropped ? score(residence.testHome, jobResult?.testHome) : null;
+    const sourceById = new Map(locations.map((l) => [l.id, l]));
+    const byHome = new Map(model.buildings.map((b) => [b.id, b]));
+    download({
+      areaScore: areaSummary(scored),
+      schema: 'espoo-walkability/v1',
+      provenance: data.provenance,
+      serviceSource: {
+        url: source?.url,
+        timestamp: source?.timestamp,
+        retrieved: source?.retrieved,
+        bbox: source?.bbox,
+        graphVersion: source?.graphVersion,
+        publicSources: source?.publicSources,
+        attribution: '© OpenStreetMap contributors',
+        licence: 'ODbL 1.0'
+      },
+      workplaceNetwork: jobResult?.version,
+      workplaceSnaps: jobResult?.jobs,
+      thresholdMetres: state.limit,
+      rule: state.rule,
+      profile: state.profile,
+      weights: state.weights,
+      workplaces: state.jobs,
+      workLimitMetres: state.workLimit,
+      crs,
+      origin: data.origin,
+      includeProposedInHomeScores: state.includeCustom,
+      portfolio: [...selection],
+      combined: business.union,
+      locations: business.locations.map((l) => ({
+        ...l,
+        ...sourceById.get(l.id),
+        lonLat: unproject(absolute(l.point), crs)
+      })),
+      homes: scored.map((h) => {
+        const b = byHome.get(h.id);
+        return {
+          ...h,
+          comparisonScore: rank(h.score),
+          ...(b.networkEntry && { networkEntry: b.networkEntry }),
+          weightSource: b.weightSource || 'recorded',
+          footprintM2: b.footprintM2 ?? footprintArea(b.rings),
+          floorArea: b.floorArea ?? null
+        };
+      }),
+      testHome: dropped
+        ? {
+            ...residence.testHome,
+            point: dropped,
+            workplaces: jobResult?.testHome,
+            score: pinScore,
+            comparisonScore: rank(pinScore)
+          }
+        : null
+    });
+  };
+  if (source) {
+    // Existing studies keep their day-care refresh and adopt the current reviewed destinations.
+    const regional = await regionalServices();
+    const box = studyBounds.map((n, i) => n + data.origin[i % 2] + (i < 2 ? -1000 : 1000));
+    source = { ...source, publicSources: regional.publicSources, services: studyServices(source.services, regional, box, crs) };
+  }
+  if (!source && areaId()) {
+    const regional = await regionalServices();
+    const box = studyBounds.map((n, i) => n + data.origin[i % 2] + (i < 2 ? -1000 : 1000));
+    source = {
+      ...regional,
+      bbox: geographicBox(box, crs),
+      services: regional.services.filter((s) => {
+        const [x, y] = project([s.lon, s.lat], crs);
+        return x >= box[0] && x <= box[2] && y >= box[1] && y <= box[3];
+      })
+    };
+  }
+  if (!source && !areaId()) {
+    source =
+      globalThis.ATLAS_REFERENCE_SERVICES ||
+      (await fetch('./atlas/reference-services.json').then((r) => r.json()));
+  }
+  const counts = data.provenance.area?.counts;
+  $('source-info').textContent =
+    fmt(model.total) +
+    ' ' +
+    t('units in residential buildings.', 'huoneistoa asuinrakennuksissa.') +
+    ' ' +
+    (counts
+      ? t('Across all building uses: ', 'Kaikki rakennusten käyttötarkoitukset: ') +
+        fmt(counts.recordedUnits) +
+        ' ' +
+        t('recorded', 'kirjattua') +
+        ', ' +
+        fmt(counts.estimatedUnits) +
+        ' ' +
+        t('estimated', 'arvioitua') +
+        ', ' +
+        fmt(counts.missingBuildings) +
+        ' ' +
+        t('buildings without a usable count.', 'rakennusta ilman käyttökelpoista määrää.')
+      : t(
+          'Recorded counts from the frozen Espoo register.',
+          'Kirjatut määrät Espoon rekisterin tallennetusta otoksesta.'
+        ));
+  if (data.provenance.sources?.some((s) => s.coverage === 'partial'))
+    $('source-info').textContent +=
+      ' ' +
+      t(
+        'Part of the street buffer falls outside the bundled graph.',
+        'Osa katuverkon reunavyöhykkeestä jää tallennetun verkon ulkopuolelle.'
+      );
+  if (data.provenance.area?.counts.estimatedBuildings > 0) {
+    const a = data.provenance.area;
+    $('source-info').textContent +=
+      ' ' +
+      t('Estimation factor', 'Arvion kerrosala') +
+      ' ' +
+      fmt(Math.round(a.effectiveFactor * 10) / 10) +
+      ' m²/' +
+      t('unit', 'huoneisto') +
+      ' (' +
+      (a.calibrate && a.donorBuildings >= 5
+        ? t('local median', 'paikallinen mediaani')
+        : t('manual setting', 'oma asetus')) +
+      ').';
+  }
+  dropped = state.homePoint || null;
+  if (dropped) selectedHome = 'point';
+  $('workspace').hidden = false;
+  $('score-load').hidden = true;
+  rebuildLocations();
+  jobs.start();
+  document.body.dataset.ready = 'true';
+  if (!source) fetchServices();
+}
+(cityView ? import('./city-app.js').then((m) => m.startCity(picker)) : start()).catch((e) => {
+  $('score-load').hidden = false;
+  $('score-load').textContent = t('Could not open this study. ', 'Tutkimusta ei voitu avata. ') + e.message;
+  console.error(e);
+});

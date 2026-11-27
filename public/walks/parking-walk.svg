@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="title">
+  <title id="title">A parking sign striding away</title>
+  <g fill="#243dce">
+    <!-- The lifted back heel and the planted front heel turn the sign into a pedestrian. -->
+    <path d="m39 77.8 16 2c-2 4-5 7-8 10l-18 16.2-7-7 16-19 1-2.2Z"/>
+    <path d="m20 96 9 8 2 3 5 1c4 1 6 4 6 7H30c-3 0-5-1-7-3L10 99l5-5 5 2Z"/>
+    <path d="m66 80.5 14 1.7L92 101l-10 5-13-18-3-7.5Z"/>
+    <g transform="rotate(-18 91 103)">
+      <path d="M82 96h9l2 3 8-3c5-2 10 0 12 5l1 3H80v-5l2-3Z"/>
+      <path fill="#ff6b24" d="M80 106h34l-1 4H82c-2 0-3-2-2-4Z"/>
+    </g>
+    <!-- The inset border and the P are cut through to the background. -->
+    <path fill-rule="evenodd" transform="rotate(7 60 44)"
+      d="M31 6h60a10 10 0 0 1 10 10v56a10 10 0 0 1-10 10H31a10 10 0 0 1-10-10V16A10 10 0 0 1 31 6Z
+         M32 10h58a7 7 0 0 1 7 7v54a7 7 0 0 1-7 7H32a7 7 0 0 1-7-7V17a7 7 0 0 1 7-7Z
+         M32 13h58a4 4 0 0 1 4 4v54a4 4 0 0 1-4 4H32a4 4 0 0 1-4-4V17a4 4 0 0 1 4-4Z
+         M43 22h22c12 0 19 7 19 17S77 56 65 56h-9v11H43V22Z
+         M56 33v12h9c4 0 6-2 6-6s-2-6-6-6h-9Z"/>
+  </g>
+</svg>

@@ -1,0 +1,100 @@
+import { t } from '../atlas/i18n.js';
+import { $, reading } from './controls.js';
+
+const colours = {
+  grocery: '#176945',
+  pharmacy: '#A04775',
+  library: '#246787',
+  primary: '#A04E20',
+  lowerSecondary: '#865900',
+  upperSecondary: '#763992',
+  kindergarten: '#6650A1',
+  bus: '#49610E',
+  rail: '#31387F',
+  custom: '#166F70',
+  work1: '#9B3739',
+  work2: '#44539A'
+};
+export const routeStyle = (key, title, distanceMm) => ({
+  key,
+  color: colours[key],
+  label: title + ' · ' + reading(distanceMm)
+});
+
+export function routeOverlay(paint, frame) {
+  let currentKey = null,
+    paths = [],
+    filter = null;
+  const choices = $('route-choices'),
+    fit = $('fit-routes'),
+    panel = $('route-controls');
+  const visible = () => (filter ? paths.filter((p) => p.key === filter) : paths);
+  fit.textContent = t('Fit routes', 'Näytä reitit kokonaan');
+  fit.onclick = () => frame(visible().flatMap((p) => p.points));
+  function buttons() {
+    choices.replaceChildren();
+    for (const route of paths) {
+      const button = document.createElement('button');
+      button.className = 'route-choice';
+      button.style.setProperty('--route-colour', route.color);
+      button.textContent = route.label;
+      button.setAttribute('aria-pressed', String(filter === route.key));
+      button.title = t(
+        'Show this route. Select again for all routes.',
+        'Näytä tämä reitti. Valitse uudelleen näyttääksesi kaikki.'
+      );
+      button.onclick = () => {
+        filter = filter === route.key ? null : route.key;
+        buttons();
+        paint();
+      };
+      choices.append(button);
+    }
+    fit.hidden = !paths.length;
+  }
+  function set(key, resolve) {
+    if (key === currentKey) return;
+    currentKey = key;
+    paths = [];
+    filter = null;
+    buttons();
+    panel.hidden = !key;
+    if (!key) {
+      $('route-status').textContent = '';
+      return;
+    }
+    $('route-status').textContent = t('Tracing walking routes…', 'Piirretään kävelyreittejä…');
+    Promise.resolve()
+      .then(resolve)
+      .then((all) => {
+        if (key !== currentKey) return;
+        paths = all.filter((p) => p.points?.length >= 2 && Number.isFinite(p.distanceMm));
+        $('route-status').textContent = paths.length
+          ? ''
+          : t('No mapped route from this point.', 'Tästä pisteestä ei löydy kävelyreittiä.');
+        buttons();
+        paint();
+      })
+      .catch(() => {
+        if (key !== currentKey) return;
+        $('route-status').textContent = t('Routes could not be drawn.', 'Kävelyreittejä ei voitu piirtää.');
+        const retry = document.createElement('button');
+        retry.type = 'button';
+        retry.textContent = t('Retry', 'Yritä uudelleen');
+        retry.onclick = () => {
+          currentKey = null;
+          set(key, resolve);
+        };
+        choices.replaceChildren(retry);
+      });
+  }
+  return { set, visible };
+}
+
+export function routeCategory(id, title) {
+  const span = document.createElement('span');
+  span.textContent = title;
+  span.className = 'route-category';
+  span.style.setProperty('--route-colour', routeStyle(id, title, 0).color);
+  return span;
+}

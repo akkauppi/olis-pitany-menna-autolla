@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#e7f391" />
+    <meta
+      name="description"
+      content="Espoo walking accessibility for homes, workplaces and local services."
+    />
+    <title>Should’ve taken the car? · Espoo on foot</title>
+    <link rel="icon" type="image/svg+xml" href="./walks/parking-walk-icon.svg" />
+    <link rel="preload" href="./fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="./atlas/style.css" />
+    <link rel="stylesheet" href="./walks/style.css" />
+  </head>
+  <body>
+    <header class="mast">
+      <div class="wrap mast-inner">
+        <div class="identity">
+          <a class="brand" href="#top" id="brand"><img src="./walks/parking-walk.svg" width="60" height="60" alt="" /></a>
+          <div>
+            <h1 id="headline"></h1>
+            <p id="subtitle"></p>
+          </div>
+        </div>
+        <nav>
+          <select id="language" aria-label="Suomi / English">
+            <option value="fi">FI</option>
+            <option value="en">EN</option>
+          </select>
+          <button id="method"><span id="method-label"></span></button><button id="area-button" class="export" hidden></button>
+        </nav>
+      </div>
+    </header>
+    <main id="top">
+      <div class="wrap">
+        <div id="score-load" role="status"></div>
+        <div id="workspace" hidden>
+          <section class="score-work">
+            <aside class="score-panel">
+              <div class="seg" id="views" role="group">
+                <button id="homes-mode"></button><button id="sites-mode"></button>
+              </div>
+              <form id="register-search" hidden>
+                <label for="register-query" id="register-label"></label>
+                <div>
+                  <input type="search" id="register-query" required maxlength="100" /><button
+                    id="register-find"
+                  ></button>
+                </div>
+                <p role="status" id="register-status"></p>
+                <div id="register-matches"></div>
+              </form>
+              <div id="site-search-box" hidden></div>
+              <details id="map-options">
+                <summary><span id="options-label"></span><small id="options-current"></small></summary>
+                <div class="options-body">
+                  <div class="area-options">
+                    <div class="scope-tools">
+                      <label id="city-district-control" hidden
+                        ><span id="district-label"></span>
+                        <select id="city-district"></select
+                      ></label>
+                    </div>
+                    <div class="mode-controls">
+                      <label
+                        ><span id="limit-label"></span>
+                        <select id="score-limit">
+                          <option value="250">250 m</option>
+                          <option value="350">350 m</option>
+                          <option value="500" selected>500 m</option>
+                          <option value="750">750 m</option>
+                          <option value="1000">1 000 m</option>
+                        </select></label
+                      >
+                    </div>
+                  </div>
+                  <div id="home-control">
+                    <label for="profile" id="profile-label"></label
+                    ><select id="profile"></select>
+                    <details id="score-settings" open>
+                      <summary id="settings-label"></summary>
+                      <label for="rule" id="rule-label"></label
+                      ><select id="rule"></select>
+                      <div id="weights"></div>
+                    </details>
+                    <button class="textlink" id="open-jobs"></button>
+                    <div class="home-test">
+                      <label for="home-list" id="home-list-label"></label
+                      ><select id="home-list"></select
+                      ><button id="drop-home"></button>
+                    </div>
+                  </div>
+                  <div id="site-control" hidden>
+                    <label for="business-category" id="category-label"></label
+                    ><select id="business-category"></select
+                    ><label for="site-list" id="site-label"></label
+                    ><select id="site-list"></select>
+                    <div class="focus-metric" id="site-detail"></div>
+                    <div class="btns"><button id="toggle-site"></button><button id="drop-site"></button></div>
+                    <label for="site-name" id="name-label"></label><input id="site-name" maxlength="60" />
+                    <div id="portfolio"></div>
+                  </div>
+                </div>
+              </details>
+            </aside>
+            <div class="score-plate">
+              <div class="score-cap">
+                <div>
+                  <p class="kicker" id="place-title"></p>
+                  <h2 id="map-title" tabindex="-1"></h2>
+                  <a id="reading-link" hidden></a>
+                </div>
+                <div class="score-metrics"><span id="summary-score"></span><span id="area-mean"></span></div>
+              </div>
+              <div class="map-surface">
+                <div id="score-map"></div>
+                <div class="map-buttons">
+                  <button id="s-minus">−</button><button id="s-fit"></button><button id="s-plus">+</button>
+                </div>
+              </div>
+              <div class="map-key">
+                <div class="key-setting">
+                  <label for="colour-mode" id="colour-label"></label>
+                  <select id="colour-mode"></select
+                  ><strong id="reach-key-title" hidden></strong>
+                </div>
+                <div id="colour-key"></div>
+              </div>
+              <div id="route-controls" hidden>
+                <div id="route-choices"></div>
+                <button id="fit-routes" hidden></button><span role="status" id="route-status"></span>
+              </div>
+              <div class="map-foot">
+                <span id="map-legend"></span>
+              </div>
+              <p id="area-denominator" class="explain"></p>
+              <p id="map-hint" class="explain"></p>
+            </div>
+          </section>
+          <section id="home-reading" class="analysis" tabindex="-1">
+            <div class="section-head">
+              <h2 id="home-title"></h2>
+              <span class="section-meta" id="home-score"></span>
+            </div>
+            <p id="home-description"></p>
+
+            <table class="result-table">
+              <thead id="home-head"></thead>
+              <tbody id="home-dist"></tbody>
+            </table>
+            <details id="building-inspector" hidden>
+              <summary id="building-heading"></summary>
+              <dl id="building-facts"></dl>
+              <p class="explain" id="building-note"></p>
+            </details>
+            <details id="jobs">
+              <summary id="jobs-title"></summary>
+              <p class="explain" id="jobs-explain"></p>
+              <div id="job-rows"></div>
+              <div class="area-fields">
+                <label
+                  ><span id="work-limit-label"></span>
+                  <select id="work-limit">
+                    <option value="1000">1 km</option>
+                    <option value="2000">2 km</option>
+                    <option value="3000" selected>3 km</option>
+                    <option value="5000">5 km</option>
+                    <option value="10000">10 km</option>
+                  </select></label
+                >
+              </div>
+              <p id="jobs-status" role="status"></p>
+            </details>
+          </section>
+          <section id="site-reading" class="analysis" tabindex="-1" hidden>
+            <div class="section-head">
+              <h2 id="rank-title"></h2>
+              <span class="section-meta" id="rank-meta"></span>
+            </div>
+            <p id="rank-description"></p>
+            <div class="ranking-list">
+              <table class="result-table">
+                <thead id="rank-head"></thead>
+                <tbody id="rank-rows"></tbody>
+              </table>
+            </div>
+          </section>
+          <section class="data-strip">
+            <div>
+              <p class="kicker" id="source-label"></p>
+              <p id="source-info"></p>
+              <p id="service-state" role="status"></p>
+            </div>
+            <div class="btns"><button id="refresh-services"></button><button id="export-score"></button></div>
+          </section>
+        </div>
+        <footer>
+          <span
+            ><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · Espoo ·
+            HSY</span
+          >
+          <div class="study-links"><a id="scope-link" hidden></a><a href="https://github.com/akkauppi/olis-pitany-menna-autolla">GitHub</a></div>
+        </footer>
+      </div>
+    </main>
+    <dialog id="score-method">
+      <div class="dialog-head">
+        <span class="kicker">ESPOO / ESBO</span><button id="method-close">✕</button>
+      </div>
+      <div id="method-copy"></div>
+    </dialog>
+    <script type="module" src="./walks/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,237 @@
+import { locale, t } from '../atlas/i18n.js';
+import { HOME_PROFILES, schoolWeights } from '../atlas/service-score.js';
+export const proMode = new URLSearchParams(globalThis.location?.search).get('pro') === '1';
+export const $ = (id) => document.getElementById(id);
+export const fmt = (n) => n.toLocaleString(locale);
+export const labels = {
+  grocery: t('Groceries', 'Ruokakaupat'),
+  pharmacy: t('Pharmacies', 'Apteekit'),
+  library: t('Public libraries', 'Yleiset kirjastot'),
+  primary: t('Primary school (grades 1–6)', 'Ala-aste (luokat 1–6)'),
+  lowerSecondary: t('Lower secondary school (grades 7–9)', 'Yläaste (luokat 7–9)'),
+  upperSecondary: t('General upper secondary school', 'Lukio'),
+  kindergarten: t('Day care', 'Päiväkodit'),
+  bus: t('Bus stops', 'Bussipysäkit'),
+  rail: t('Rail, metro and tram', 'Juna, metro ja raitiovaunu'),
+  custom: t('Your places', 'Omat kohteet')
+};
+export const cats = Object.keys(labels);
+export function destinationName(site) {
+  if (!site) return '—';
+  const modeNames = { metro: t('metro', 'metro'), train: t('train', 'juna'), tram: t('tram', 'raitiovaunu') };
+  const ref =
+    site.pointSource === 'entrance' && site.ref ? t('entrance ', 'sisäänkäynti ') + site.ref : site.ref;
+  const detail = [modeNames[site.mode], ref].filter(Boolean).join(' · ');
+  return [site.name || site.id, detail].filter(Boolean).join(' · ');
+}
+export function destinationCell(site, category) {
+  const title = destinationName(site);
+  const url = site?.source === 'servicemap'
+    ? 'https://palvelukartta.espoo.fi/' + t('en', 'fi') + '/unit/' + site.id.split('/')[1]
+    : site?.evidence?.find((item) => item.startsWith('https://'));
+  if (!url) return title;
+  const div = document.createElement('div'), link = document.createElement('a');
+  link.href = url;
+  link.textContent = title;
+  div.append(link);
+  const gradeLabel = site.schoolLevels && (category === 'upperSecondary'
+    ? t('General upper secondary', 'Lukio')
+    : t('Grades ', 'Luokat ') + site.grades.replace('-', '–'));
+  if (site.address || gradeLabel) {
+    const detail = document.createElement('small');
+    detail.textContent = [gradeLabel, site.address].filter(Boolean).join(' · ');
+    div.append(detail);
+  }
+  return div;
+}
+export function options(el, rows, selected) {
+  el.replaceChildren(
+    ...rows.map(([v, label]) => new Option(label, v, false, String(v) === String(selected)))
+  );
+}
+export function reading(millimetres) {
+  if (!Number.isFinite(millimetres)) return t('No mapped route', 'Ei reittiä verkossa');
+  const m = millimetres / 1000;
+  return m < 1000
+    ? fmt(Math.round(m)) + ' m'
+    : (m / 1000).toLocaleString(locale, { maximumFractionDigits: 1 }) + ' km';
+}
+export function getSaved(key, otherwise) {
+  try {
+    return JSON.parse(localStorage.getItem(key)) ?? otherwise;
+  } catch {
+    return otherwise;
+  }
+}
+export function putSaved(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    /* Private and quota-limited storage can still run a study. */
+  }
+}
+export function download(object) {
+  const url = URL.createObjectURL(new Blob([JSON.stringify(object)], { type: 'application/json' }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'espoo-walking-scores.json';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 3000);
+}
+export function tableHeader(id, columns) {
+  const tr = document.createElement('tr');
+  for (const col of columns) {
+    const th = document.createElement('th');
+    th.scope = 'col';
+    th.textContent = col;
+    tr.append(th);
+  }
+  $(id).replaceChildren(tr);
+}
+export function rowInto(tbody, items) {
+  const tr = document.createElement('tr');
+  for (const item of items) {
+    const td = tr.insertCell();
+    if (item instanceof Node) td.append(item);
+    else td.textContent = item;
+  }
+  tbody.append(tr);
+}
+
+export function settings(saveKey, previousKey) {
+  let state = getSaved(saveKey, previousKey ? getSaved(previousKey, {}) : {});
+  const preferenceKey = 'espoo-walk-preferences-v1';
+  const preferenceFields = ['rule', 'limit', 'profile', 'weights', 'jobs', 'workLimit', 'colourMode'];
+  const preferences = () => Object.fromEntries(preferenceFields.map((k) => [k, state[k]]));
+  function save() {
+    putSaved(
+      saveKey,
+      Object.fromEntries(Object.entries(state).filter(([k]) => !preferenceFields.includes(k)))
+    );
+    const next = preferences();
+    if (!proMode) next.rule = getSaved(preferenceKey, {}).rule ?? studyRule;
+    putSaved(preferenceKey, next);
+  }
+  state = { ...state, ...getSaved(preferenceKey, {}) };
+  const studyRule = ['threshold', 'decay', 'smooth'].includes(state.rule) ? state.rule : 'smooth';
+  const defaults = HOME_PROFILES.find((v) => v.id === state.profile) || HOME_PROFILES[0];
+  state = {
+    mode: 'homes',
+    limit: 500,
+    profile: defaults.id,
+    colourMode: 'relative',
+    weights: { ...defaults.weights },
+    custom: [],
+    portfolio: [],
+    filter: 'all',
+    includeCustom: false,
+    jobs: [],
+    workLimit: 3000,
+    ...state,
+    rule: proMode ? studyRule : 'smooth'
+  };
+  if (Object.hasOwn(state.weights, 'transit')) {
+    const { transit, ...old } = state.weights;
+    const bus = state.profile === 'custom' ? Math.ceil(transit / 2) : defaults.weights.bus;
+    state.weights = { ...old, bus, rail: state.profile === 'custom' ? transit - bus : defaults.weights.rail };
+  }
+  if (Object.hasOwn(state.weights, 'school')) {
+    const { school, ...other } = state.weights;
+    state.weights = { ...schoolWeights(Number(school)), ...other };
+  }
+  if (state.filter === 'school') state.filter = 'all';
+  if (state.colourMode !== 'fixed') state.colourMode = 'relative';
+  if (state.filter === 'transit') state.filter = 'all';
+  save();
+  return { state, save };
+}
+
+export function readingLink(target) {
+  const link = $('reading-link');
+  link.hidden = !target;
+  if (!target) return;
+  link.setAttribute('href', '#' + target);
+  link.textContent = {
+    'home-reading': t('Walking distances ↓', 'Kävelymatkat ↓'),
+    'site-reading': t('View ranking ↓', 'Kohteiden vertailu ↓'),
+    'building-inspector': t('Building details ↓', 'Rakennuksen tiedot ↓')
+  }[target];
+}
+
+export function profileControls(state, save, render, schedule) {
+  const profileInputs = new Map();
+  function switchProfile(id) {
+    const p = HOME_PROFILES.find((p) => p.id === id);
+    if (p) {
+      state.profile = id;
+      state.weights = { ...p.weights };
+    } else if (id === 'custom') state.profile = 'custom';
+    save();
+    render();
+  }
+  options(
+    $('profile'),
+    [
+      ...HOME_PROFILES.map((p) => [p.id, t(p.label, p.labelFi)]),
+      ['custom', t('Custom weights', 'Omat painot')]
+    ],
+    state.profile
+  );
+  for (const key of cats) {
+    const label = document.createElement('label');
+    label.className = 'weight';
+    const caption = document.createElement('span');
+    caption.textContent = labels[key];
+    const input = document.createElement('input');
+    input.type = 'range';
+    input.min = 0;
+    input.max = 5;
+    input.step = 1;
+    input.setAttribute('aria-label', labels[key]);
+    const out = document.createElement('output');
+    label.append(caption, input, out);
+    $('weights').append(label);
+    profileInputs.set(key, [input, out]);
+    input.oninput = () => {
+      state.weights[key] = +input.value;
+      state.profile = 'custom';
+      out.textContent = input.value;
+      save();
+      schedule();
+    };
+  }
+  $('rule').hidden = $('rule-label').hidden = !proMode;
+  options(
+    $('rule'),
+    [
+      ['smooth', t('Gradual · half credit at target', 'Liukuva · tavoitematkalla puolet pisteistä')],
+      ['threshold', t('Within the limit · full credit', 'Rajan sisällä · täydet pisteet')],
+      ['decay', t('Linear · zero at the limit', 'Lineaarinen · rajalla nolla pistettä')]
+    ],
+    state.rule
+  );
+  $('profile').onchange = () => switchProfile($('profile').value);
+  $('rule').onchange = () => {
+    state.rule = $('rule').value;
+    save();
+    render();
+  };
+  return () => {
+    const smooth = state.rule === 'smooth';
+    $('limit-label').textContent =
+      state.mode === 'sites' || !smooth
+        ? t('Walking limit', 'Kävelymatkan raja')
+        : t('Target walk', 'Tavoitekävelymatka');
+    $('work-limit-label').textContent = smooth
+      ? t('Target commute walk', 'Työmatkan tavoitepituus')
+      : t('Workplace walking limit', 'Työmatkan kävelyraja');
+    $('profile').value = state.profile;
+    const profileName = $('profile').selectedOptions[0]?.textContent;
+    $('options-current').textContent = [state.mode === 'homes' && profileName, fmt(state.limit) + ' m']
+      .filter(Boolean).join(' · ');
+    for (const [key, [input, out]] of profileInputs) {
+      input.value = state.weights[key];
+      out.textContent = input.value;
+    }
+  };
+}

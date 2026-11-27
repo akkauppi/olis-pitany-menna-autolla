@@ -1,0 +1,9 @@
+node_modules/
+dist/
+artifacts/
+__pycache__/
+.ruff_cache/
+.env
+.env.*
+*.log
+.DS_Store

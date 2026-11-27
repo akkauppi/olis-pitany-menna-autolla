@@ -1,0 +1,16 @@
+{
+  "name": "olis-pitany-menna-autolla",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Browser-based walking accessibility for homes and service locations in Espoo.",
+  "scripts": {
+    "start": "node server.mjs",
+    "build": "node scripts/package-pages.mjs",
+    "build:pages": "npm run build",
+    "test": "node --test tests/*.test.mjs",
+    "test:e2e": "npm run build && node scripts/check-walks.mjs"
+  },
+  "engines": { "node": ">=22" },
+  "devDependencies": { "csv-parse": "^6.1.0", "playwright": "1.63.0" }
+}

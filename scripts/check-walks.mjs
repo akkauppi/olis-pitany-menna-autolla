@@ -1,0 +1,448 @@
+// Exercise the shipped scoring app under a project Pages path on a static server.
+import assert from 'node:assert/strict';
+import { createServer } from 'node:http';
+import { chromium } from 'playwright';
+import { readFile, mkdir } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+
+const root = fileURLToPath(new URL('../', import.meta.url)),
+  dist = path.join(root, 'dist/pages');
+const browser = await chromium.launch();
+const projectPath = '/olis-pitany-menna-autolla/';
+const server = createServer(async (req, res) => {
+  const pathname = new URL(req.url, 'http://localhost').pathname;
+  if (!pathname.startsWith(projectPath)) {
+    res.writeHead(404).end();
+    return;
+  }
+  try {
+    const file = path.join(dist, pathname.slice(projectPath.length) || 'index.html');
+    const bytes = await readFile(file);
+    const types = {
+      '.js': 'text/javascript',
+      '.html': 'text/html',
+      '.css': 'text/css',
+      '.json': 'application/json',
+      '.woff2': 'font/woff2'
+    };
+    res
+      .writeHead(200, { 'content-type': types[path.extname(file)] || 'application/octet-stream' })
+      .end(bytes);
+  } catch {
+    res.writeHead(404).end();
+  }
+});
+await new Promise((r) => server.listen(0, '127.0.0.1', r));
+const url = 'http://127.0.0.1:' + server.address().port + projectPath;
+const ready = (page) => page.waitForSelector('body[data-ready="true"]');
+try {
+  await mkdir(path.join(root, 'artifacts'), { recursive: true });
+  const context = await browser.newContext({ locale: 'fi-FI', viewport: { width: 1440, height: 980 } });
+  // An old research preference must not restore the binary cut-off on the public map.
+  const savedContext = await browser.newContext({ locale: 'en-US' });
+  try {
+    const example = await savedContext.newPage();
+    await example.goto(url);
+    await ready(example);
+    await example.selectOption('#profile', 'family');
+    await example.evaluate(() => {
+      const key = 'espoo-walk-preferences-v1';
+      const prefs = JSON.parse(localStorage.getItem(key));
+      const { primary, lowerSecondary, upperSecondary, ...rest } = prefs.weights;
+      localStorage.setItem(key, JSON.stringify({ ...prefs, rule: 'threshold', weights: { ...rest, school: 5 } }));
+    });
+    for (const [id, expected] of [
+      ['101591243V', 62],
+      ['101591241T', 61]
+    ]) {
+      await example.goto(url + '?building=' + id);
+      await ready(example);
+      assert.equal(await example.inputValue('#profile'), 'family');
+      assert.equal(await example.inputValue('#rule'), 'smooth');
+      assert.equal(
+        await example.locator('#summary-score').textContent(),
+        'Espoo comparison · ' + expected + ' / 100'
+      );
+    }
+    await example.goto(url + '?building=101572353H');
+    await ready(example);
+    await example.waitForSelector('.route-choice');
+    assert.match(await example.locator('#home-description').innerText(), /Estimated first leg/);
+    assert.equal(await example.locator('.route-choice').count(), 9);
+    assert.match(await example.locator('#home-dist').innerText(), /465 m/);
+    for (const [name, weight] of [['Primary school (grades 1–6)', '2'], ['Lower secondary school (grades 7–9)', '2'], ['General upper secondary school', '1']]) {
+      const slider = example.getByRole('slider', { name, exact: true });
+      assert(await slider.isVisible());
+      assert.equal(await slider.inputValue(), weight);
+      assert((await example.locator('#route-choices').innerText()).includes(name));
+    }
+    await example.locator('#building-inspector summary').click();
+    await example.waitForFunction(() =>
+      document.querySelector('#building-facts').textContent.includes('485712527')
+    );
+    // A first visit on a phone exposes lookup and the map, with secondary choices one tap away.
+    await example.setViewportSize({ width: 390, height: 844 });
+    await example.goto(url + '?lang=fi');
+    await ready(example);
+    assert.equal(await example.locator('#map-options').evaluate(el => el.open), false);
+    assert.equal(await example.locator('#register-query').isVisible(), true);
+    assert((await example.locator('#score-map').boundingBox()).y < 844 * .42);
+    await example.locator('#map-options summary').first().click();
+    await example.selectOption('#profile', 'family');
+    await example.locator('#map-options summary').first().click();
+    assert.match(await example.locator('#options-current').innerText(), /500 m/);
+    await example.fill('#register-query', 'Otakuja 4');
+    await example.locator('#register-query').press('Enter');
+    await example.waitForFunction(() => document.getElementById('register-status').textContent &&
+      !document.getElementById('register-status').textContent.includes('Haetaan'));
+    const match = example.locator('#register-matches button').filter({ hasText: '101572353H' });
+    if (await match.count()) await match.click();
+    await example.waitForURL(/building=101572353H/);
+    await example.waitForFunction(() => document.getElementById('map-title').textContent === 'Otakuja 4');
+    await example.click('#reading-link');
+    assert.equal(await example.locator(':focus').getAttribute('id'), 'home-reading');
+    await example.click('#sites-mode');
+    await example.waitForSelector('#site-search');
+    await example.fill('#site-search', 'Sellon kirjasto');
+    await example.click('#reading-link');
+    assert.equal(await example.locator(':focus').getAttribute('id'), 'site-reading');
+    assert.match(await example.locator('#rank-rows').innerText(), /Sellon kirjasto/);
+    await example.setViewportSize({ width: 1280, height: 800 });
+    await example.waitForSelector('#business-category');
+    await example.fill('#site-search', 'Tapiolan koulu ja lukio');
+    for (const level of ['lowerSecondary', 'upperSecondary']) {
+      await example.selectOption('#business-category', level);
+      await example.waitForFunction(() => document.querySelectorAll('#rank-rows tr').length === 1 &&
+        document.querySelector('#rank-rows').textContent.includes('Tapiolan koulu ja lukio'));
+    }
+    await example.selectOption('#business-category', 'primary');
+    await example.waitForFunction(() => document.querySelector('#rank-rows').childElementCount === 0);
+    await example.goto(url + '?pro=1&building=101591241T');
+    await ready(example);
+    assert.equal(await example.inputValue('#rule'), 'threshold');
+    assert.equal(await example.locator('#summary-score').textContent(), 'Espoo comparison · 36 / 100');
+  } finally {
+    await savedContext.close();
+  }
+  const p = await context.newPage(),
+    errors = [],
+    outside = [];
+  p.on('pageerror', (e) => errors.push(e.message));
+  context.on('request', (r) => {
+    if (r.url().startsWith('https:')) outside.push(r.url());
+  });
+  // Read the transform actually painted by the map, including its centre and scale.
+  await p.addInitScript(() => {
+    const transform = CanvasRenderingContext2D.prototype.setTransform;
+    CanvasRenderingContext2D.prototype.setTransform = function (...args) {
+      if (this.canvas.closest('#score-map') && args[3] < 0) window.mapCamera = args.slice();
+      return transform.apply(this, args);
+    };
+  });
+  const camera = () =>
+    p.evaluate(async () => {
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      return window.mapCamera;
+    });
+  await p.goto(url);
+  await ready(p);
+  assert.equal(await p.locator('html').getAttribute('lang'), 'fi');
+  assert.match(await p.locator('#place-title').innerText(), /KOKO ESPOO/);
+  assert.equal(await p.locator('#city-district option').count(), 57);
+  assert.equal(await p.locator('#headline').textContent(), 'Olis pitäny mennä autolla?');
+  assert.equal(
+    await p.locator('#subtitle').textContent(),
+    'Espoolainen hypoteesi, testattuna rakennus kerrallaan'
+  );
+  assert.equal(await p.inputValue('#rule'), 'smooth');
+  assert.equal(await p.inputValue('#colour-mode'), 'relative');
+  assert((await p.locator('#colour-key .swatch').count()) > 3);
+  const baselineMean = await p.locator('#area-mean').innerText();
+  await p.selectOption('#colour-mode', 'fixed');
+  await p.waitForFunction(() => document.getElementById('colour-key').textContent.includes('81–100'));
+  assert.equal(await p.locator('#area-mean').innerText(), baselineMean);
+  await p.selectOption('#colour-mode', 'relative');
+  await p.selectOption('#city-district', { label: 'Leppävaara' });
+  await p.waitForFunction(() => document.querySelector('#home-list').options.length > 1);
+  assert.equal(await p.locator('#area-button').isVisible(), false);
+  assert.equal(await p.locator('#area-dialog').count(), 0);
+  const proUrl = new URL(p.url());
+  proUrl.searchParams.set('pro', '1');
+  await p.goto(proUrl.href);
+  await ready(p);
+  await p.getByRole('button', { name: 'Rajaa tutkimusalue' }).click();
+  await p.waitForFunction(
+    () => document.querySelector('#area-district').selectedOptions[0]?.text === 'Leppävaara'
+  );
+  await p.click('#area-close');
+  assert.deepEqual(outside, []);
+  await p.selectOption('#home-list', { index: 1 });
+  await p.waitForSelector('.route-choice');
+  assert.match(await p.locator('#route-choices').innerText(), /Ruokakaupat/);
+  const rankedScore = await p.locator('#summary-score').textContent();
+  const rawScore = await p.locator('#area-mean').textContent();
+  assert.match(rankedScore, /^Espoo-vertailu · /);
+  assert.match(rawScore, /^Saavutettavuus · /);
+  await p.selectOption('#colour-mode', 'fixed');
+  await p.waitForFunction((s) => document.querySelector('#summary-score').textContent === s, rawScore);
+  assert.equal(await p.locator('#area-mean').textContent(), rankedScore);
+  await p.selectOption('#colour-mode', 'relative');
+  await p.locator('.route-choice').first().click();
+  assert.equal(await p.locator('.route-choice').first().getAttribute('aria-pressed'), 'true');
+  await p.click('#s-plus');
+  const magnified = await camera();
+  assert(magnified?.length === 6);
+  await p.locator('#score-map canvas').click();
+  assert.deepEqual(await camera(), magnified, 'Selecting a building preserves the viewport');
+  await p.locator('.route-choice').first().click();
+  assert.deepEqual(await camera(), magnified, 'Toggling a route preserves the viewport');
+  const buildingUrl = p.url();
+  await p.reload();
+  await ready(p);
+  await p.waitForSelector('.route-choice');
+  assert.equal(p.url(), buildingUrl);
+  await p.selectOption('#language', 'en');
+  await p.waitForURL(/lang=en/);
+  await ready(p);
+  await p.waitForSelector('.route-choice');
+  const distances = await p
+    .locator('#home-dist tr')
+    .evaluateAll((rows) => rows.map((row) => [row.cells[0].textContent, row.cells[2].textContent]));
+  for (const [name, walk] of distances)
+    if (walk !== 'No mapped route')
+      assert((await p.locator('#route-choices').innerText()).includes(name + ' · ' + walk));
+  await p.locator('#building-inspector summary').click();
+  await p.waitForFunction(() =>
+    document.querySelector('#building-facts').textContent.includes('Recorded apartments')
+  );
+  assert.match(await p.locator('#building-facts').innerText(), /Recorded apartments/);
+  assert(await p.locator('#score-settings').evaluate((el) => el.open));
+  assert.equal(await p.getByRole('slider', { name: 'Bus stops', exact: true }).count(), 1);
+  assert.equal(await p.getByRole('slider', { name: 'Rail, metro and tram' }).count(), 1);
+  const inspection = await context.newPage();
+  await inspection.goto(url + '?lang=en');
+  await ready(inspection);
+  await inspection.fill('#register-query', 'Bistervägen 8 A, 02150 Esbo');
+  await inspection.click('#register-find');
+  await inspection.waitForURL(/building=101562533R/);
+  await inspection.waitForFunction(() =>
+    document.querySelector('#building-facts').textContent.includes('482 m²')
+  );
+  await inspection.click('#reading-link');
+  assert(await inspection.locator('#building-inspector').evaluate((el) => el.open));
+  assert.match(await inspection.locator('#building-facts').innerText(), /Outside the residential/);
+  assert.equal(await inspection.locator('#home-dist tr').count(), 0);
+  await inspection.reload();
+  await ready(inspection);
+  await inspection.waitForFunction(() =>
+    document.querySelector('#building-facts').textContent.includes('101562533R')
+  );
+  await inspection.close();
+  assert.deepEqual(outside, []);
+  const cityJob = p.locator('[data-job=work1]');
+  await p.click('#open-jobs');
+  await cityJob.locator('.job-query').fill('Entresse');
+  await cityJob.locator('.lat').fill('60.203636');
+  await cityJob.locator('.lon').fill('24.657864');
+  await cityJob.locator('.use').click();
+  await p.waitForFunction(() => document.querySelector('#route-choices').textContent.includes('Workplace 1'));
+  const commute = await p.locator('#home-dist tr').last().locator('td').nth(2).textContent();
+  assert((await p.locator('#route-choices').innerText()).includes('Workplace 1 · ' + commute));
+  await p.setViewportSize({ width: 390, height: 844 });
+  assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await p.locator('.route-choice').last().click();
+  await p.click('#fit-routes');
+  await cityJob.locator('.clear').click();
+  await p.setViewportSize({ width: 1440, height: 980 });
+  const pinCamera = await camera();
+  await p.click('#drop-home');
+  await p.locator('#score-map canvas').press('Enter');
+  assert.deepEqual(await camera(), pinCamera, 'Placing a home preserves the viewport');
+  await p.click('#sites-mode');
+  await p.fill('#site-search', 'Sellon kirjasto');
+  await p.waitForFunction(() => document.querySelector('#rank-rows').textContent.includes('1,686'));
+  await p.locator('#rank-rows button').first().click();
+  await p.waitForFunction(() =>
+    document.querySelector('#site-detail').textContent.includes('1,686 apartments')
+  );
+  await p.click('#s-plus');
+  const siteCamera = await camera();
+  await p.locator('#score-map canvas').click();
+  assert.deepEqual(await camera(), siteCamera, 'Selecting a service preserves the viewport');
+  await p.click('#toggle-site');
+  await p.waitForFunction(() => document.querySelector('#portfolio').textContent.includes('1,686'));
+  await p.click('#scope-link');
+  await p.waitForURL(/view=reference/);
+  await ready(p);
+  assert.match(await p.locator('#service-state').innerText(), /217/);
+  assert.deepEqual(outside, []);
+
+  assert.match(await p.locator('#headline').textContent(), /Should’ve taken the car/);
+  assert(await p.locator('#score-settings').evaluate((el) => el.open));
+  await p.selectOption('#colour-mode', 'fixed');
+  await p.selectOption('#rule', 'threshold');
+  await p.selectOption('#profile', 'family');
+  await p.locator('#weights input').evaluateAll((inputs) =>
+    inputs.forEach((input) => {
+      input.value = 0;
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    })
+  );
+  await p.waitForFunction(() => document.querySelector('#home-score').textContent.endsWith('— / 100'));
+  assert.equal(await p.inputValue('#profile'), 'custom');
+  assert.match(await p.locator('#area-mean').innerText(), /—/);
+  await p.click('#open-jobs');
+  let addressQueries = 0;
+  await p.route('https://api.hel.fi/**', (route) => {
+    addressQueries++;
+    return route.fulfill({
+      json: {
+        results: [
+          {
+            object_type: 'address',
+            municipality: { id: 'espoo' },
+            location: { type: 'Point', coordinates: [24.657864, 60.203636] },
+            name: { fi: 'Entresse' }
+          }
+        ]
+      }
+    });
+  });
+  const first = p.locator('.job-row').nth(0),
+    second = p.locator('.job-row').nth(1);
+  await first.locator('.job-query').fill('Entresse');
+  assert.equal(addressQueries, 0);
+  await first.locator('.find').click();
+  await first.locator('.address-results button').click();
+  await first.locator('.use').click();
+  await second.locator('.job-query').fill('Kalajärvi');
+  await second.locator('.lon').fill('24.739182');
+  await second.locator('.lat').fill('60.306084');
+  await second.locator('.use').click();
+  await p.waitForFunction(
+    () =>
+      document.querySelector('#home-dist').textContent.includes('Kalajärvi') &&
+      !document.querySelector('#export-score').disabled
+  );
+  await p.selectOption('#home-list', 'B-009b4fe43e50');
+  await p.waitForFunction(() => document.querySelector('#route-choices').textContent.includes('Kalajärvi'));
+  assert.match(await p.locator('#route-choices').innerText(), /17 km/);
+  await p.selectOption('#work-limit', '10000');
+  await second.locator('.job-weight').selectOption('1');
+  await p.waitForFunction(() => document.querySelector('#home-score').textContent.endsWith('75 / 100'));
+  assert.match(await p.locator('#home-dist').innerText(), /9.9 km/);
+  assert.match(await p.locator('#home-dist').innerText(), /17 km/);
+  await p.selectOption('#rule', 'decay');
+  assert.equal(await p.locator('#home-score').innerText(), 'Service access · 1 / 100');
+  await p.click('#drop-home');
+  await p.locator('#score-map canvas').press('Enter');
+  assert.equal(await p.inputValue('#home-list'), 'point');
+  await p.selectOption('#profile', 'student');
+  await p.screenshot({ path: path.join(root, 'artifacts/walks-home.png') });
+  await p.click('#sites-mode');
+  await p.selectOption('#business-category', 'grocery');
+  assert((await p.locator('#rank-rows tr').count()) > 0);
+  await p.click('#toggle-site');
+  await p.fill('#site-name', 'Test bakery');
+  await p.click('#drop-site');
+  await p.locator('#score-map canvas').press('Enter');
+  assert.equal(await p.inputValue('#business-category'), 'custom');
+  await p.click('#toggle-site');
+  await p.getByRole('button', { name: 'Move or rename this point' }).click();
+  await p.fill('#site-name', 'Bakery entrance');
+  await p.locator('#score-map canvas').press('ArrowRight');
+  await p.locator('#score-map canvas').press('Enter');
+  assert.match(await p.locator('#site-list').innerText(), /Bakery entrance/);
+  await p.locator('#portfolio input').check();
+  assert.match(await p.locator('#portfolio').innerText(), /2 locations/);
+  const download = p.waitForEvent('download');
+  await p.click('#export-score');
+  const exported = JSON.parse(await readFile(await (await download).path(), 'utf8'));
+  assert.equal(exported.workplaces.length, 2);
+  assert.equal(exported.workplaces[1].weight, 1);
+  const home = exported.homes.find((v) => v.id === 'B-009b4fe43e50');
+  assert.equal(home.workplaces.work1, 9863079);
+  assert.equal(home.workplaces.work2, 17021569);
+  assert.equal(exported.areaScore.totalUnits, 5482);
+  assert.equal(exported.areaScore.scoredUnits, 5482);
+  assert(
+    Math.abs(exported.areaScore.mean - exported.homes.reduce((n, b) => n + b.units * b.score, 0) / 5482) <
+      1e-8
+  );
+  assert.equal(exported.portfolio.length, 2);
+  assert(exported.combined.buildingUnits <= 5482);
+  assert(exported.testHome.score >= 0);
+  await p.selectOption('#business-category', 'all');
+  await p.screenshot({ path: path.join(root, 'artifacts/walks-sites.png') });
+  await p.reload();
+  await ready(p);
+  assert.match(await p.locator('#portfolio').innerText(), /2 locations/);
+  await p.click('#area-button');
+  await p.waitForFunction(() => document.querySelector('#area-district').options.length === 57);
+  await p.selectOption('#area-district', { label: 'Leppävaara' });
+  await p.selectOption('#area-size', '750');
+  await p.check('#area-estimate');
+  let builds = 0;
+  await p.route('https://kartat.espoo.fi/**', (route) => {
+    builds++;
+    const [w, s] = new URL(route.request().url()).searchParams.get('BBOX').split(',').map(Number);
+    const b = (id, dx, units) =>
+      '<gml:featureMember><GIS:Rakennukset><GIS:PYSYVARAKENNUSTUNNUS>' +
+      id +
+      '</GIS:PYSYVARAKENNUSTUNNUS><GIS:KAYTTOTARKOITUS_KOODI>0121</GIS:KAYTTOTARKOITUS_KOODI>' +
+      units +
+      '<GIS:KERROSALA>800</GIS:KERROSALA><GIS:Geometry><gml:Point srsName="EPSG:3879"><gml:coordinates>' +
+      (w + dx) +
+      ',' +
+      (s + 350) +
+      '</gml:coordinates></gml:Point></GIS:Geometry></GIS:Rakennukset></gml:featureMember>';
+    return route.fulfill({
+      contentType: 'application/xml',
+      body:
+        '<wfs:FeatureCollection xmlns:wfs="http://www.opengis.net/wfs" xmlns:GIS="http://www.tekla.com/schemas/GIS" xmlns:gml="http://www.opengis.net/gml" numberOfFeatures="2">' +
+        b('Recorded', 350, '<GIS:HUONEISTOT>12</GIS:HUONEISTOT>') +
+        b('Estimated', 375, '') +
+        '</wfs:FeatureCollection>'
+    });
+  });
+  await p.click('#build-area');
+  await p.waitForURL(/area=espoo-/);
+  await ready(p);
+  assert.equal(builds, 1);
+  assert.match(await p.locator('#source-info').innerText(), /12 recorded, 10 estimated/);
+  assert.match(await p.locator('#place-title').innerText(), /LEPPÄVAARA/);
+  assert.equal(await p.locator('#profile').inputValue(), 'student');
+  assert.match(await p.locator('#home-description').innerText(), /point record/);
+  await p.waitForFunction(() => document.querySelector('#jobs-status').textContent.includes('espoo-walk-'));
+  assert.match(await p.locator('#home-dist').innerText(), /Kalajärvi/);
+  assert.match(await p.locator('#service-state').innerText(), /Destination review 2026-11-27 · OSM day care 2026/);
+  await p.setViewportSize({ width: 390, height: 860 });
+  assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await p.reload();
+  await ready(p);
+  assert.match(p.url(), /area=espoo-/);
+  await p.locator('#map-options > summary').click();
+  await p.click('#open-jobs');
+  await second.locator('.clear').click();
+  await p.waitForFunction(() => !document.querySelector('#home-dist').textContent.includes('Kalajärvi'));
+  await second.locator('.lon').fill('24.94');
+  await second.locator('.lat').fill('60.17');
+  await second.locator('.use').click();
+  await p.waitForFunction(() =>
+    document
+      .querySelector('[data-job="work2"] .job-feedback')
+      .textContent.includes('Choose a workplace in Espoo')
+  );
+  assert(await second.locator('.clear').isDisabled());
+  assert.deepEqual(errors, []);
+  assert(
+    outside.every((s) => s.startsWith('https://kartat.espoo.fi/') || s.startsWith('https://api.hel.fi/'))
+  );
+  console.log(
+    'Walkability passed for both languages, two workplaces, weighted area scores, site editing, and a saved neighbourhood study under the GitHub Pages project path.'
+  );
+} finally {
+  await browser.close();
+  server.close();
+}
