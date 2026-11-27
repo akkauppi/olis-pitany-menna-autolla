@@ -148,6 +148,16 @@ try {
   await p.goto(url);
   await ready(p);
   assert.equal(await p.locator('html').getAttribute('lang'), 'fi');
+  const attribution = p.locator('.map-credits').filter({ has: p.getByText('© OpenStreetMap contributors', { exact: true }) });
+  assert(await attribution.isVisible());
+  const sourceLink = attribution.getByRole('link', { name: 'Aineistot ja lisenssit' });
+  const notice = await context.newPage();
+  await notice.goto(new URL(await sourceLink.getAttribute('href'), p.url()).href);
+  await notice.getByRole('heading', { name: 'Kartta-aineistot ja lisenssit' }).waitFor();
+  await notice.selectOption('#language', 'en');
+  await notice.getByRole('heading', { name: 'Map data and licences' }).waitFor();
+  assert.equal(await notice.getByRole('link', { name: 'Download the walking graph' }).getAttribute('href'), './atlas/espoo-walk.bin.gz');
+  await notice.close();
   assert.match(await p.locator('#place-title').innerText(), /KOKO ESPOO/);
   assert.equal(await p.locator('#city-district option').count(), 57);
   assert.equal(await p.locator('#headline').textContent(), 'Olis pitäny mennä autolla?');
@@ -359,6 +369,7 @@ try {
   const download = p.waitForEvent('download');
   await p.click('#export-score');
   const exported = JSON.parse(await readFile(await (await download).path(), 'utf8'));
+  assert.match(exported.dataLicenceNotice, /\/data-sources\.html$/);
   assert.equal(exported.workplaces.length, 2);
   assert.equal(exported.workplaces[1].weight, 1);
   const home = exported.homes.find((v) => v.id === 'B-009b4fe43e50');

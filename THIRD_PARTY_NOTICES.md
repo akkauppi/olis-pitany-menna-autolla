@@ -1,5 +1,7 @@
 # Third-party material
 
+The bilingual [map data and licences notice](https://akkauppi.github.io/olis-pitany-menna-autolla/data-sources.html) identifies each geographic dataset, its edition, modifications and licence. It includes the downloadable ODbL walking graph and building access paths.
+
 - **Barlow Condensed ExtraBold**, Latin subset, by Jeremy Tribby. Distributed under the SIL Open Font License 1.1. [Typeface source](https://github.com/jpt/barlow) · [Included licence](public/fonts/BARLOW-CONDENSED-LICENSE.txt)
 - **Inter Variable**, Latin subset: SIL Open Font License 1.1, retained in
   `public/fonts/INTER-LICENSE.txt`. Local Fontsource package, original typeface

@@ -61,6 +61,7 @@ function copy() {
   $('views').ariaLabel = t('Map view', 'Karttanäkymä');
   $('area-button').textContent = t('Define study area', 'Rajaa tutkimusalue');
   bindLanguageSwitch($('language'));
+  $('data-sources').href = './data-sources.html?lang=' + lang;
   if (proMode) {
     $('area-button').hidden = false;
     picker = installAreaPicker($('area-button'), { scoring: true });
@@ -93,6 +94,7 @@ function copy() {
       'Reach counts the apartment weights at buildings that can walk to each point. Extra reach counts units it would add to your selected set.',
       'Saavutettavuus kertoo, kuinka monesta asunnosta kohteeseen voi kävellä. Lisähyöty laskee asunnot, jotka kohde lisäisi valitun joukon piiriin.'
     ),
+    'data-sources': t('Data and licences', 'Aineistot ja lisenssit'),
     'source-label': t('STUDY DATA', 'TUTKIMUSAINEISTO'),
     'refresh-services': t('Refresh day care from OSM', 'Päivitä päiväkodit OSM:stä'),
     'export-score': t('Export scores ↓', 'Lataa pisteet ↓'),

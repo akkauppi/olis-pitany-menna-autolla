@@ -77,7 +77,18 @@ def build(gml, graph, output):
         name = f"{x}-{y}-{sha256(packed).hexdigest()[:10]}.json.gz"
         (output/name).write_bytes(packed)
         index[f"{x},{y}"] = name
-    manifest = {"side":SIDE, "crs":"EPSG:3879","buildingTimestamp":date,"graphVersion":meta["version"],"tiles":index}
+    manifest = {
+        "side": SIDE, "crs": "EPSG:3879", "buildingTimestamp": date, "graphVersion": meta["version"],
+        "sources": {
+            "buildings": {"name": "City of Espoo, GIS:Rakennukset", "date": date[:10],
+                          "sourceUrl": "https://www.espoo.fi/fi/paikkatiedon-avoin-data",
+                          "licence": "CC BY 4.0", "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"},
+            "roads": {"name": meta["attribution"], "date": meta["sourceTimestamp"][:10],
+                      "sourceUrl": meta["sourceUrl"], "licence": meta["license"], "licenceUrl": meta["licenseUrl"]},
+        },
+        "changes": "Building coordinates rounded to metres. Mapped walking edges deduplicated for display. Both layers grouped into 2 km tiles.",
+        "tiles": index,
+    }
     (output/"index.json").write_text(json.dumps(manifest,separators=(",",":"))+"\n")
     active = set(index.values())
     for old in output.glob("*.json.gz"):

@@ -71,7 +71,8 @@ export function putSaved(key, value) {
   }
 }
 export function download(object) {
-  const url = URL.createObjectURL(new Blob([JSON.stringify(object)], { type: 'application/json' }));
+  const report = { ...object, dataLicenceNotice: 'https://akkauppi.github.io/olis-pitany-menna-autolla/data-sources.html' };
+  const url = URL.createObjectURL(new Blob([JSON.stringify(report)], { type: 'application/json' }));
   const link = document.createElement('a');
   link.href = url;
   link.download = 'espoo-walking-scores.json';

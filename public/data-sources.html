@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Map data and licences · Espoo on foot</title>
+    <link rel="icon" href="./walks/parking-walk-icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./atlas/style.css" />
+    <link rel="stylesheet" href="./walks/style.css" />
+  </head>
+  <body>
+    <main class="source-notice">
+      <nav>
+        <a id="back-to-map" href="./" data-fi="← Karttaan">← Back to map</a>
+        <select id="language" aria-label="Suomi / English"><option value="fi">FI</option><option value="en">EN</option></select>
+      </nav>
+      <h1 data-fi="Kartta-aineistot ja lisenssit">Map data and licences</h1>
+      <p data-fi="Tiedot koskevat marraskuussa 2026 julkaistua karttaa. Jos päivität tutkimusalueen aineistoja, niiden omat hakupäivät löytyvät ladattavasta tutkimustiedostosta.">These credits cover the November 2026 map. If you refresh a study area, its exported study file records the dates of the new data.</p>
+
+      <h2 data-fi="© Espoon kaupunki">© City of Espoo</h2>
+      <p data-fi="Rakennukset, osoitteet, kaupunginosat ja vesialueet, marraskuu 2026. Tapiola–Otaniemen vertailualueen rakennukset ja vesialueet ovat 30.8.2026 päivätyistä aineistoista. Yhdistimme osoitteet rakennuksiin, valitsimme pisteet kävelyreittien lähtöpaikoiksi ja yksinkertaistimme kartan geometrioita. Huoneistomäärät perustuvat rakennusaineistoon.">Buildings (Rakennukset), addresses (Osoitteet), districts (Kaupunginosat) and water areas (Vesialueet), November 2026. The Tapiola–Otaniemi reference uses building and water extracts from 30 August 2026. We matched addresses to buildings, selected building points as walking origins and simplified map geometry. Apartment counts come from the building data.</p>
+      <p><a href="https://www.espoo.fi/fi/paikkatiedon-avoin-data" data-fi="Espoon paikkatiedon avoin data">Espoo open geographic data</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+
+      <h2 data-fi="© Helsingin seudun ympäristöpalvelut HSY">© Helsinki Region Environmental Services HSY</h2>
+      <p data-fi="Pääkaupunkiseudun väestötietoruudukko 2025, ruutukoko 250 m. Väestötiedon avulla valitsimme kaupunginosien aloituspisteet. Vertailualueella käytämme valittuja ruuturajoja ja ruutujen asukaslukuja.">Population grid of the Helsinki metropolitan area, 2025 edition, 250 m cells. We used the population counts to choose starting points for the district picker. The reference study retains selected cell boundaries and population totals.</p>
+      <p><a href="https://www.hsy.fi/ymparistotieto/avoindata/avoin-data---sivut/paakaupunkiseudun-vaestotietoruudukko/" data-fi="HSY:n väestötietoruudukko">HSY population grid</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+
+      <h2>© OpenStreetMap contributors</h2>
+      <p data-fi="Koko kaupungin kävelyverkko perustuu OpenStreetMap Francen jakamaan Uudenmaan otteeseen 25.11.2026. Vertailualueen verkko on 30.8.2026 päivätyssä lähdeaineistossa. Rajasimme verkon, sovelsimme kulkurajoituksia ja laskimme yhteyksien pituudet. Myös verkkoon johtavat kartoitetut kulkuyhteydet ja osa palvelupisteistä perustuvat OpenStreetMapiin. Kävelyverkko ja siitä johdetut reittiaineistot ovat ladattavissa ODbL 1.0 -lisenssillä.">The citywide walking network uses the Uusimaa extract distributed by OpenStreetMap France on 25 November 2026. The reference network comes from the 30 August 2026 source snapshot. We clipped the network, applied pedestrian access rules and calculated edge lengths. Mapped access paths and some service locations also come from OpenStreetMap. The adapted walking database and derived routing data are available under ODbL 1.0.</p>
+      <p><a href="https://www.openstreetmap.org/copyright" data-fi="OpenStreetMapin tekijätiedot">OpenStreetMap copyright</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a></p>
+      <p><a href="./atlas/espoo-walk.bin.gz" download data-fi="Lataa kävelyverkko">Download the walking graph</a> · <a href="./atlas/home-access.json" download data-fi="Kulku rakennuksilta verkkoon">Building access paths</a> · <a href="https://github.com/akkauppi/olis-pitany-menna-autolla/tree/main/public/atlas" data-fi="Muut aineistot">Other data files</a></p>
+
+      <h2 data-fi="© Tilastokeskus">© Statistics Finland</h2>
+      <p data-fi="Kuntapohjaiset tilastointialueet 2026, mittakaava 1:1 000 000. Rajasimme Espoon kunta-alueen kaupunginosittain, poistimme vesialueita ja yleistimme rantaviivaa kartan esitystarkkuuteen.">Municipality-based statistical units 2026, scale 1:1,000,000. We clipped Espoo’s municipal land geometry by district, removed water areas and simplified the shoreline for display.</p>
+      <p><a href="https://stat.fi/fi/palvelut/tilastodatapalvelut/paikkatietoaineistot/tilastointialueet/kuntapohjaiset-tilastointialueet" data-fi="Tilastokeskuksen alueaineisto">Statistics Finland geographic data</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+
+      <h2 data-fi="Kirjastot ja joukkoliikenne">Libraries and public transport</h2>
+      <p data-fi="Helsingin kaupungin Palvelukartta ylläpitää kirjastojen toimipiste- ja sisäänkäyntitietoja. Valitsimme Espoon yleiset kirjastot 27.11.2026 haetusta aineistosta. © HSL, 27.11.2026 toimitettu GTFS-aineisto. Poimimme nousupaikat ja ryhmittelimme raideliikenteen pisteet asemittain. Metroasemien kartoitetut sisäänkäynnit kadulta perustuvat OpenStreetMapiin.">City of Helsinki Service Map administers the library locations and entrances. We selected Espoo’s public branches from the 27 November 2026 extract. © HSL, GTFS feed delivered 27 November 2026. We selected boarding points and grouped rail points by station. Mapped metro street entrances come from OpenStreetMap.</p>
+      <p><a href="https://servicemap.hel.fi" data-fi="Helsingin kaupungin Palvelukartta">City of Helsinki Service Map</a> · <a href="https://www.hsl.fi/en/hsl/open-data" data-fi="HSL:n avoin data">HSL open data</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+    </main>
+    <script type="module">
+      import { lang, bindLanguageSwitch } from './atlas/i18n.js';
+      document.documentElement.lang = lang;
+      if (lang === 'fi') {
+        document.title = 'Kartta-aineistot ja lisenssit · Olis pitäny mennä autolla?';
+        for (const el of document.querySelectorAll('[data-fi]')) el.textContent = el.dataset.fi;
+      }
+      document.getElementById('back-to-map').href = './?lang=' + lang;
+      bindLanguageSwitch(document.getElementById('language'));
+    </script>
+  </body>
+</html>
