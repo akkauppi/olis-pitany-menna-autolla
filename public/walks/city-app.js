@@ -4,7 +4,7 @@ import { serviceGroups } from '../atlas/service-catalogue.js';
 import { cityPointAccess, cityCustomDistances, cityRoutes } from '../atlas/workplaces.js';
 import { loadCityHomes, CITY_CATEGORIES } from './city-data.js';
 import { aggregate, evaluateHome, groupHomes } from './city-scores.js';
-import { recreationPanel } from './recreation.js';
+import { recreationPanel, recreationReading, watersideSection } from './recreation.js';
 import { buildingInspector } from './building-inspector.js';
 import { residentialScale } from './colour-scale.js';
 import { colourKey, displayScore, scoreReading, showRating } from './colour-key.js';
@@ -63,7 +63,6 @@ export async function startCity(picker) {
       )
     );
   document.body.classList.add('city-scope');
-  const showRecreation = recreationPanel(metadata.graphVersion);
   const osm = source.services.map((s) => ({
     ...s,
     category: ['supermarket', 'convenience'].includes(s.category) ? 'grocery' : s.category,
@@ -200,6 +199,24 @@ export async function startCity(picker) {
     schedule();
   }
   const overlay = routeOverlay(schedule, frameRoutes);
+  let recreationRoute = null;
+  function selectRecreationRoute(place) {
+    if (place) {
+      if (recreationRoute?.place === place) frameRoutes(overlay.visible().filter(r => r.key === 'recreation').flatMap(r => r.points));
+      recreationRoute = { home: pin || homes[homeIndex], place };
+      $('score-map').querySelector('canvas').focus();
+    } else {
+      if (!recreationRoute) return;
+      recreationRoute = null;
+    }
+    schedule();
+  }
+  const showRecreation = recreationPanel(metadata.graphVersion, selectRecreationRoute);
+  $('service-routes').textContent = t('Back to service routes', 'Palaa palvelureitteihin');
+  $('service-routes').onclick = () => {
+    selectRecreationRoute(null);
+    $('score-map').querySelector('canvas').focus();
+  };
   const sites = citySites(homes, osm, state, save, schedule, (p, z) => {
     anchor = p;
     map.focus(p, z);
@@ -400,24 +417,35 @@ export async function startCity(picker) {
     $('home-head').closest('table').hidden = !items.length;
     $('home-reading').querySelector('.section-head').hidden = !selected;
     $('home-description').hidden = !selected;
-    const paths = items.filter((d) => d.site && d.distance != null && d.distance >= 0);
+    if (recreationRoute?.home !== h) recreationRoute = null;
+    const recreation = recreationRoute?.place;
+    $('service-routes').hidden = !recreation;
+    const section = watersideSection(recreation);
+    $('shore-map-key').hidden = !recreation;
+    if (recreation) $('shore-map-key').textContent = section.length
+      ? t('The solid line shows your walk, the ring marks arrival, and the dashes follow the reviewed waterside path.',
+          'Yhtenäinen viiva näyttää kävelyreitin ja rengas saapumiskohdan. Katkoviiva näyttää tarkistetun rantapolun.')
+      : t('The ring marks where the measured walk ends.', 'Rengas osoittaa, mihin mitattu kävelyreitti päättyy.');
+    const paths = recreation
+      ? [{ key: 'recreation', title: recreation.name, site: recreation.endpoint, distance: recreation.distanceMm }]
+      : items.filter(d => d.site && d.distance != null && d.distance >= 0);
+    const useEntry = h && !pin && (recreation || h.access);
     overlay.set(
-      h ? JSON.stringify([h.point, paths.map((d) => [d.key, d.site.point, d.distance])]) : null,
+      h ? JSON.stringify([h.point, h.node, paths.map(d => [d.key, d.site.point, d.distance])]) : null,
       async () => {
-        const traced = await cityRoutes(
-          h.point,
-          paths.map((d) => ({ id: d.key, point: d.site.point })),
-          h.access
-            ? {
-                graphVersion: metadata.graphVersion,
-                node: h.node,
-                connectorMm: h.connectorMm,
-                points: h.access.points
-              }
-            : null
-        );
-        return traced.map((r, i) => ({ ...r, ...routeStyle(r.id, paths[i].title, r.distanceMm) }));
-      }
+        const entry = useEntry ? {
+          graphVersion: metadata.graphVersion, node: h.node, connectorMm: h.connectorMm,
+          points: h.access?.points ?? [h.point]
+        } : null;
+        const traced = await cityRoutes(h.point, paths.map(d => ({ id: d.key, point: d.site.point })),
+          entry, recreation ? metadata.graphVersion : null);
+        return traced.map((r, i) => {
+          const style = routeStyle(r.id, paths[i].title, r.distanceMm);
+          if (recreation) style.label = recreation.name + ' · ' + recreationReading(r.distanceMm);
+          return { ...r, ...style };
+        });
+      },
+      Boolean(recreation)
     );
     const score = h ? (pin ? pinAccessScore() : statistics.scores[homeIndex]) : null;
     showCalculation(items, state, score, homeScale);
@@ -529,6 +557,7 @@ export async function startCity(picker) {
       selectedPoint: selected,
       selectedHomeId: inspectedId,
       drop: placingHome,
+      watersideSection: section,
       routes: overlay.visible()
     };
   }
@@ -545,7 +574,12 @@ export async function startCity(picker) {
       $('area-denominator').hidden =
         !housing;
     $('site-control').hidden = $('site-reading').hidden = housing;
-    if (!housing) overlay.set(null);
+    if (!housing) {
+      recreationRoute = null;
+      $('service-routes').hidden = true;
+      $('shore-map-key').hidden = true;
+      overlay.set(null);
+    }
     $('register-search').hidden = !housing;
     $('site-search-box').hidden = housing;
     if (

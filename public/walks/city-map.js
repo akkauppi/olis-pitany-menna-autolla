@@ -417,6 +417,20 @@ export function cityMap(container, { districts, homes, cells, cellSize = 250, on
     backdrop(c, ratio);
     drawHomes(c, close);
     drawSites(c);
+    if (view.watersideSection?.length) {
+      g.save();
+      g.beginPath();
+      view.watersideSection.forEach((point, i) => {
+        const [x, y] = c.screen(point);
+        if (i === 0) g.moveTo(x, y);
+        else g.lineTo(x, y);
+      });
+      g.lineWidth = 3;
+      g.strokeStyle = '#644494';
+      g.setLineDash([5, 3]);
+      g.stroke();
+      g.restore();
+    }
     const boxes = drawRoutes(g, view.routes, c.screen, c.w, c.h);
     boxes.push([0, c.h - 36, Math.min(120, c.w * 0.28), c.h], [c.w - 35, 0, c.w, 45]);
     if (view.selectedPoint) {

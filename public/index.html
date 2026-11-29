@@ -136,7 +136,8 @@
               </div>
               <div id="route-controls" hidden>
                 <div id="route-choices"></div>
-                <button id="fit-routes" hidden></button><span role="status" id="route-status"></span>
+                <span id="shore-map-key" hidden></span>
+                <button id="service-routes" hidden></button><button id="fit-routes" hidden></button><span role="status" id="route-status"></span>
               </div>
               <div class="map-foot">
                 <span id="map-legend"></span>
@@ -174,6 +175,8 @@
             <details class="calculation" id="recreation" hidden>
               <summary id="recreation-title"></summary>
               <p id="recreation-note"></p>
+              <label for="shore-activity" id="shore-activity-label"></label>
+              <select id="shore-activity"></select>
               <div id="recreation-results" role="status"></div>
             </details>
             <details id="building-inspector" hidden>

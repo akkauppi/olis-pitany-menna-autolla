@@ -162,6 +162,33 @@ try {
     await ready(example);
     assert.equal(await example.inputValue('#rule'), 'threshold');
     assert.equal(await example.locator('#summary-score').textContent(), 'Espoo comparison · 36 / 100');
+    await example.goto(url + '?building=101843289C&lang=fi');
+    await ready(example);
+    await example.locator('#recreation-title').click();
+    const lake = example.locator('#recreation-results details').nth(1);
+    await lake.locator('summary').click();
+    for (const [activity, name, walk] of [
+      ['path', 'Oittaan rantapolku', 'noin 510 m'],
+      ['pier', 'Oittaan uimalaiturin alku', 'noin 560 m']
+    ]) {
+      await example.selectOption('#shore-activity', activity);
+      assert((await lake.locator('summary').innerText()).includes(name));
+      assert((await lake.locator('summary').innerText()).includes(walk));
+      await lake.getByRole('button', { name: new RegExp(name) }).click();
+      const route = example.locator('#route-choices button').filter({ hasText: name });
+      await route.waitFor();
+      assert((await route.innerText()).includes(walk));
+      assert.equal(await example.locator('#route-choices button').count(), 1);
+      assert.equal((await example.locator('#shore-map-key').innerText()).includes('Katkoviiva'), activity === 'path');
+      await example.click('#service-routes');
+      await example.waitForFunction(() => document.querySelectorAll('#route-choices button').length > 1);
+    }
+    await example.goto(url + '?building=101119332X&lang=en');
+    await ready(example);
+    await example.locator('#recreation-title').click();
+    await example.locator('#recreation-results summary').first().waitFor();
+    assert.match(await lake.locator('summary').innerText(), /No mapped walk to a reviewed destination/);
+    assert.equal(await example.locator('#recreation-results button').count(), 0);
   } finally {
     await savedContext.close();
   }
@@ -313,6 +340,13 @@ try {
   await p.locator('#calc-title').click();
   assert(await p.locator('#calc-total').isVisible());
   assert(await p.locator('#cell-calculation').isHidden());
+  await p.locator('#recreation-title').click();
+  await p.selectOption('#shore-activity', 'path');
+  const pinSea = p.locator('#recreation-results details').first();
+  await pinSea.locator('summary').click();
+  await pinSea.getByRole('button').first().click();
+  await p.waitForFunction(() => document.querySelectorAll('#route-choices button').length === 1 &&
+    document.querySelector('#shore-map-key').textContent.includes('waterside path'));
   await p.click('#sites-mode');
   await p.fill('#site-search', 'Sellon kirjasto');
   await p.waitForFunction(() => document.querySelector('#rank-rows').textContent.includes('1,686'));

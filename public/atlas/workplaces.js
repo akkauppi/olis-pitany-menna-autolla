@@ -161,7 +161,7 @@ export function cityPointAccess(originAbsoluteXY, sites, entry = null, graphVers
   return cityCall({ kind: 'access', originPoint: originAbsoluteXY, entry, graphVersion }, sites);
 }
 
-export function cityRoutes(originAbsoluteXY, destinations = [], entry = null) {
+export function cityRoutes(originAbsoluteXY, destinations = [], entry = null, graphVersion = null) {
   if (!destinations.length) return Promise.resolve([]);
-  return cityCall({ kind: 'routes', originPoint: originAbsoluteXY, entry }, destinations);
+  return cityCall({ kind: 'routes', originPoint: originAbsoluteXY, entry, graphVersion }, destinations);
 }

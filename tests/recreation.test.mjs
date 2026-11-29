@@ -5,7 +5,7 @@ import { gunzipSync } from 'node:zlib';
 import { openWorkplaceGraph } from '../public/atlas/workplace-worker.js';
 import { packCityHomes, packCitySites } from '../public/atlas/city-routing.js';
 import { decodeCityHomes } from '../public/walks/city-data.js';
-import { recreationDistances, recreationSites } from '../public/walks/recreation.js';
+import { recreationDistances, recreationSites, reviewedDestinations, watersideSection } from '../public/walks/recreation.js';
 import { recreationGraph } from '../public/walks/recreation-vertices.js';
 import { schoolWeights } from '../public/atlas/service-score.js';
 
@@ -34,6 +34,25 @@ test('reviewed recreation walks end on their exact graph vertices and respect di
       const results = recreationDistances(graph.city.access(s.point, samples));
       assert.equal(results.find(p => p.id === place).distanceMm, 0);
     }
+  }
+  const origin = homes.find(h => h.id === '101843289C');
+  const results = recreationDistances(graph.city.access(origin.point, samples, false, origin));
+  for (const [activity, node, mm] of [
+    ['any', '433339359', 512243], ['path', '433339359', 512243], ['pier', '14107654439', 559678]
+  ]) {
+    const [place] = reviewedDestinations(results, 'lake', activity);
+    assert.equal(place.endpoint.id, node);
+    assert.equal(place.distanceMm, mm);
+    const [route] = graph.city.access(origin.point, packCitySites([place.endpoint]), true, { ...origin, points: origin.access?.points ?? [origin.point] });
+    assert.equal(route.distanceMm, mm);
+    assert.deepEqual(route.points.at(-1), place.endpoint.point);
+  }
+  assert.deepEqual(reviewedDestinations(results, 'park', 'path'), reviewedDestinations(results, 'park', 'pier'));
+  for (const section of ['otsolahtiWest', 'otsolahtiEast']) {
+    const start = recreationSites.find(s => s.section === section);
+    const [park] = reviewedDestinations(recreationDistances(graph.city.access(start.point, samples)), 'sea', 'path');
+    assert.equal(park.id, 'otsolahti');
+    assert.deepEqual(watersideSection(park), recreationSites.filter(s => s.section === section).map(s => s.point));
   }
   assert.deepEqual(recreationDistances([]).find(p => p.id === 'otsolahti').categories, ['sea', 'park']);
   assert(recreationDistances([]).every(p => p.distanceMm === null));

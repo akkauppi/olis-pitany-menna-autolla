@@ -2,6 +2,7 @@ import { t } from '../atlas/i18n.js';
 import { $, reading } from './controls.js';
 
 const colours = {
+  recreation: '#08788A',
   grocery: '#176945',
   pharmacy: '#A04775',
   library: '#246787',
@@ -52,7 +53,7 @@ export function routeOverlay(paint, frame) {
     }
     fit.hidden = !paths.length;
   }
-  function set(key, resolve) {
+  function set(key, resolve, fitOnLoad = false) {
     if (key === currentKey) return;
     currentKey = key;
     paths = [];
@@ -73,6 +74,7 @@ export function routeOverlay(paint, frame) {
           ? ''
           : t('No mapped route from this point.', 'Tästä pisteestä ei löydy kävelyreittiä.');
         buttons();
+        if (fitOnLoad && paths.length) frame(paths.flatMap(p => p.points));
         paint();
       })
       .catch(() => {
@@ -83,7 +85,7 @@ export function routeOverlay(paint, frame) {
         retry.textContent = t('Retry', 'Yritä uudelleen');
         retry.onclick = () => {
           currentKey = null;
-          set(key, resolve);
+          set(key, resolve, fitOnLoad);
         };
         choices.replaceChildren(retry);
       });

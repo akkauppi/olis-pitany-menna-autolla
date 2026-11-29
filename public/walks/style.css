@@ -408,6 +408,8 @@ dialog h2 {
 .btns button,
 .job-row button,
 #fit-routes,
+#service-routes,
+#recreation-results button,
 .rank-actions button {
   border: 1px solid var(--ink);
   border-radius: 0;
@@ -672,6 +674,7 @@ footer {
   outline: 2px solid var(--route-colour);
   outline-offset: -1px;
 }
+#shore-map-key,
 #route-status {
   font-size: 12px;
   color: var(--muted);
@@ -913,3 +916,8 @@ footer {
 .calc-controls select {
   display: block;
 }
+
+#shore-activity-label { display: block; }
+#shore-activity { max-width: 100%; margin: 4px 0 10px; }
+#recreation-results details { padding-block: 4px; }
+#recreation-results li { margin-block: 5px; }
