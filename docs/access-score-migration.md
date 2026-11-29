@@ -39,6 +39,8 @@ Oittaa’s bus stop is 101.963 m away. Its bus contribution is about 14.47 point
 
 Regression tests read the shipped housing, service and routing snapshots. They also reproduce the Luonnottarenpolku Family scores of 45.38 and 44.55, the apartment-weighted grid result of 50.90408, and the Aalto-yliopisto metro union of 500 apartments across catchments of 421 and 98. The historical inputs are identified in the [baseline memo](espoo-scoring-research-memo.md).
 
+The [Espoo district comparison](district-access/README.md) tests these bounds across the residential register, including housing-matched areas, buildings with similar walks and the three scoring rules.
+
 ## Next release decision
 
 Before replacing the city headline, attach versioned geographic coverage assessments to observations and propagate the evidence results through personal scores, pins, grid aggregates, the legend and exports. For the planned relative view, freeze a housing cohort and compare only compatible, exact, unrounded scores. Count the apartments strictly below a score plus half the apartments tied, then divide by total assessed apartments and multiply by 100. A pin contributes no population mass. Include exact zeros, publish the coverage denominator and withhold the percentile for a bounded score. Fixed raw map bands, saved-settings migration, percentile implementation, complete scenario identities and population sensitivity reporting are pending.
