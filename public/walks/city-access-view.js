@@ -109,7 +109,7 @@ export function setupAccessKey(state, save, render) {
       ? t('Each registered apartment has equal weight. Tied scores share a position. Changing the selected activities can change the comparison population. Pins use the same reference.','Jokainen rekisteröity asunto painaa yhtä paljon. Tasapisteet jakavat sijan. Kohdevalinnat voivat muuttaa vertailujoukkoa. Testipisteet käyttävät samaa vertailujoukkoa.')
       : mode === 'evidence' ? t('The lower end uses the walks we can support. The upper end allows for missing routes or a closer destination. For example, 40–70 is a range 30 points wide. A range of 0–100 leaves the score entirely open.',
         'Alaraja perustuu aineistolla perusteltaviin kävelyreitteihin. Yläraja huomioi, että reitti voi puuttua tai lähempänä voi olla toinen kohde. Esimerkiksi 40–70 on 30 pisteen levyinen väli. Väli 0–100 jättää pistemäärän täysin avoimeksi.')
-      : t('Grid cells average building results by apartment count. Missing destinations can widen the range. The same numerical bands apply across Espoo.','Ruuduissa rakennusten tulokset painotetaan asuntomäärillä. Puuttuvat kohteet voivat leventää pisteväliä. Kaikkialla Espoossa käytetään samoja pisterajoja.');
+      : t('Tiles average scored homes by apartment count. Tiles with no scored homes are blank. Missing destinations can widen the range. The same numerical bands apply across Espoo.','Ruutujen keskiarvossa ovat mukana pisteytetyt kodit asuntomäärillä painotettuina. Ruutu jää tyhjäksi, jos yhdelläkään kodilla ei ole pisteitä. Puuttuvat kohteet voivat leventää pisteväliä. Kaikkialla Espoossa käytetään samoja pisterajoja.');
   };
 }
 
@@ -137,6 +137,18 @@ export function populationText(a) {
     ' · '+t('Mean for complete routes','Kaikkien reittien keskiarvo')+' '+points(a.recordedCandidateMean)+
     ' ('+fmt(a.includedApartments)+' '+t('included','mukana')+', '+fmt(a.excludedApartments)+' '+t('excluded','ulkopuolella')+').';
 }
+export function tileCoverage(cell) {
+  if (cell.scoredHomes.status === 'pending') return statusText(cell.scoredHomes);
+  return fmt(cell.scoredHomes.apartments)+' / '+fmt(cell.apartments)+' '+
+    t('apartments included in the tile score', 'asuntoa mukana ruudun pisteissä');
+}
+export function tileText(cell) {
+  const scored = cell.scoredHomes, coverage = tileCoverage(cell);
+  if (scored.status === 'pending') return coverage;
+  if (!scored.apartments) return t('No scored homes in this tile.', 'Ruudussa ei ole pisteytettyjä koteja.')+' '+coverage;
+  return fixedLabel+' '+points(scored.recordedCandidateMean)+' / 100 · '+evidenceLabel+' '+
+    range(scored.lower,scored.upper)+' · '+coverage;
+}
 export function evidenceCell(cell, homes, stats) {
   $('cell-calculation').hidden = !cell;
   if (!cell) return;
@@ -144,9 +156,10 @@ export function evidenceCell(cell, homes, stats) {
   const body = $('cell-rows'); body.replaceChildren();
   for (const i of cell.indices) {
     const r = stats.rows[i].result;
+    if (!homes[i].units || !Number.isFinite(r.recordedCandidateScore)) continue;
     rowInto(body,[homes[i].id,fmt(homes[i].units),points(r.recordedCandidateScore),range(r.lower,r.upper)]);
   }
-  $('cell-total').textContent = populationText(stats.cells[homes[cell.indices[0]].cell]);
+  $('cell-total').textContent = tileText(stats.cells[homes[cell.indices[0]].cell]);
 }
 
 export function categoryDifference(first, second) {

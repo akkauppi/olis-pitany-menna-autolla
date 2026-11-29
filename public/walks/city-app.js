@@ -12,7 +12,7 @@ import { recreationPanel, shoreModel, coverageNote, shoreActivities, shoreActivi
 import { buildingInspector } from './building-inspector.js';
 import { cityScenario, calculateCityStatistics, pendingCityStatistics, createCityRowCache, assessCityHome, REFERENCE_POLICY } from './city-access.js';
 import { aggregatePopulation } from './access-population.js';
-import { points, statusText, accessRating, mapValue, setupAccessKey, evidenceCalculation, evidenceCell, populationText, differenceText } from './city-access-view.js';
+import { points, statusText, accessRating, mapValue, setupAccessKey, evidenceCalculation, evidenceCell, populationText, tileText, tileCoverage, differenceText } from './city-access-view.js';
 import { colourKey, showRating } from './colour-key.js';
 import { cityMap } from './city-map.js';
 import { citySites } from './city-sites.js';
@@ -159,10 +159,12 @@ export async function startCity(picker) {
       }
       if (hit.cellIndex != null) {
         const cell = cells[hit.cellIndex];
-        const i = cell.indices.reduce(
+        const scored = cell.indices.filter(i => homes[i].units > 0 && Number.isFinite(statistics.rows[i].result.recordedCandidateScore));
+        if (!scored.length) return;
+        const i = scored.reduce(
           (best, i) =>
             separation(homes[i].point, hit.point) < separation(homes[best].point, hit.point) ? i : best,
-          cell.indices[0]
+          scored[0]
         );
         selectHome(i, false);
         gridSelected = true;
@@ -574,10 +576,12 @@ export async function startCity(picker) {
       ? rating.secondary
       : fmt(metadata.units) + ' ' + t('apartments', 'asuntoa');
     if (selectedCell) {
-      const cellRating = accessRating(statistics.cells[homes[homeIndex].cell],statistics.reference,state.colourMode === 'relative' ? 'evidence' : state.colourMode);
+      const cell = statistics.cells[homes[homeIndex].cell];
+      const cellRating = accessRating(cell.scoredHomes,statistics.reference,state.colourMode === 'relative' ? 'evidence' : state.colourMode);
       $('map-title').textContent = t('Selected 250 m grid cell', 'Valittu 250 metrin karttaruutu');
       showRating(cellRating);
-      $('area-mean').textContent = cellRating.secondary;
+      if (cell.scoredHomes.status === 'empty') $('summary-score').textContent = t('No scored homes', 'Ei pisteytettyjä koteja');
+      $('area-mean').textContent = [cellRating.secondary && cell.scoredHomes.apartments ? cellRating.secondary : '', tileCoverage(cell)].filter(Boolean).join(' · ');
     }
     $('area-denominator').textContent = 'Espoo · '+populationText(statistics.city);
     const district = districts.districts.find(d=>d.id === $('city-district').value);
@@ -704,7 +708,7 @@ export async function startCity(picker) {
       mode: state.mode,
       individualPercentiles: housing && state.colourMode === 'relative',
       homeResult: i=>statistics.rows[i].result,
-      cellResult: i=>statistics.cells[i],
+      cellResult: i=>statistics.cells[i].scoredHomes,
       tooltip: hit => {
         if (scoringOff) return statusText(statistics.scenario.profile);
         const i = hit.homeIndex;
@@ -712,7 +716,7 @@ export async function startCity(picker) {
           const rating = accessRating(statistics.rows[i].result,statistics.reference,state.colourMode);
           return homes[i].id+' · '+rating.primary+' · '+rating.secondary;
         }
-        return hit.cellIndex == null ? '' : populationText(statistics.cells[hit.cellIndex]);
+        return hit.cellIndex == null ? '' : tileText(statistics.cells[hit.cellIndex]);
       },
       routes: [],
       ...view

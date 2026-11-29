@@ -126,6 +126,23 @@ try {
     await example.click('#reading-link');
     assert(await example.locator('#cell-total').isVisible());
     assert.match(await example.locator('#map-title').innerText(), /250 m grid cell/i);
+    // Check a real mixed tile and a tile without any Everyday scores at grid zoom.
+    for (const [id, included, total] of [['1042483278',41,45], ['103254568H',0,2]]) {
+      await example.goto(url + '?building=' + id + '&lang=en');
+      await ready(example);
+      await example.selectOption('#profile','everyday');
+      await example.selectOption('#colour-mode','fixed');
+      await example.waitForFunction(([n,t]) => document.querySelector('#cell-total').textContent.includes(n+' / '+t+' apartments included'), [included,total]);
+      for (let i = 0; i < 6; i++) await gridMap.press('-');
+      await gridMap.press('Enter');
+      if (included) {
+        await example.waitForFunction(() => document.querySelector('#map-title').textContent.includes('250 m grid cell'));
+        assert.match(await example.locator('#summary-score').innerText(), /16\.5/);
+        assert.match(await example.locator('#area-mean').innerText(), /41 \/ 45/);
+      } else {
+        await example.waitForFunction(() => document.querySelector('#cell-calculation').hidden);
+      }
+    }
     // A first visit on a phone exposes lookup and the map, with secondary choices one tap away.
     await example.setViewportSize({ width: 390, height: 844 });
     await example.goto(url + '?lang=fi');

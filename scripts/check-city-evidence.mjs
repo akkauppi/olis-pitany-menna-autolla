@@ -135,6 +135,11 @@ try {
   assert.equal(areaScore.apartments,city.units);assert.equal(reference.apartments,city.complete);
   close(areaScore.lower,city.lower/city.units);close(areaScore.upper,city.upper/city.units);
   assert.equal(exported.cells.reduce((s,c)=>s+c.apartments,0),city.units);
+  assert.equal(exported.cells.reduce((s,c)=>s+c.scoredHomes.apartments,0),city.complete);
+  for(const c of exported.cells) {
+    assert.equal(c.scoredHomes.apartments,c.includedApartments);
+    assert.equal(c.scoredHomes.recordedCandidateMean,c.recordedCandidateMean);
+  }
   close(exported.cells.reduce((s,c)=>s+c.apartments*c.lower,0)/city.units,areaScore.lower);
   await withText(page,'#area-denominator',f.format(areaScore.lower)+'–'+f.format(areaScore.upper));
   const rank=100*(city.below+.5*city.tied)/city.complete;

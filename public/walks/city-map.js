@@ -233,8 +233,10 @@ export function cityMap(container, { districts, water, homes, cells, cellSize = 
       for (let i = 0; i < cells.length; i++) {
         const cell = cells[i];
         if (!inView(cell.point, c, half)) continue;
+        const scored = homesMode ? view.cellResult(i) : null;
+        if (scored?.status === 'empty') continue;
         const [x, y] = c.screen(cell.point);
-        g.fillStyle = homesMode ? view.colourScale.colour(view.cellResult?.(i)) : '#c1c4b5';
+        g.fillStyle = homesMode ? view.colourScale.colour(scored) : '#c1c4b5';
         g.fillRect(x - width / 2, y - width / 2, width, width);
         if (!homesMode && reached?.[i] > 0) {
           g.fillStyle = reachedColour;
@@ -490,7 +492,8 @@ export function cityMap(container, { districts, water, homes, cells, cellSize = 
         });
       } else {
         const cell = indices.get(key(tileX(point[0]), tileY(point[1])));
-        if (cell?.index >= 0) result.cellIndex = cell.index;
+        if (cell?.index >= 0 && (view.mode === 'sites' ||
+            (view.colourScale && Number.isFinite(view.cellResult(cell.index).recordedCandidateMean)))) result.cellIndex = cell.index;
       }
     }
     return result;

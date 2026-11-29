@@ -6,7 +6,7 @@ import { EVERYDAY_BENCHMARK } from '../public/walks/access-score.js';
 import { benchmarkInputs, evaluateBenchmark } from '../public/walks/benchmark-replay.js';
 import {
   assessCityHome, calculateCityStatistics, cityScenario, cityStatistics, identity, REFERENCE_POLICY,
-  createCityRowCache, pendingCityStatistics, replayCitySelection
+  createCityRowCache, gridCellStatistics, pendingCityStatistics, replayCitySelection
 } from '../public/walks/city-access.js';
 import { decodeCityHomes } from '../public/walks/city-data.js';
 
@@ -49,6 +49,11 @@ test('public selection, benchmark, conditional reference and area bounds reconci
   assert.deepEqual([selected.score, selected.recordedCandidateScore, selected.routeCoverage], [null, selected.lower, 'complete']);
   assert.deepEqual([missingOrigin.reason, missingRoutes.routeCoverage, missingRoutes.lower],
     ['origin_unresolved', 'none', 0]);
+  assert.equal(stats.cells[0].scoredHomes.apartments, oittaa.units);
+  close(stats.cells[0].scoredHomes.lower, selected.lower);
+  close(stats.cells[0].scoredHomes.upper, selected.upper);
+  close(stats.cells[0].scoredHomes.recordedCandidateMean, selected.recordedCandidateScore);
+  assert.equal(stats.cells[1].scoredHomes.status, 'empty');
   assert.equal(stats.city.apartments, total);
   assert.equal(stats.cells[0].apartments + stats.cells[1].apartments, total);
   close(stats.city.lower, selected.lower * oittaa.units / total);
@@ -222,4 +227,20 @@ test('the uncertainty map distinguishes interval widths independently of positio
   assert.equal(colour(100, 100), colour(0, 0));
   assert.equal(new Set([[60,60], [60,61], [40,70], [20,90], [0,100]].map(pair => colour(...pair))).size, 5);
   assert.notEqual(colour(0,100), mapValue({status:'pending'}, 'evidence'));
+});
+
+test('tile averages weight scored apartments, including measured zero and excluding missing scores and pins', () => {
+  const row = (units, score, upper) => ({units, result: {status:'bounded', recordedCandidateScore:score, lower:score ?? 0, upper}});
+  const rows = [row(3,0,20), row(1,80,100), row(90,null,100), row(0,100,100)];
+  const cell = gridCellStatistics(rows);
+  assert.equal(cell.apartments,94);
+  assert.equal(cell.scoredHomes.apartments,4);
+  assert.equal(cell.scoredHomes.recordedCandidateMean,20);
+  assert.equal(cell.scoredHomes.lower,20);
+  assert.equal(cell.scoredHomes.upper,40);
+  assert.equal(gridCellStatistics([row(1,0,0)]).scoredHomes.recordedCandidateMean,0);
+  assert.equal(gridCellStatistics([row(1,null,100)]).scoredHomes.recordedCandidateMean,null);
+  const pending = gridCellStatistics([...rows,{units:1,result:{status:'pending'}}]).scoredHomes;
+  assert.equal(pending.status,'pending');
+  assert.equal(pending.recordedCandidateMean,null);
 });

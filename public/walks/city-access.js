@@ -129,10 +129,21 @@ function populationRow(home, index, scenario, state, sources, cache) {
   }
   return {units:home.units,result:scoreBuilding(scenario.profile,observations,context,prepared,false)};
 }
+// Keep full-stock evidence for area audits. The visible tile uses only apartments
+// whose building has a finite recorded score under this preference profile.
+export function gridCellStatistics(rows) {
+  const full = aggregatePopulation(rows);
+  const scored = aggregatePopulation(rows.filter(row => Number.isFinite(row.result?.recordedCandidateScore)));
+  if (full.status === 'pending') {
+    return { ...full, scoredHomes: { ...scored, status: 'pending', recordedCandidateMean: null, lower: null, upper: null } };
+  }
+  return { ...full, scoredHomes: scored };
+}
+
 function summarize(rows, cells, scenario) {
   const reference = buildWeightedReference(rows,{referenceId:scenario.referenceId});
   return {scenario,rows,reference,city:aggregatePopulation(rows),
-    cells:cells.map(cell=>aggregatePopulation(cell.indices.map(i=>rows[i])))};
+    cells:cells.map(cell=>gridCellStatistics(cell.indices.map(i=>rows[i])))};
 }
 export function cityStatistics(homes,cells,scenario,state,sources,cache=createCityRowCache()) {
   return summarize(homes.map((home,i)=>populationRow(home,i,scenario,state,sources,cache)),cells,scenario);
@@ -154,7 +165,7 @@ export function pendingCityStatistics(homes,cells,scenario,total) {
   const result={status:'pending',recordedCandidateScore:null,lower:null,upper:null};
   const area=apartments=>({status:'pending',apartments,lower:null,upper:null,
     recordedCandidateMean:null,includedApartments:0,excludedApartments:0});
-  return {calculating:true,scenario,rows:homes.map(h=>({units:h.units,result})),cells:cells.map(c=>area(c.units)),
+  return {calculating:true,scenario,rows:homes.map(h=>({units:h.units,result})),cells:cells.map(c=>({...area(c.units), scoredHomes:area(0)})),
     city:area(total),reference:{calculating:true,ready:false,apartments:0,totalApartments:total,percentile:()=>null}};
 }
 
