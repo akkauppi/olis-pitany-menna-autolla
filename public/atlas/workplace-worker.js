@@ -309,6 +309,8 @@ if (typeof WorkerGlobalScope !== 'undefined' && self instanceof WorkerGlobalScop
         } else if (kind === 'custom') {
           answer = graph.city.customDistances(homes, sites);
         } else {
+          if (data.graphVersion && data.graphVersion !== graph.metadata.version)
+            throw Error('Destination and walking graph editions differ.');
           if (data.entry && data.entry.graphVersion !== graph.metadata.version)
             throw Error('Housing and walking graph editions differ.');
           answer = graph.city.access(data.originPoint, sites, kind === 'routes', data.entry);

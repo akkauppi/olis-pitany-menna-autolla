@@ -38,9 +38,9 @@ export function showCalculation(items, state, score, scale) {
     const limit = item.workplace ? state.workLimit : state.limit;
     const points = 100 * walkCredit(item.distance, limit * 1000, state.rule);
     rowInto(body, [item.title, item.pending ? t('Calculating…', 'Lasketaan…') : reading(item.distance >= 0 ? item.distance : null),
-      number(item.pending ? NaN : points), String(item.weight), number(Number.isFinite(score) ? points * item.weight / total : NaN)]);
+      number(item.pending ? NaN : points), number(item.weight), number(Number.isFinite(score) ? points * item.weight / total : NaN)]);
   }
-  $('calc-total').textContent = t('Total importance', 'Tärkeyslukujen summa') + ' ' + total + ' · ' +
+  $('calc-total').textContent = t('Total importance', 'Tärkeyslukujen summa') + ' ' + number(total) + ' · ' +
     t('Service access', 'Saavutettavuus') + ' ' + number(score) + '/100. ' +
     (total === 0 ? t('Give at least one destination a positive importance.', 'Valitse ainakin yhdelle kohteelle tärkeys 1–5.')
       : !Number.isFinite(score) ? t('A score is unavailable for this selection.', 'Tälle valinnalle ei ole pistearviota.')

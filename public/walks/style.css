@@ -385,6 +385,9 @@ dialog h2 {
   margin: 0;
   min-height: 25px;
 }
+.school-stages { margin: 0 0 6px 12px; padding-inline-start: 8px; border-inline-start: 2px solid var(--rule); }
+.school-stages summary { cursor: pointer; }
+.school-stages p { margin-block: 6px; }
 .weight output {
   font: 12px var(--mono);
   color: var(--blue);

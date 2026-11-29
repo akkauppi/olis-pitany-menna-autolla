@@ -1,5 +1,5 @@
 import { locale, t } from '../atlas/i18n.js';
-import { HOME_PROFILES, schoolWeights } from '../atlas/service-score.js';
+import { HOME_PROFILES, SCHOOL_STAGES, schoolWeights } from '../atlas/service-score.js';
 export const proMode = new URLSearchParams(globalThis.location?.search).get('pro') === '1';
 export const $ = (id) => document.getElementById(id);
 export const fmt = (n) => n.toLocaleString(locale);
@@ -102,7 +102,7 @@ export function rowInto(tbody, items) {
 export function settings(saveKey, previousKey) {
   let state = getSaved(saveKey, previousKey ? getSaved(previousKey, {}) : {});
   const preferenceKey = 'espoo-walk-preferences-v1';
-  const preferenceFields = ['rule', 'limit', 'profile', 'weights', 'jobs', 'workLimit', 'colourMode'];
+  const preferenceFields = ['rule', 'limit', 'profile', 'weights', 'schoolShares', 'jobs', 'workLimit', 'colourMode'];
   const preferences = () => Object.fromEntries(preferenceFields.map((k) => [k, state[k]]));
   function save() {
     putSaved(
@@ -138,7 +138,14 @@ export function settings(saveKey, previousKey) {
   }
   if (Object.hasOwn(state.weights, 'school')) {
     const { school, ...other } = state.weights;
-    state.weights = { ...schoolWeights(Number(school)), ...other };
+    // Reproduce the historical integer split for a previously saved single school slider.
+    state.weights = { ...Object.fromEntries(SCHOOL_STAGES.map((k, i) => [k, Math.floor((Number(school) + 2 - i) / 3)])), ...other };
+    delete state.schoolShares;
+  }
+  if (!Array.isArray(state.schoolShares) || state.schoolShares.length !== 3 ||
+      !state.schoolShares.every(s => Number.isInteger(s) && s >= 0 && s <= 5)) {
+    const old = SCHOOL_STAGES.map(k => state.weights[k] || 0);
+    state.schoolShares = old.every(v => v === old[0]) ? [1, 1, 1] : old;
   }
   if (state.filter === 'school') state.filter = 'all';
   if (state.colourMode !== 'fixed') state.colourMode = 'relative';
@@ -167,6 +174,7 @@ export function profileControls(state, save, render, schedule) {
     if (p) {
       state.profile = id;
       state.weights = { ...p.weights };
+      state.schoolShares = [1, 1, 1];
     } else if (id === 'custom') state.profile = 'custom';
     save();
     render();
@@ -179,36 +187,69 @@ export function profileControls(state, save, render, schedule) {
     ],
     state.profile
   );
+  const schoolLabel = t('Schools', 'Koulut');
+  const main = cats.filter(k => !SCHOOL_STAGES.includes(k) || k === 'primary').map(k => k === 'primary' ? 'schools' : k);
+  const schoolTotal = () => Math.round(SCHOOL_STAGES.reduce((sum, k) => sum + (state.weights[k] || 0), 0));
+  const valueFor = key => key === 'schools' ? schoolTotal() : SCHOOL_STAGES.includes(key)
+    ? state.schoolShares[SCHOOL_STAGES.indexOf(key)] : state.weights[key] || 0;
   function setImportance(key, value) {
-    state.weights[key] = Number(value);
+    value = Number(value);
+    const stage = SCHOOL_STAGES.indexOf(key);
+    if (stage >= 0 || key === 'schools') {
+      let total = key === 'schools' ? value : schoolTotal();
+      if (stage >= 0) state.schoolShares[stage] = value;
+      if (!state.schoolShares.some(Boolean)) {
+        total = 0;
+        state.schoolShares = [1, 1, 1];
+      }
+      Object.assign(state.weights, schoolWeights(total, state.schoolShares));
+    } else state.weights[key] = value;
     state.profile = 'custom';
     save();
     schedule();
   }
-  options($('calc-category'), cats.map(key => [key, labels[key]]), cats[0]);
+  options($('calc-category'), main.map(k => [k, k === 'schools' ? schoolLabel : labels[k]]), main[0]);
   const importance = $('calc-importance');
-  options(importance, [0, 1, 2, 3, 4, 5].map(value => [value, String(value)]), state.weights[cats[0]]);
-  $('calc-category').onchange = () => { importance.value = state.weights[$('calc-category').value]; };
+  function syncImportance() {
+    const key = $('calc-category').value;
+    const max = key === 'schools' ? Math.max(5, schoolTotal()) : 5;
+    if (importance.options.length !== max + 1)
+      options(importance, Array.from({ length: max + 1 }, (_, n) => [n, String(n)]), valueFor(key));
+    importance.value = valueFor(key);
+  }
+  $('calc-category').onchange = syncImportance;
   importance.onchange = () => setImportance($('calc-category').value, importance.value);
-  for (const key of cats) {
+  function slider(key, name, parent) {
     const label = document.createElement('label');
     label.className = 'weight';
     const caption = document.createElement('span');
-    caption.textContent = labels[key];
+    caption.textContent = name;
     const input = document.createElement('input');
     input.type = 'range';
     input.min = 0;
     input.max = 5;
     input.step = 1;
-    input.setAttribute('aria-label', labels[key]);
+    input.setAttribute('aria-label', name);
     const out = document.createElement('output');
     label.append(caption, input, out);
-    $('weights').append(label);
+    parent.append(label);
     profileInputs.set(key, [input, out]);
     input.oninput = () => {
       out.textContent = input.value;
       setImportance(key, input.value);
     };
+  }
+  for (const key of main) {
+    slider(key, key === 'schools' ? schoolLabel : labels[key], $('weights'));
+    if (key !== 'schools') continue;
+    const details = document.createElement('details'), summary = document.createElement('summary'), note = document.createElement('p');
+    details.className = 'school-stages';
+    summary.textContent = t('Adjust school stages', 'Säädä kouluasteiden osuuksia');
+    note.textContent = t('The three shares divide the importance given to schools. Equal shares give each stage one third.',
+      'Koulujen tärkeys jaetaan kouluasteille näiden lukujen suhteessa. Yhtä suurilla osuuksilla jokainen saa kolmasosan.');
+    details.append(summary, note);
+    for (const stage of SCHOOL_STAGES) slider(stage, labels[stage], details);
+    $('weights').append(details);
   }
   $('rule').hidden = $('rule-label').hidden = !proMode;
   options(
@@ -236,12 +277,13 @@ export function profileControls(state, save, render, schedule) {
       ? t('Target commute walk', 'Työmatkan tavoitepituus')
       : t('Workplace walking limit', 'Työmatkan kävelyraja');
     $('profile').value = state.profile;
-    importance.value = state.weights[$('calc-category').value];
+    syncImportance();
     const profileName = $('profile').selectedOptions[0]?.textContent;
     $('options-current').textContent = [state.mode === 'homes' && profileName, fmt(state.limit) + ' m']
       .filter(Boolean).join(' · ');
     for (const [key, [input, out]] of profileInputs) {
-      input.value = state.weights[key];
+      input.max = key === 'schools' ? Math.max(5, schoolTotal()) : 5;
+      input.value = valueFor(key);
       out.textContent = input.value;
     }
   };

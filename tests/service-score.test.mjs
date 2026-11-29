@@ -179,7 +179,7 @@ test('home scores preserve the denominator, thresholds, profile preferences and 
   const categories = ['bus', 'custom', 'grocery', 'kindergarten', 'library', 'lowerSecondary', 'pharmacy', 'primary', 'rail', 'upperSecondary'];
   for (const p of HOME_PROFILES) {
     assert.deepEqual(Object.keys(p.weights).sort(), categories);
-    assert(Object.values(p.weights).every((v) => Number.isInteger(v) && v >= 0 && v <= 5));
+    assert(Object.values(p.weights).every((v) => Number.isFinite(v) && v >= 0 && v <= 5));
     assert(homeScore(home, p.weights, 500) > 0);
   }
 });

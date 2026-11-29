@@ -156,9 +156,9 @@ export function cityCustomDistances(homes, customSites) {
   return cityCall({ kind: 'custom' }, customSites, homes);
 }
 
-export function cityPointAccess(originAbsoluteXY, sites) {
+export function cityPointAccess(originAbsoluteXY, sites, entry = null, graphVersion = null) {
   if (!sites.length) return Promise.resolve([]);
-  return cityCall({ kind: 'access', originPoint: originAbsoluteXY }, sites);
+  return cityCall({ kind: 'access', originPoint: originAbsoluteXY, entry, graphVersion }, sites);
 }
 
 export function cityRoutes(originAbsoluteXY, destinations = [], entry = null) {

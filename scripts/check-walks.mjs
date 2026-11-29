@@ -71,12 +71,19 @@ try {
     assert.match(await example.locator('#home-description').innerText(), /Estimated first leg/);
     assert.equal(await example.locator('.route-choice').count(), 9);
     assert.match(await example.locator('#home-dist').innerText(), /465 m/);
+    assert.equal(await example.locator('.school-stages').evaluate(el => el.open), false);
+    assert.equal(await example.getByRole('slider', { name: 'Schools', exact: true }).inputValue(), '5');
+    await example.locator('.school-stages summary').click();
     for (const [name, weight] of [['Primary school (grades 1–6)', '2'], ['Lower secondary school (grades 7–9)', '2'], ['General upper secondary school', '1']]) {
       const slider = example.getByRole('slider', { name, exact: true });
       assert(await slider.isVisible());
       assert.equal(await slider.inputValue(), weight);
       assert((await example.locator('#route-choices').innerText()).includes(name));
     }
+    await example.locator('#recreation-title').click();
+    await example.locator('#recreation-results summary').first().click();
+    await example.waitForSelector('#recreation-results a');
+    assert.match(await example.locator('#recreation-results').textContent(), /Mellsten.*Lakeshore.*Oittaa.*Park/s);
     await example.locator('#calc-title').click();
     await example.locator('#cell-title').click();
     const before = await example.locator('#calc-total').innerText();
@@ -88,7 +95,20 @@ try {
     assert.deepEqual(await example.locator('#calc-rows tr').first().locator('td').allTextContents().then(a => a.slice(-2)), ['0', '0']);
     assert.notEqual(await example.locator('#cell-total').innerText(), cellBefore);
     await example.selectOption('#profile', 'family');
-    await example.waitForFunction(previous => document.querySelector('#calc-total').textContent === previous, before);
+    const school = example.getByRole('slider', { name: 'Primary school (grades 1–6)', exact: true });
+    await example.waitForFunction(() => document.querySelector('.school-stages input').value === '1');
+    await school.press('ArrowRight');
+    const prefs = () => example.evaluate(() => JSON.parse(localStorage.getItem('espoo-walk-preferences-v1')));
+    assert.deepEqual((await prefs()).schoolShares, [2, 1, 1]);
+    assert.equal((await prefs()).weights.primary, 2.5);
+    await example.selectOption('#calc-category', 'schools');
+    await example.selectOption('#calc-importance', '4');
+    assert.equal((await prefs()).weights.primary, 2);
+    await example.reload();
+    await ready(example);
+    assert.deepEqual((await prefs()).schoolShares, [2, 1, 1]);
+    await example.selectOption('#profile', 'family');
+    assert.equal((await prefs()).weights.primary, 5 / 3);
     await example.locator('#building-inspector summary').click();
     await example.waitForFunction(() =>
       document.querySelector('#building-facts').textContent.includes('485712527')

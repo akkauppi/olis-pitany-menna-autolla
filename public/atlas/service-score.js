@@ -312,13 +312,10 @@ export function makeServiceScorer(data) {
 }
 
 // Illustrative editable weights, ordered by common activities and local services.
-export function schoolWeights(total) {
-  // Distribute an existing integer budget, assigning any remainder to younger stages first.
-  return {
-    primary: Math.floor((total + 2) / 3),
-    lowerSecondary: Math.floor((total + 1) / 3),
-    upperSecondary: Math.floor(total / 3)
-  };
+export const SCHOOL_STAGES = ['primary', 'lowerSecondary', 'upperSecondary'];
+export function schoolWeights(total, shares = [1, 1, 1]) {
+  const sum = shares.reduce((a, b) => a + b, 0);
+  return Object.fromEntries(SCHOOL_STAGES.map((key, i) => [key, sum ? total * shares[i] / sum : 0]));
 }
 function profile(id, label, labelFi, grocery, pharmacy, library, school, kindergarten, bus, rail, custom) {
   return Object.freeze({

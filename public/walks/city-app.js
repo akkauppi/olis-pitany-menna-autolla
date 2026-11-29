@@ -4,6 +4,7 @@ import { serviceGroups } from '../atlas/service-catalogue.js';
 import { cityPointAccess, cityCustomDistances, cityRoutes } from '../atlas/workplaces.js';
 import { loadCityHomes, CITY_CATEGORIES } from './city-data.js';
 import { aggregate, evaluateHome, groupHomes } from './city-scores.js';
+import { recreationPanel } from './recreation.js';
 import { buildingInspector } from './building-inspector.js';
 import { residentialScale } from './colour-scale.js';
 import { colourKey, displayScore, scoreReading, showRating } from './colour-key.js';
@@ -62,6 +63,7 @@ export async function startCity(picker) {
       )
     );
   document.body.classList.add('city-scope');
+  const showRecreation = recreationPanel(metadata.graphVersion);
   const osm = source.services.map((s) => ({
     ...s,
     category: ['supermarket', 'convenience'].includes(s.category) ? 'grocery' : s.category,
@@ -356,7 +358,7 @@ export async function startCity(picker) {
       title: labels[key],
       site: pin ? h.nearest[i] : osm[h.nearest[i]],
       distance: h.distances[i],
-      weight: state.weights[key]
+      weight: state.weights[key] ?? 0
     }));
     const ci = custom?.nearest[homeIndex];
     items.push({
@@ -393,6 +395,7 @@ export async function startCity(picker) {
     const h = pin || (homeIndex !== null ? homes[homeIndex] : null),
       selected = h?.point || state.homePoint || (inspectedId ? anchor : null);
     inspector.show(inspectedId, homeIndex == null ? null : homes[homeIndex]);
+    showRecreation(h, Boolean(pin));
     const items = h ? destinations(h) : [];
     $('home-head').closest('table').hidden = !items.length;
     $('home-reading').querySelector('.section-head').hidden = !selected;
@@ -511,7 +514,7 @@ export async function startCity(picker) {
         routeCategory(d.key, d.title),
         destinationCell(d.site, d.key),
         d.pending ? t('Calculating…', 'Lasketaan…') : reading(d.distance >= 0 ? d.distance : null),
-        String(d.weight)
+        fmt(d.weight ?? 0)
       ]);
     $('map-hint').textContent = placingHome
       ? t('Click the map to test a home here.', 'Testaa kotipistettä napsauttamalla karttaa.')
