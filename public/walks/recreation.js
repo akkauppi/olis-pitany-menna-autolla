@@ -2,6 +2,7 @@ import { t } from '../atlas/i18n.js';
 import { cityCustomDistances, cityPointAccess } from '../atlas/workplaces.js';
 import { $, options, reading } from './controls.js';
 import { recreationGraph, vertices } from './recreation-vertices.js';
+import shoreData from './shore-access-data.js';
 
 const oittaa = 'https://www.espoo.fi/fi/hankkeet/oittaan-virkistysalue';
 export const recreationPlaces = [
@@ -24,19 +25,42 @@ export const recreationPlaces = [
     source: 'https://www.espoo.fi/fi/hankkeet/espoon-rantaraitti' }
 ];
 
-const arrivals = recreationPlaces.flatMap(place =>
-  (place.sections ?? [place.id]).flatMap(section => vertices[section].map(([osmNode, node, x, y]) =>
-    ({ id: String(osmNode), place: place.id, section, node, point: [x, y] }))));
+export const shoreModel = { edition: 'espoo-shore-access-v1', graph: shoreData.graph };
+if (shoreData.graph !== recreationGraph) throw Error('Shore data and walking graph differ.');
+const sectionVertices = { ...vertices };
+const sectionSources = new Map();
+for (const { district, water, activity, title, sections } of shoreData.places) {
+  const category = water === 'sea' ? 'sea' : 'lake';
+  const id = ['shore', activity, sections[0][0], sections[0][1][0][0]].join('/');
+  const keys = [];
+  for (const [way, rows] of sections) {
+    const key = id + '/' + way + '/' + rows[0][0];
+    keys.push(key);
+    sectionVertices[key] = rows;
+    sectionSources.set(key, 'https://www.openstreetmap.org/way/' + way);
+  }
+  const shore = water === 'sea' ? t('Seashore', 'Merenranta') : water;
+  const name = [district, title || shore, title && water !== 'sea' && water !== district ? water : null,
+    activity === 'arrival' ? t('shore access', 'kulku rantaan') : null].filter(Boolean).join(' · ');
+  recreationPlaces.push({ id, name, categories: [category], activity, sections: keys, source: sectionSources.get(keys[0]) });
+}
 
-// A shared vertex costs the same to reach for both activities. Route to it once.
-export const recreationSites = [...new Map(arrivals.map(site => [site.id, site])).values()];
+const arrivalsByPlace = new Map(recreationPlaces.map(place => [place.id,
+  (place.sections ?? [place.id]).flatMap(section => sectionVertices[section].map(([osmNode, node, x, y]) =>
+    ({ id: String(osmNode), place: place.id, section, node, point: [x, y] })))]));
+function distinctArrivals(arrivals) {
+  const byId = new Map();
+  for (const arrival of arrivals) if (!byId.has(arrival.id)) byId.set(arrival.id, arrival);
+  return [...byId.values()];
+}
+export const recreationSites = distinctArrivals([...arrivalsByPlace.values()].flat());
 
 export const recreationLabels = {
   sea: t('Seashore', 'Merenranta'), lake: t('Lakeshore', 'Järvenranta'), park: t('Park', 'Puisto')
 };
 export const nearestRecreationLabels = {
-  sea: t('Nearest reviewed seashore', 'Lähin tarkistettu merenranta'),
-  lake: t('Nearest reviewed lakeshore', 'Lähin tarkistettu järvenranta'),
+  sea: t('Nearest mapped seashore access', 'Lähin kulku merenrantaan'),
+  lake: t('Nearest mapped lakeshore access', 'Lähin kulku järvenrantaan'),
   park: t('Nearest reviewed park', 'Lähin tarkistettu puisto')
 };
 export const recreationCategories = Object.keys(recreationLabels);
@@ -48,10 +72,12 @@ function arrivalName(place, endpoint) {
 }
 
 export const recreationPois = recreationPlaces.map(place => {
-  const access = arrivals.filter(s => s.place === place.id);
+  const access = distinctArrivals(arrivalsByPlace.get(place.id));
   return { id: 'recreation/' + place.id, name: place.name, category: place.categories[0],
     recreationCategories: place.categories, shoreActivity: place.activity, evidence: [place.source], point: access[0].point,
-    accessPoints: access.map(s => s.point), accessPointIds: access.map(s => s.id) };
+    accessPoints: access.map(s => s.point), accessPointIds: access.map(s => s.id),
+    ...(place.activity === 'path' && { shoreSections: (place.sections ?? [place.id]).map(section =>
+      sectionVertices[section].map(([, , x, y]) => [x, y])) }) };
 });
 
 // One reverse search per category and activity serves all registered buildings.
@@ -59,10 +85,10 @@ export const recreationPois = recreationPlaces.map(place => {
 export async function indexRecreationHomes(homes, graphVersion) {
   if (graphVersion !== recreationGraph) throw Error('Recreation endpoints require review for this graph.');
   const groups = await Promise.all(recreationCategories.flatMap(category =>
-    (category === 'park' ? ['any'] : ['path', 'bathing']).map(async activity => {
-      const sites = recreationPlaces.filter(p => p.categories.includes(category) && (activity === 'any' || p.activity === activity))
-        .flatMap(p => arrivals.filter(s => s.place === p.id).map(s => ({ ...s,
-          name: arrivalName(p, s), evidence: [p.source], order: recreationPlaces.indexOf(p) })));
+    (category === 'park' ? ['any'] : ['path', 'bathing', 'arrival']).map(async activity => {
+      const sites = distinctArrivals(recreationPlaces.filter(p => p.categories.includes(category) && (activity === 'any' || p.activity === activity))
+        .flatMap(p => arrivalsByPlace.get(p.id).map(s => ({ ...s,
+          name: arrivalName(p, s), evidence: [sectionSources.get(s.section) ?? p.source], order: recreationPlaces.indexOf(p) }))));
       const index = await cityCustomDistances(homes, sites, graphVersion);
       return { category, activity, sites, ...index };
     })));
@@ -91,22 +117,21 @@ export function pinRecreation(places, activity) {
 
 export function watersideSection(place) {
   if (place?.activity !== 'path' || !place.endpoint) return [];
-  return arrivals.filter(s => s.section === place.endpoint.section).map(s => s.point);
+  return sectionVertices[place.endpoint.section].map(([, , x, y]) => [x, y]);
 }
 
 export function recreationDistances(walks) {
   const byNode = new Map(walks.map(w => [w.id, w.distanceMm]));
   return recreationPlaces.map(place => {
     let endpoint = null, distanceMm = null;
-    for (const site of arrivals) {
-      if (site.place !== place.id) continue;
+    for (const site of arrivalsByPlace.get(place.id)) {
       const cost = byNode.get(site.id);
       if (Number.isFinite(cost) && (endpoint === null || cost < distanceMm)) {
         endpoint = site;
         distanceMm = cost;
       }
     }
-    return { ...place, name: arrivalName(place, endpoint), endpoint, distanceMm };
+    return { ...place, source: sectionSources.get(endpoint?.section) ?? place.source, name: arrivalName(place, endpoint), endpoint, distanceMm };
   });
 }
 
@@ -116,15 +141,15 @@ export function reviewedDestinations(places, category, activity) {
     .sort((a, b) => (a.distanceMm ?? Infinity) - (b.distanceMm ?? Infinity));
 }
 
-const noWalk = t('No mapped walk to a reviewed destination.', 'Kävelyreittiä tarkistettuun kohteeseen ei löytynyt kartta-aineistosta.');
+const noWalk = t('No mapped walking route to these places.', 'Kävelyreittiä näihin kohteisiin ei löytynyt kartta-aineistosta.');
 export const shoreActivityLabel = t('Shore activity', 'Mitä haluat tehdä rannalla?');
 export const shoreActivities = [
-  ['any', t('Walk or swim', 'Kävellä tai uida')],
+  ['any', t('Reach the water’s edge', 'Päästä veden äärelle')],
   ['path', t('Walk along the shore', 'Kävellä rantaa pitkin')],
   ['bathing', t('Visit a public swimming beach or pier', 'Käydä uimarannalla tai uimalaiturilla')]
 ];
-export const coverageNote = t('Only reviewed shores and parks are shown. Other places may be closer.',
-  'Mukana ovat tarkistetut rannat ja puistot. Lähempänä voi olla muita kohteita.');
+export const coverageNote = t('Shore access is estimated from mapped paths and reviewed bathing places. Parks use a separate reviewed list. Other access may exist.',
+  'Rantaan pääsy on arvioitu kartan kävelyreittien ja tarkistettujen uimapaikkojen perusteella. Puistot on tarkistettu erikseen. Muitakin reittejä voi olla.');
 
 function resultGroup(key, label, matches, onRoute, open) {
   const details = document.createElement('details'), summary = document.createElement('summary');
@@ -133,8 +158,8 @@ function resultGroup(key, label, matches, onRoute, open) {
   summary.textContent = label + ' · ' + (first?.endpoint
     ? first.name + ' · ' + reading(first.distanceMm)
     : matches.length ? noWalk : t('No reviewed destinations yet.', 'Ei vielä tarkistettuja kohteita.'));
-  const list = document.createElement('ul');
-  for (const place of matches) {
+  const list = document.createElement('ul'), rest = document.createElement('ul');
+  for (const [i, place] of matches.entries()) {
     const item = document.createElement('li'), link = document.createElement('a');
     link.href = place.source;
     link.textContent = place.name;
@@ -147,9 +172,15 @@ function resultGroup(key, label, matches, onRoute, open) {
       button.onclick = () => onRoute(place, key);
       item.append(' ', button);
     }
-    list.append(item);
+    (i < 3 ? list : rest).append(item);
   }
   details.append(summary, list);
+  if (rest.childElementCount) {
+    const more = document.createElement('details'), heading = document.createElement('summary');
+    heading.textContent = t('More places', 'Lisää kohteita') + ' (' + rest.childElementCount + ')';
+    more.append(heading, rest);
+    details.append(more);
+  }
   return details;
 }
 
@@ -164,7 +195,7 @@ export function recreationPanel(graphVersion, onRoute, initialActivity, onActivi
   function display() {
     const expanded = Array.from(results.children, item => item.open);
     results.replaceChildren(...groups.map(([key, label], i) =>
-      resultGroup(key, label, reviewedDestinations(current.places, key, activity.value), onRoute, expanded[i])));
+      resultGroup(key, label, reviewedDestinations(current.places, key, activity.value), onRoute, expanded[i] ?? (key !== 'park'))));
   }
   activity.onchange = () => {
     onActivity(activity.value);

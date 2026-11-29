@@ -2,6 +2,8 @@
 
 29 November 2026. The review followed a first-time visitor from choosing a home to inspecting a route, changing the score and comparing destinations. It covered the public citywide map in Finnish and English, with the Oittaa building 101843289C as a repeatable example. Findings below come from inspecting and operating the interface. Participant comprehension remains an open research question.
 
+The later [shore-access revision](shore-access.md) opens the shore controls by default and expands the range of eligible walks. The findings below describe the interface at the time of this review.
+
 ## Findings and changes
 
 | Task | What the visitor encountered | What the interface now does |

@@ -2,6 +2,8 @@
 
 Research memo · 29 November 2026 · Espoo citywide application · walking-map revision `bbd906b`
 
+The worked examples below preserve the edition stated above. For the expanded definition of a shore walk, including ordinary paths in Westend and western Espoo, see the [shore-access method and updated distances](shore-access.md).
+
 ## What the app does
 
 *Espoo on foot* is an interactive map for asking two planning questions. From a home, how far would someone walk to the places they value? From a proposed service location, how many apartments are within walking distance? The first question produces a preference-weighted score from 0 to 100. The second produces an apartment count. A resident can select a building or place a test pin, inspect the routes and change their priorities. A planner can examine a 250 m grid cell or compare the catchments of existing and proposed sites. This memo describes the default citywide map. The separate neighbourhood-study view uses its own study boundary and comparison population.

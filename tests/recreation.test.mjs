@@ -6,6 +6,7 @@ import { openWorkplaceGraph } from '../public/atlas/workplace-worker.js';
 import { packCityHomes, packCitySites } from '../public/atlas/city-routing.js';
 import { decodeCityHomes } from '../public/walks/city-data.js';
 import { recreationDistances, recreationSites, reviewedDestinations, watersideSection } from '../public/walks/recreation.js';
+import shoreData from '../public/walks/shore-access-data.js';
 import { recreationGraph } from '../public/walks/recreation-vertices.js';
 import { schoolWeights } from '../public/atlas/service-score.js';
 
@@ -38,7 +39,7 @@ test('reviewed recreation walks end on their exact graph vertices and respect di
   const origin = homes.find(h => h.id === '101843289C');
   const results = recreationDistances(graph.city.access(origin.point, samples, false, origin));
   for (const [activity, node, mm] of [
-    ['any', '433339359', 512243], ['path', '433339359', 512243], ['bathing', '2925789151', 549401]
+    ['any', '488588833', 457033], ['path', '488588833', 457033], ['bathing', '2925789151', 549401]
   ]) {
     const [park] = reviewedDestinations(results, 'park', activity);
     assert.equal(park.id, 'oittaaPark');
@@ -68,6 +69,17 @@ test('reviewed recreation walks end on their exact graph vertices and respect di
     assert.equal(result.endpoint.id, start.id);
     assert.match(result.name, section === 'mellstenSand' ? /beach access/ : /pier entrance/);
   }
+  for (const [id, category, expected] of [
+    ['103944623B', 'sea', 112925], ['1014164789', 'sea', 135195],
+    ['1027625200', 'sea', 137386], ['101329321S', 'lake', 565110]
+  ]) {
+    const home = homes.find(h => h.id === id);
+    const places = recreationDistances(graph.city.access(home.point, samples, false, home));
+    const [general] = reviewedDestinations(places, category, 'any');
+    assert.equal(general.distanceMm, expected);
+    assert.match(general.source, /^https:\/\/www.openstreetmap.org\/way\//);
+    assert(reviewedDestinations(places, category, 'bathing')[0].distanceMm > expected);
+  }
   const origins = packCityHomes(homes);
   function coveredApartments(ids) {
     const endpoints = recreationSites.filter(s => ids.includes(s.section)).map(s => s.id);
@@ -77,6 +89,18 @@ test('reviewed recreation walks end on their exact graph vertices and respect di
   assert.equal(coveredApartments(['mellsten', 'oittaaPier', 'oittaaPath', 'koukkuniemi', 'otsolahtiWest', 'otsolahtiEast']), 852);
   const h = homes.find(h => h.id === '101119332X');
   assert.equal(graph.city.access(h.point, packCitySites([recreationSites.find(s => s.id === '14107654439')]), false, h)[0].distanceMm, null);
+});
+
+test('shore discovery separates paths, terminal arrivals and excluded private ways', () => {
+  const sections = shoreData.places.flatMap(p => p.sections);
+  const ways = new Set(sections.map(([way]) => way));
+  assert(ways.has(953926411)); // Unnamed pedestrian-designated path in Espoonlahti.
+  for (const way of [1356990706, 455084117, 846955889]) assert(!ways.has(way)); // Private ways and a bridge in Westend.
+  const access = shoreData.places.find(p => p.sections.some(([way]) => way === 958324009));
+  assert.equal(access.activity, 'arrival');
+  assert(access.sections.every(([, rows]) => rows.length === 1));
+  const lakes = new Set(shoreData.places.filter(p => p.water !== 'sea').map(p => p.water));
+  assert.deepEqual([...lakes].sort(), ['Bodominjärvi', 'Hannusjärvi', 'Lippajärvi', 'Nupurinjärvi', 'Nuuksion Pitkäjärvi', 'Pitkäjärvi']);
 });
 
 test('school stages share one budget when equal, unequal or switched off', () => {

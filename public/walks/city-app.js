@@ -4,7 +4,7 @@ import { serviceGroups } from '../atlas/service-catalogue.js';
 import { cityPointAccess, cityCustomDistances, cityRoutes } from '../atlas/workplaces.js';
 import { loadCityHomes, CITY_CATEGORIES } from './city-data.js';
 import { aggregate, evaluateHome, groupHomes } from './city-scores.js';
-import { recreationPanel, coverageNote, shoreActivities, shoreActivityLabel, watersideSection, recreationLabels, nearestRecreationLabels, recreationCategories, recreationPlaces, recreationPois, recreationSites,
+import { recreationPanel, shoreModel, coverageNote, shoreActivities, shoreActivityLabel, watersideSection, recreationLabels, nearestRecreationLabels, recreationCategories, recreationPlaces, recreationPois, recreationSites,
   indexRecreationHomes, pinRecreation, recreationDistances } from './recreation.js';
 import { buildingInspector } from './building-inspector.js';
 import { residentialScale } from './colour-scale.js';
@@ -770,6 +770,7 @@ export async function startCity(picker) {
         ...business,
         weights: { ...state.weights, ...Object.fromEntries(recreationCategories.map(k => [k, state.recreationWeights[k] ?? 0])) },
         shoreActivity: state.shoreActivity,
+        shoreModel,
         recreationCategoryOrder: recreationCategories,
         rule: state.rule,
         profile: state.profile,

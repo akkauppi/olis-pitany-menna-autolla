@@ -292,8 +292,11 @@ export function citySites(homes, osm, state, save, changed, focus, changeShoreAc
     $('map-hint').textContent = placing
       ? t('Click the map to place this site.', 'Sijoita kohde napsauttamalla karttaa.')
       : '';
+    const shoreSections = rows.filter(({ s }) => s.shoreSections && (isShore() || s.id === chosen))
+      .flatMap(({ s }) => s.shoreSections);
+    if (shoreSections.length && !placing) $('map-hint').textContent = t('Dashes show eligible shore paths.', 'Katkoviiva näyttää rantaa seuraavat polut.');
     return {
-      colourScale,
+      colourScale, shoreSections,
       locations: rows.flatMap(({ s, i }) => (s.recreationCategories ? [s.point] : s.accessPoints ?? [s.point]).map((point) => ({
         id: s.id, point, coverage: answer?.counts[i] ?? null, focused: s.id === chosen
       }))),

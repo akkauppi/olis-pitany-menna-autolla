@@ -416,11 +416,11 @@ export function cityMap(container, { districts, homes, cells, cellSize = 250, on
     }
     backdrop(c, ratio);
     drawHomes(c, close);
-    drawSites(c);
-    if (view.watersideSection?.length) {
+    const shoreSections = view.shoreSections ?? (view.watersideSection?.length ? [view.watersideSection] : []);
+    if (shoreSections.length) {
       g.save();
       g.beginPath();
-      view.watersideSection.forEach((point, i) => {
+      for (const section of shoreSections) section.forEach((point, i) => {
         const [x, y] = c.screen(point);
         if (i === 0) g.moveTo(x, y);
         else g.lineTo(x, y);
@@ -431,6 +431,7 @@ export function cityMap(container, { districts, homes, cells, cellSize = 250, on
       g.stroke();
       g.restore();
     }
+    drawSites(c);
     const boxes = drawRoutes(g, view.routes, c.screen, c.w, c.h);
     boxes.push([0, c.h - 36, Math.min(120, c.w * 0.28), c.h], [c.w - 35, 0, c.w, 45]);
     if (view.selectedPoint) {

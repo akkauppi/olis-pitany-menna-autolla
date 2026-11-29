@@ -262,6 +262,7 @@ export function profileControls(state, save, render, schedule, extraLabels = {},
     title.textContent = t('Shores and parks', 'Rannat ja puistot');
     title.append(extraStatus);
     extra.className = 'recreation-priorities';
+    extra.open = true;
     extra.append(title);
 
   }

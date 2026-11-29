@@ -81,7 +81,9 @@ try {
       assert((await example.locator('#route-choices').innerText()).includes(name));
     }
     await example.locator('#recreation-title').click();
-    await example.locator('#recreation-results summary').first().click();
+    assert(await example.locator('.recreation-priorities').evaluate(el => el.open));
+    await example.locator('#recreation-results > details').first().waitFor();
+    assert(await example.locator('#recreation-results > details').first().evaluate(el => el.open));
     await example.waitForSelector('#recreation-results a');
     assert.match(await example.locator('#recreation-results').textContent(), /Mellsten.*lakeshore.*Oittaa.*park/is);
     await example.locator('#calc-title').click();
@@ -174,16 +176,16 @@ try {
     const park = example.locator('#recreation-results summary').filter({ hasText: 'Lähin tarkistettu puisto' });
     await park.waitFor();
     assert.match(await park.innerText(), /Oittaan Angry Birds -puisto.*571 m/s);
-    const lake = example.locator('#recreation-results details').nth(1);
-    await lake.locator('summary').click();
+    const lake = example.locator('#recreation-results > details').nth(1);
+    assert(await lake.evaluate(el => el.open));
     for (const [activity, name, walk] of [
-      ['path', 'Oittaan rantapolku', '512 m'],
+      ['path', 'Oittaan luontopolku', '457 m'],
       ['bathing', 'Oittaan uimaranta', '549 m']
     ]) {
       await example.selectOption('#shore-activity', activity);
-      assert((await lake.locator('summary').innerText()).includes(name));
-      assert((await lake.locator('summary').innerText()).includes(walk));
-      await lake.getByRole('button', { name: new RegExp(name) }).click();
+      assert((await lake.locator(':scope > summary').innerText()).includes(name));
+      assert((await lake.locator(':scope > summary').innerText()).includes(walk));
+      await lake.getByRole('button', { name: new RegExp(name) }).first().click();
       const route = example.locator('#route-choices button').filter({ hasText: name });
       await route.waitFor();
       assert((await route.innerText()).includes(walk));
@@ -198,7 +200,7 @@ try {
     const originalScore = await example.locator('#summary-score').textContent();
     await example.selectOption('#calc-importance', '5');
     await example.waitForFunction(before => document.querySelector('#summary-score').textContent !== before, originalScore);
-    const lakeRow = example.locator('#home-dist tr').filter({ hasText: 'Lähin tarkistettu järvenranta' });
+    const lakeRow = example.locator('#home-dist tr').filter({ hasText: 'Lähin kulku järvenrantaan' });
     assert.match(await lakeRow.innerText(), /Oittaan uimaranta/);
     assert.equal(await lakeRow.locator('td').last().innerText(), '5');
     await example.click('#sites-mode');
@@ -206,7 +208,7 @@ try {
     assert.equal(await example.inputValue('#site-shore-activity'), 'bathing');
     await example.waitForFunction(() => document.querySelectorAll('#rank-rows tr').length === 2);
     await example.selectOption('#site-shore-activity', 'path');
-    await example.waitForFunction(() => document.querySelectorAll('#rank-rows tr').length === 1);
+    await example.waitForFunction(() => document.querySelector('#rank-rows').textContent.includes('Hannusjärvi'));
     assert.match(await example.locator('#rank-rows').innerText(), /Oittaan rantapolku/);
     await example.selectOption('#business-category', 'park');
     await example.waitForFunction(() => document.querySelectorAll('#rank-rows tr').length === 4);
@@ -227,7 +229,7 @@ try {
     await ready(example);
     await example.locator('#recreation-title').click();
     await example.locator('#recreation-results summary').first().waitFor();
-    assert.match(await lake.locator('summary').innerText(), /No mapped walk to a reviewed destination/);
+    assert.match(await lake.locator(':scope > summary').innerText(), /No mapped walking route to these places/);
     assert.equal(await example.locator('#recreation-results button').count(), 0);
   } finally {
     await savedContext.close();
@@ -323,7 +325,7 @@ try {
   await p.waitForURL(/lang=en/);
   await ready(p);
   await p.waitForSelector('.route-choice');
-  await p.waitForFunction(() => document.querySelector('#route-choices').textContent.includes('Nearest reviewed lakeshore'));
+  await p.waitForFunction(() => document.querySelector('#route-choices').textContent.includes('Nearest mapped lakeshore access'));
   const distances = await p
     .locator('#home-dist tr')
     .evaluateAll((rows) => rows.map((row) => [row.cells[0].textContent, row.cells[2].textContent]));
@@ -383,8 +385,8 @@ try {
   assert(await p.locator('#cell-calculation').isHidden());
   await p.locator('#recreation-title').click();
   await p.selectOption('#shore-activity', 'path');
-  const pinSea = p.locator('#recreation-results details').first();
-  await pinSea.locator('summary').click();
+  const pinSea = p.locator('#recreation-results > details').first();
+  assert(await pinSea.evaluate(el => el.open));
   await pinSea.getByRole('button').first().click();
   await p.waitForFunction(() => document.querySelectorAll('#route-choices button').length === 1 &&
     document.querySelector('#shore-map-key').textContent.includes('waterside path'));
