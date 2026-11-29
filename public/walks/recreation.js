@@ -13,6 +13,8 @@ export const recreationPlaces = [
     source: 'https://www.espoo.fi/fi/liikunta-ja-luonto/ulkoliikuntapaikat/uimapaikat/uimarannat/matinkylan-uimaranta' },
   { id: 'laaksolahtiBeach', categories: ['lake'], activity: 'bathing', name: t('Laaksolahti beach', 'Laaksolahden uimaranta'),
     source: 'https://www.espoo.fi/fi/liikunta-ja-luonto/ulkoliikuntapaikat/uimapaikat/uimarannat/laaksolahden-uimaranta' },
+  { id: 'oittaaPark', categories: ['park'], name: t('Oittaa Angry Birds park', 'Oittaan Angry Birds -puisto'),
+    source: 'https://www.espoo.fi/fi/toimipisteet/oittaan-angry-birds-puisto' },
   { id: 'leimuniitty', categories: ['park'], name: t('Leimuniitynpolku, Leimuniitty', 'Leimuniitynpolku, Leimuniitty'),
     source: 'https://www.espoo.fi/fi/toimipisteet/leimuniityn-puisto' },
   { id: 'oittaaPath', categories: ['lake'], activity: 'path', name: t('Oittaa lakeside path, Bodominjärvi', 'Oittaan rantapolku, Bodominjärvi'), source: oittaa },
@@ -31,6 +33,11 @@ export const recreationSites = [...new Map(arrivals.map(site => [site.id, site])
 
 export const recreationLabels = {
   sea: t('Seashore', 'Merenranta'), lake: t('Lakeshore', 'Järvenranta'), park: t('Park', 'Puisto')
+};
+export const nearestRecreationLabels = {
+  sea: t('Nearest reviewed seashore', 'Lähin tarkistettu merenranta'),
+  lake: t('Nearest reviewed lakeshore', 'Lähin tarkistettu järvenranta'),
+  park: t('Nearest reviewed park', 'Lähin tarkistettu puisto')
 };
 export const recreationCategories = Object.keys(recreationLabels);
 
@@ -155,7 +162,7 @@ export function recreationPanel(graphVersion, onRoute, initialActivity, onActivi
     ['path', t('Walk along the shore', 'Kävellä rantaa pitkin')],
     ['bathing', t('Visit a public beach or bathing pier', 'Käydä uimarannalla tai uimalaiturilla')]
   ], initialActivity);
-  const groups = [['sea', t('Seashore', 'Merenranta')], ['lake', t('Lakeshore', 'Järvenranta')], ['park', t('Park', 'Puisto')]];
+  const groups = Object.entries(nearestRecreationLabels);
   let current = null, requested = null;
   function display() {
     const expanded = Array.from(results.children, item => item.open);

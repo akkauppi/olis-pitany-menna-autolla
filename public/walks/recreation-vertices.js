@@ -32,6 +32,16 @@ export const vertices = {
     // Path 572795528 enters the sand polygon 44047200 at this shared node.
     [12582104520, 374305, 25486097.608, 6681583.259],
   ],
+  oittaaPark: [
+    // Access on foot to playground polygon 296200198. Four boundary junctions
+    // and the first interior vertices on two additional approaches.
+    [2999936739, 143235, 25481085.683, 6680975.119],
+    [13033261977, 390766, 25481093.362, 6680979.670],
+    [2999935027, 143231, 25481101.953, 6680984.750],
+    [2999935031, 143233, 25481119.326, 6680981.931],
+    [7672178811, 255585, 25481080.882, 6680944.370],
+    [13033261978, 390767, 25481127.482, 6680966.112],
+  ],
   leimuniitty: [
     // OSM way 23025842
     [247465522, 19523, 25489587.589, 6673746.181],

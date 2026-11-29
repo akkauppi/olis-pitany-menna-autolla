@@ -4,7 +4,7 @@ import { serviceGroups } from '../atlas/service-catalogue.js';
 import { cityPointAccess, cityCustomDistances, cityRoutes } from '../atlas/workplaces.js';
 import { loadCityHomes, CITY_CATEGORIES } from './city-data.js';
 import { aggregate, evaluateHome, groupHomes } from './city-scores.js';
-import { recreationPanel, recreationReading, watersideSection, recreationLabels, recreationCategories, recreationPois, recreationSites,
+import { recreationPanel, recreationReading, watersideSection, recreationLabels, nearestRecreationLabels, recreationCategories, recreationPois, recreationSites,
   indexRecreationHomes, pinRecreation, recreationDistances } from './recreation.js';
 import { buildingInspector } from './building-inspector.js';
 import { residentialScale } from './colour-scale.js';
@@ -410,7 +410,7 @@ export async function startCity(picker) {
     }));
     recreationCategories.forEach((key, i) => {
       const nearest = h.recreation?.[i];
-      items.push({ key, title: recreationLabels[key], site: nearest?.site, distance: nearest?.distanceMm,
+      items.push({ key, title: nearestRecreationLabels[key], site: nearest?.site, distance: nearest?.distanceMm,
         weight: state.recreationWeights[key] ?? 0, pending: !h.recreation && !recreationError && !pin });
     });
     const ci = custom?.nearest[homeIndex];

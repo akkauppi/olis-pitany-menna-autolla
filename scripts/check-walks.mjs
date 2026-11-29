@@ -83,7 +83,7 @@ try {
     await example.locator('#recreation-title').click();
     await example.locator('#recreation-results summary').first().click();
     await example.waitForSelector('#recreation-results a');
-    assert.match(await example.locator('#recreation-results').textContent(), /Mellsten.*Lakeshore.*Oittaa.*Park/s);
+    assert.match(await example.locator('#recreation-results').textContent(), /Mellsten.*lakeshore.*Oittaa.*park/is);
     await example.locator('#calc-title').click();
     await example.locator('#cell-title').click();
     const before = await example.locator('#calc-total').innerText();
@@ -165,6 +165,9 @@ try {
     await example.goto(url + '?building=101843289C&lang=fi');
     await ready(example);
     await example.locator('#recreation-title').click();
+    const park = example.locator('#recreation-results summary').filter({ hasText: 'Lähin tarkistettu puisto' });
+    await park.waitFor();
+    assert.match(await park.innerText(), /Oittaan Angry Birds -puisto.*noin 570 m/s);
     const lake = example.locator('#recreation-results details').nth(1);
     await lake.locator('summary').click();
     for (const [activity, name, walk] of [
@@ -189,7 +192,7 @@ try {
     const originalScore = await example.locator('#summary-score').textContent();
     await example.selectOption('#calc-importance', '5');
     await example.waitForFunction(before => document.querySelector('#summary-score').textContent !== before, originalScore);
-    const lakeRow = example.locator('#home-dist tr').filter({ hasText: 'Järvenranta' });
+    const lakeRow = example.locator('#home-dist tr').filter({ hasText: 'Lähin tarkistettu järvenranta' });
     assert.match(await lakeRow.innerText(), /Oittaan uimaranta/);
     assert.equal(await lakeRow.locator('td').last().innerText(), '5');
     await example.click('#sites-mode');
@@ -299,7 +302,7 @@ try {
   await p.waitForURL(/lang=en/);
   await ready(p);
   await p.waitForSelector('.route-choice');
-  await p.waitForFunction(() => document.querySelector('#route-choices').textContent.includes('Lakeshore'));
+  await p.waitForFunction(() => document.querySelector('#route-choices').textContent.includes('Nearest reviewed lakeshore'));
   const distances = await p
     .locator('#home-dist tr')
     .evaluateAll((rows) => rows.map((row) => [row.cells[0].textContent, row.cells[2].textContent]));

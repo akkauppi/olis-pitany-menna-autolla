@@ -40,6 +40,10 @@ test('reviewed recreation walks end on their exact graph vertices and respect di
   for (const [activity, node, mm] of [
     ['any', '433339359', 512243], ['path', '433339359', 512243], ['bathing', '2925789151', 549401]
   ]) {
+    const [park] = reviewedDestinations(results, 'park', activity);
+    assert.equal(park.id, 'oittaaPark');
+    assert.equal(park.endpoint.id, '2999936739');
+    assert.equal(park.distanceMm, 570943);
     const [place] = reviewedDestinations(results, 'lake', activity);
     assert.equal(place.endpoint.id, node);
     assert.equal(place.distanceMm, mm);
