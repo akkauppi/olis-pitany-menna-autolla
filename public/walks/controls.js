@@ -167,13 +167,14 @@ export function readingLink(target) {
   }[target];
 }
 
-export function profileControls(state, save, render, schedule) {
+export function profileControls(state, save, render, schedule, extraLabels = {}, extraControl = null) {
   const profileInputs = new Map();
   function switchProfile(id) {
     const p = HOME_PROFILES.find((p) => p.id === id);
     if (p) {
       state.profile = id;
       state.weights = { ...p.weights };
+      if (Object.keys(extraLabels).length) state.recreationWeights = {};
       state.schoolShares = [1, 1, 1];
     } else if (id === 'custom') state.profile = 'custom';
     save();
@@ -188,10 +189,11 @@ export function profileControls(state, save, render, schedule) {
     state.profile
   );
   const schoolLabel = t('Schools', 'Koulut');
-  const main = cats.filter(k => !SCHOOL_STAGES.includes(k) || k === 'primary').map(k => k === 'primary' ? 'schools' : k);
+  const titles = { ...labels, ...extraLabels };
+  const main = Object.keys(titles).filter(k => !SCHOOL_STAGES.includes(k) || k === 'primary').map(k => k === 'primary' ? 'schools' : k);
   const schoolTotal = () => Math.round(SCHOOL_STAGES.reduce((sum, k) => sum + (state.weights[k] || 0), 0));
   const valueFor = key => key === 'schools' ? schoolTotal() : SCHOOL_STAGES.includes(key)
-    ? state.schoolShares[SCHOOL_STAGES.indexOf(key)] : state.weights[key] || 0;
+    ? state.schoolShares[SCHOOL_STAGES.indexOf(key)] : (Object.hasOwn(extraLabels, key) ? state.recreationWeights?.[key] : state.weights[key]) || 0;
   function setImportance(key, value) {
     value = Number(value);
     const stage = SCHOOL_STAGES.indexOf(key);
@@ -203,12 +205,13 @@ export function profileControls(state, save, render, schedule) {
         state.schoolShares = [1, 1, 1];
       }
       Object.assign(state.weights, schoolWeights(total, state.schoolShares));
-    } else state.weights[key] = value;
+    } else if (Object.hasOwn(extraLabels, key)) state.recreationWeights[key] = value;
+    else state.weights[key] = value;
     state.profile = 'custom';
     save();
     schedule();
   }
-  options($('calc-category'), main.map(k => [k, k === 'schools' ? schoolLabel : labels[k]]), main[0]);
+  options($('calc-category'), main.map(k => [k, k === 'schools' ? schoolLabel : titles[k]]), main[0]);
   const importance = $('calc-importance');
   function syncImportance() {
     const key = $('calc-category').value;
@@ -239,8 +242,21 @@ export function profileControls(state, save, render, schedule) {
       setImportance(key, input.value);
     };
   }
+  const extra = document.createElement('details');
+  if (Object.keys(extraLabels).length) {
+    const title = document.createElement('summary');
+    title.textContent = t('Shores and parks · reviewed examples', 'Rannat ja puistot · tarkistetut kohteet');
+    extra.className = 'recreation-priorities';
+    extra.append(title);
+    if (extraControl) extra.append(extraControl);
+  }
   for (const key of main) {
-    slider(key, key === 'schools' ? schoolLabel : labels[key], $('weights'));
+    if (Object.hasOwn(extraLabels, key)) {
+      if (!extra.isConnected) $('weights').append(extra);
+      slider(key, titles[key], extra);
+      continue;
+    }
+    slider(key, key === 'schools' ? schoolLabel : titles[key], $('weights'));
     if (key !== 'schools') continue;
     const details = document.createElement('details'), summary = document.createElement('summary'), note = document.createElement('p');
     details.className = 'school-stages';

@@ -1,13 +1,18 @@
 import { t } from '../atlas/i18n.js';
-import { cityPointAccess } from '../atlas/workplaces.js';
+import { cityCustomDistances, cityPointAccess } from '../atlas/workplaces.js';
 import { $, options, reading } from './controls.js';
 import { recreationGraph, vertices } from './recreation-vertices.js';
 
 const oittaa = 'https://www.espoo.fi/fi/hankkeet/oittaan-virkistysalue';
 export const recreationPlaces = [
-  { id: 'mellsten', categories: ['sea'], activity: 'pier', name: t('Entrance to Mellsten beach pier', 'Mellstenin uimalaiturin alku'),
+  { id: 'mellstenBeach', sections: ['mellstenSand', 'mellsten'], pierSection: 'mellsten', categories: ['sea'], activity: 'bathing', name: t('Haukilahti beach (Mellsten)', 'Haukilahden uimaranta (Mellsten)'),
     source: 'https://www.espoo.fi/fi/liikunta-ja-luonto/ulkoliikuntapaikat/uimapaikat/uimarannat/haukilahden-uimaranta-mellsten' },
-  { id: 'oittaaPier', categories: ['lake'], activity: 'pier', name: t('Entrance to Oittaa beach pier, Bodominjärvi', 'Oittaan uimalaiturin alku, Bodominjärvi'), source: oittaa },
+  { id: 'oittaaBeach', sections: ['oittaaBeachAccess', 'oittaaPier'], pierSection: 'oittaaPier', categories: ['lake'], activity: 'bathing', name: t('Oittaa beach, Bodominjärvi', 'Oittaan uimaranta, Bodominjärvi'),
+    source: 'https://www.espoo.fi/fi/liikunta-ja-luonto/ulkoliikuntapaikat/uimapaikat/uimarannat/oittaan-uimaranta' },
+  { id: 'matinkylaBeach', categories: ['sea'], activity: 'bathing', name: t('Matinkylä beach', 'Matinkylän uimaranta'),
+    source: 'https://www.espoo.fi/fi/liikunta-ja-luonto/ulkoliikuntapaikat/uimapaikat/uimarannat/matinkylan-uimaranta' },
+  { id: 'laaksolahtiBeach', categories: ['lake'], activity: 'bathing', name: t('Laaksolahti beach', 'Laaksolahden uimaranta'),
+    source: 'https://www.espoo.fi/fi/liikunta-ja-luonto/ulkoliikuntapaikat/uimapaikat/uimarannat/laaksolahden-uimaranta' },
   { id: 'leimuniitty', categories: ['park'], name: t('Leimuniitynpolku, Leimuniitty', 'Leimuniitynpolku, Leimuniitty'),
     source: 'https://www.espoo.fi/fi/toimipisteet/leimuniityn-puisto' },
   { id: 'oittaaPath', categories: ['lake'], activity: 'path', name: t('Oittaa lakeside path, Bodominjärvi', 'Oittaan rantapolku, Bodominjärvi'), source: oittaa },
@@ -17,20 +22,76 @@ export const recreationPlaces = [
     source: 'https://www.espoo.fi/fi/hankkeet/espoon-rantaraitti' }
 ];
 
-export const recreationSites = recreationPlaces.flatMap(place =>
+const arrivals = recreationPlaces.flatMap(place =>
   (place.sections ?? [place.id]).flatMap(section => vertices[section].map(([osmNode, node, x, y]) =>
     ({ id: String(osmNode), place: place.id, section, node, point: [x, y] }))));
 
+// A shared vertex costs the same to reach for both activities. Route to it once.
+export const recreationSites = [...new Map(arrivals.map(site => [site.id, site])).values()];
+
+export const recreationLabels = {
+  sea: t('Seashore', 'Merenranta'), lake: t('Lakeshore', 'Järvenranta'), park: t('Park', 'Puisto')
+};
+export const recreationCategories = Object.keys(recreationLabels);
+
+function arrivalName(place, endpoint) {
+  if (place.activity !== 'bathing' || !endpoint) return place.name;
+  return place.name + ' · ' + (endpoint.section === place.pierSection
+    ? t('pier entrance', 'laiturin alku') : t('beach access', 'kulku rannalle'));
+}
+
+export const recreationPois = recreationPlaces.map(place => {
+  const access = arrivals.filter(s => s.place === place.id);
+  return { id: 'recreation/' + place.id, name: place.name, category: place.categories[0],
+    recreationCategories: place.categories, evidence: [place.source], point: access[0].point,
+    accessPoints: access.map(s => s.point), accessPointIds: access.map(s => s.id) };
+});
+
+// One reverse search per category and activity serves all registered buildings.
+// The combined shore choice takes the shorter of the two activity-specific walks.
+export async function indexRecreationHomes(homes, graphVersion) {
+  if (graphVersion !== recreationGraph) throw Error('Recreation endpoints require review for this graph.');
+  const groups = await Promise.all(recreationCategories.flatMap(category =>
+    (category === 'park' ? ['any'] : ['path', 'bathing']).map(async activity => {
+      const sites = recreationPlaces.filter(p => p.categories.includes(category) && (activity === 'any' || p.activity === activity))
+        .flatMap(p => arrivals.filter(s => s.place === p.id).map(s => ({ ...s,
+          name: arrivalName(p, s), evidence: [p.source], order: recreationPlaces.indexOf(p) })));
+      const index = await cityCustomDistances(homes, sites, graphVersion);
+      return { category, activity, sites, ...index };
+    })));
+  return (i, activity) => nearestRecreation(groups, i, activity);
+}
+
+export function nearestRecreation(groups, i, activity) {
+  return recreationCategories.map(category => {
+    let best = null;
+    for (const group of groups) {
+      if (category !== group.category || (category !== 'park' && activity !== 'any' && group.activity !== activity)) continue;
+      const distanceMm = group.distances[i], site = group.sites[group.nearest[i]];
+      if (site && distanceMm >= 0 && (!best || distanceMm < best.distanceMm ||
+          (distanceMm === best.distanceMm && site.order < best.site.order))) best = { site, distanceMm };
+    }
+    return best;
+  });
+}
+
+export function pinRecreation(places, activity) {
+  return recreationCategories.map(category => {
+    const [p] = reviewedDestinations(places, category, activity);
+    return p?.endpoint ? { distanceMm: p.distanceMm, site: { ...p.endpoint, name: p.name, evidence: [p.source] } } : null;
+  });
+}
+
 export function watersideSection(place) {
   if (place?.activity !== 'path' || !place.endpoint) return [];
-  return recreationSites.filter(s => s.section === place.endpoint.section).map(s => s.point);
+  return arrivals.filter(s => s.section === place.endpoint.section).map(s => s.point);
 }
 
 export function recreationDistances(walks) {
   const byNode = new Map(walks.map(w => [w.id, w.distanceMm]));
   return recreationPlaces.map(place => {
     let endpoint = null, distanceMm = null;
-    for (const site of recreationSites) {
+    for (const site of arrivals) {
       if (site.place !== place.id) continue;
       const cost = byNode.get(site.id);
       if (Number.isFinite(cost) && (endpoint === null || cost < distanceMm)) {
@@ -38,7 +99,7 @@ export function recreationDistances(walks) {
         distanceMm = cost;
       }
     }
-    return { ...place, endpoint, distanceMm };
+    return { ...place, name: arrivalName(place, endpoint), endpoint, distanceMm };
   });
 }
 
@@ -82,18 +143,18 @@ function resultGroup(label, matches, onRoute, open) {
   return details;
 }
 
-export function recreationPanel(graphVersion, onRoute) {
+export function recreationPanel(graphVersion, onRoute, initialActivity, onActivity) {
   const panel = $('recreation'), results = $('recreation-results'), activity = $('shore-activity');
   $('recreation-title').textContent = t('Walks to public shores and parks · pilot', 'Kävelymatkat yleisille rannoille ja puistoihin · kokeilu');
   $('recreation-note').textContent = t(
-    'The nearest reviewed destination is shown first. Other places may be closer. These walks do not affect your score.',
-    'Lähin tarkistettu kohde näkyy ensin. Lähempänä voi olla muita kohteita. Nämä matkat eivät vaikuta pisteisiin.');
+    'The nearest reviewed destination is shown first. Other places may be closer. Set their importance to include these walks in the map score.',
+    'Lähin tarkistettu kohde näkyy ensin. Lähempänä voi olla muita kohteita. Voit ottaa matkat mukaan kartan pisteisiin säätämällä niiden tärkeyttä.');
   $('shore-activity-label').textContent = t('What would you like to do by the water?', 'Mitä haluat tehdä rannalla?');
   options(activity, [
-    ['any', t('Walk along the shore or visit a pier', 'Kävellä rantaa pitkin tai käydä laiturilla')],
+    ['any', t('Either activity', 'Kumpi tahansa')],
     ['path', t('Walk along the shore', 'Kävellä rantaa pitkin')],
-    ['pier', t('Visit a bathing pier', 'Käydä uimalaiturilla')]
-  ], 'any');
+    ['bathing', t('Visit a public beach or bathing pier', 'Käydä uimarannalla tai uimalaiturilla')]
+  ], initialActivity);
   const groups = [['sea', t('Seashore', 'Merenranta')], ['lake', t('Lakeshore', 'Järvenranta')], ['park', t('Park', 'Puisto')]];
   let current = null, requested = null;
   function display() {
@@ -103,6 +164,7 @@ export function recreationPanel(graphVersion, onRoute) {
   }
   activity.onchange = () => {
     onRoute(null);
+    onActivity(activity.value);
     if (current?.places) display();
   };
   async function show() {

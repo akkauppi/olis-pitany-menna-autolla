@@ -4,7 +4,8 @@ import { serviceGroups } from '../atlas/service-catalogue.js';
 import { cityPointAccess, cityCustomDistances, cityRoutes } from '../atlas/workplaces.js';
 import { loadCityHomes, CITY_CATEGORIES } from './city-data.js';
 import { aggregate, evaluateHome, groupHomes } from './city-scores.js';
-import { recreationPanel, recreationReading, watersideSection } from './recreation.js';
+import { recreationPanel, recreationReading, watersideSection, recreationLabels, recreationCategories, recreationPois, recreationSites,
+  indexRecreationHomes, pinRecreation, recreationDistances } from './recreation.js';
 import { buildingInspector } from './building-inspector.js';
 import { residentialScale } from './colour-scale.js';
 import { colourKey, displayScore, scoreReading, showRating } from './colour-key.js';
@@ -71,6 +72,9 @@ export async function startCity(picker) {
   const cells = groupHomes(homes),
     ids = new Map(homes.map((h, i) => [h.id, i]));
   const { state, save } = settings('espoo-city-settings', 'espoo-city-settings/espoo-homes-d8b521755bca5c91');
+  state.recreationWeights ??= {};
+  if (!['any', 'path', 'bathing'].includes(state.shoreActivity)) state.shoreActivity = 'any';
+  let recreationIndex = null, recreationError = false;
   // Keep homes in the stable archive order used by the worker and the map.
   const jobData = {
     origin: [0, 0],
@@ -211,13 +215,24 @@ export async function startCity(picker) {
     }
     schedule();
   }
-  const showRecreation = recreationPanel(metadata.graphVersion, selectRecreationRoute);
+  function applyRecreation() {
+    if (recreationIndex) homes.forEach((h, i) => { h.recreation = recreationIndex(i, state.shoreActivity); });
+    if (pin?.recreationPlaces) pin.recreation = pinRecreation(pin.recreationPlaces, state.shoreActivity);
+    scoreKey = '';
+    schedule();
+  }
+  const showRecreation = recreationPanel(metadata.graphVersion, selectRecreationRoute, state.shoreActivity, activity => {
+    state.shoreActivity = activity;
+    $('priority-shore-activity').value = activity;
+    save();
+    applyRecreation();
+  });
   $('service-routes').textContent = t('Back to service routes', 'Palaa palvelureitteihin');
   $('service-routes').onclick = () => {
     selectRecreationRoute(null);
     $('score-map').querySelector('canvas').focus();
   };
-  const sites = citySites(homes, osm, state, save, schedule, (p, z) => {
+  const sites = citySites(homes, [...osm, ...recreationPois], state, save, schedule, (p, z) => {
     anchor = p;
     map.focus(p, z);
   });
@@ -232,7 +247,19 @@ export async function startCity(picker) {
   });
   const showKey = colourKey(state, save, schedule, true);
   let referenceScores, homeScale;
-  const syncProfile = profileControls(state, save, schedule, schedule);
+  const activityControl = document.createElement('label');
+  activityControl.append($('shore-activity-label').textContent);
+  const activitySelect = $('shore-activity').cloneNode(true);
+  activitySelect.id = 'priority-shore-activity';
+  activitySelect.value = state.shoreActivity;
+  activitySelect.onchange = () => {
+    $('shore-activity').value = activitySelect.value;
+    $('shore-activity').dispatchEvent(new Event('change'));
+  };
+  activityControl.append(activitySelect);
+  const syncProfile = profileControls(state, save, schedule, schedule, recreationLabels, activityControl);
+  $('recreation-coverage').textContent = t('Shore and park distances use the reviewed pilot sites. Other places may be closer.',
+    'Rantojen ja puistojen matkat perustuvat kokeilussa tarkistettuihin kohteisiin. Lähempänä voi olla muita kohteita.');
   function nearby(p) {
     const candidates = [];
     for (const cell of cells) if (separation(p, cell.point) <= 2200 ** 2) candidates.push(...cell.indices);
@@ -288,7 +315,10 @@ export async function startCity(picker) {
     try {
       const customSites = state.includeCustom ? state.custom : [];
       const targets = [...osm, ...customSites, { id: 'origin-check', point: p }];
-      const walks = await cityPointAccess(p, targets);
+      const [walks, recreationWalks] = await Promise.all([
+        cityPointAccess(p, targets),
+        cityPointAccess(p, recreationSites, null, metadata.graphVersion).catch(() => null)
+      ]);
       if (ticket !== pinVersion) return;
       const categories = [...CITY_CATEGORIES, 'custom'],
         distances = categories.map(() => null),
@@ -306,7 +336,8 @@ export async function startCity(picker) {
           }
         }
       }
-      pin = { point: p, node: walks.at(-1).distanceMm === null ? -1 : 0, distances, nearest };
+      const recreationPlaces = recreationWalks && recreationDistances(recreationWalks);
+      pin = { point: p, recreationPlaces, recreation: recreationPlaces && pinRecreation(recreationPlaces, state.shoreActivity), node: walks.at(-1).distanceMm === null ? -1 : 0, distances, nearest };
     } catch {
       if (ticket === pinVersion)
         message = t('Could not calculate walks from this point.', 'Pisteen kävelyreittejä ei voitu laskea.');
@@ -347,7 +378,7 @@ export async function startCity(picker) {
   }
   function updateScores() {
     const key = JSON.stringify([
-      state.weights,
+      state.weights, state.recreationWeights, state.shoreActivity,
       state.limit,
       state.rule,
       state.workLimit,
@@ -377,6 +408,11 @@ export async function startCity(picker) {
       distance: h.distances[i],
       weight: state.weights[key] ?? 0
     }));
+    recreationCategories.forEach((key, i) => {
+      const nearest = h.recreation?.[i];
+      items.push({ key, title: recreationLabels[key], site: nearest?.site, distance: nearest?.distanceMm,
+        weight: state.recreationWeights[key] ?? 0, pending: !h.recreation && !recreationError && !pin });
+    });
     const ci = custom?.nearest[homeIndex];
     items.push({
       key: 'custom',
@@ -414,6 +450,7 @@ export async function startCity(picker) {
     inspector.show(inspectedId, homeIndex == null ? null : homes[homeIndex]);
     showRecreation(h, Boolean(pin));
     const items = h ? destinations(h) : [];
+    $('recreation-coverage').hidden = !h;
     $('home-head').closest('table').hidden = !items.length;
     $('home-reading').querySelector('.section-head').hidden = !selected;
     $('home-description').hidden = !selected;
@@ -429,7 +466,7 @@ export async function startCity(picker) {
     const paths = recreation
       ? [{ key: 'recreation', title: recreation.name, site: recreation.endpoint, distance: recreation.distanceMm }]
       : items.filter(d => d.site && d.distance != null && d.distance >= 0);
-    const useEntry = h && !pin && (recreation || h.access);
+    const useEntry = h && !pin;
     overlay.set(
       h ? JSON.stringify([h.point, h.node, paths.map(d => [d.key, d.site.point, d.distance])]) : null,
       async () => {
@@ -601,12 +638,13 @@ export async function startCity(picker) {
       ...view
     });
     if (message) $('map-hint').textContent = message;
+    if (recreationError) $('map-hint').textContent = t('Reviewed recreation walks could not be loaded. Reload to retry.', 'Virkistyskohteiden matkoja ei voitu ladata. Yritä uudelleen lataamalla sivu.');
     if (customError)
       $('map-hint').textContent = t(
         'Could not calculate walking access to your places.',
         'Omien kohteiden saavutettavuutta ei voitu laskea.'
       );
-    $('export-score').disabled = jobPending || customPending || pinPending;
+    $('export-score').disabled = jobPending || customPending || pinPending || (!recreationIndex && !recreationError);
   }
   function clearSelection() {
     inspectedId = null;
@@ -724,7 +762,9 @@ export async function startCity(picker) {
         },
         crs: 'EPSG:3879',
         ...business,
-        weights: state.weights,
+        weights: { ...state.weights, ...Object.fromEntries(recreationCategories.map(k => [k, state.recreationWeights[k] ?? 0])) },
+        shoreActivity: state.shoreActivity,
+        recreationCategoryOrder: recreationCategories,
         rule: state.rule,
         profile: state.profile,
         thresholdMetres: state.limit,
@@ -740,6 +780,7 @@ export async function startCity(picker) {
           score: statistics.scores[i],
           comparisonScore: rank(statistics.scores[i]),
           distancesMm: h.distances,
+          recreation: h.recreation?.map(r => r && ({ distanceMm: r.distanceMm, place: r.site.place, osmNode: r.site.id })) ?? null,
           nearestServiceIds: h.nearest.map((j) => osm[j]?.id ?? null),
           customDistanceMm: custom?.distances[i] >= 0 ? custom.distances[i] : null,
           workplaces: jobResult?.homes.get(h.id)
@@ -748,6 +789,7 @@ export async function startCity(picker) {
           ? {
               point: pin.point,
               distances: pin.distances,
+              recreation: pin.recreation?.map(r => r && ({ distanceMm: r.distanceMm, place: r.site.place, osmNode: r.site.id })) ?? null,
               workplaces: jobResult?.testHome,
               score: pinScore,
               comparisonScore: rank(pinScore)
@@ -778,6 +820,10 @@ export async function startCity(picker) {
     $('city-district').value = params.get('district');
     $('city-district').onchange();
   } else if (state.homePoint) setPin(state.homePoint, true);
+  indexRecreationHomes(homes, metadata.graphVersion).then(index => {
+    recreationIndex = index;
+    applyRecreation();
+  }).catch(() => { recreationError = true; schedule(); });
   jobs.start();
   render();
   document.body.dataset.ready = 'true';

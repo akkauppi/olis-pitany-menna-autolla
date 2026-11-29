@@ -1,3 +1,4 @@
+import { recreationLabels } from './recreation.js';
 import { t } from '../atlas/i18n.js';
 import { serviceGroups, groupStations } from '../atlas/service-catalogue.js';
 import { makeColourScale } from './colour-scale.js';
@@ -30,7 +31,7 @@ export function citySites(homes, osm, state, save, changed, focus) {
     $('business-category'),
     [
       ['all', t('All mapped and placed locations', 'Kaikki kartoitetut ja lisätyt kohteet')],
-      ...Object.entries(labels)
+      ...Object.entries({ ...labels, ...recreationLabels })
     ],
     state.filter
   );
@@ -259,7 +260,7 @@ export function citySites(homes, osm, state, save, changed, focus) {
       b.onclick = () => choose(s.id, true);
       rowInto($('rank-rows'), [
         b,
-        serviceGroups(s).map((group) => labels[group]).join(' / '),
+        serviceGroups(s).map((group) => (labels[group] ?? recreationLabels[group])).join(' / '),
         count(answer?.counts[i]),
         count(answer?.additional[i])
       ]);

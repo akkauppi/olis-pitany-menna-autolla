@@ -194,3 +194,23 @@ test('the bundled Everyday decay map uses the same building reference for its 25
     assert.equal(counts.filter((n) => reach.classify(n) === band).length, band.count);
   }
 });
+
+test('each recreation importance changes building and apartment-weighted grid colours through the POI score', () => {
+  const state = { weights: { grocery: 1 }, jobs: [], rule: 'threshold', limit: 500, workLimit: 3000 };
+  for (const [i, key] of ['sea', 'lake', 'park'].entries()) {
+    const homes = [3, 1].map((units, h) => {
+      const recreation = [null, null, null];
+      recreation[i] = { distanceMm: h === 0 ? 499000 : 501000 };
+      return { node: 1, point: [10, 10], units, distances: [900000], recreation };
+    });
+    const cells = groupHomes(homes);
+    const before = aggregate(homes, cells, evaluateHome(state, null, false));
+    const after = aggregate(homes, cells, evaluateHome({ ...state, recreationWeights: { [key]: 5 } }, null, false));
+    const scale = residentialScale(after.scores, 'fixed', state.rule);
+    assert.equal(Math.round(after.scores[0]), 83);
+    assert.equal(after.scores[1], 0);
+    assert.equal(after.cellScores[0], 62.5);
+    assert.notEqual(scale.colour(before.scores[0]), scale.colour(after.scores[0]));
+    assert.notEqual(scale.colour(before.cellScores[0]), scale.colour(after.cellScores[0]));
+  }
+});

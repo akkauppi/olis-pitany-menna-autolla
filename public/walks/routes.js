@@ -3,6 +3,9 @@ import { $, reading } from './controls.js';
 
 const colours = {
   recreation: '#08788A',
+  sea: '#006b83',
+  lake: '#4351a1',
+  park: '#4f7625',
   grocery: '#176945',
   pharmacy: '#A04775',
   library: '#246787',

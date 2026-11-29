@@ -303,14 +303,14 @@ if (typeof WorkerGlobalScope !== 'undefined' && self instanceof WorkerGlobalScop
         const sites = unpackCityInput(data.sites);
         const homes = data.homes && unpackCityInput(data.homes);
         const graph = await load();
+        if (data.graphVersion && data.graphVersion !== graph.metadata.version)
+          throw Error('Destination and walking graph editions differ.');
         let answer;
         if (kind === 'catchments') {
           answer = graph.city.catchments(homes, sites, data.limitMetres, data.selectedIds, data.focusId);
         } else if (kind === 'custom') {
           answer = graph.city.customDistances(homes, sites);
         } else {
-          if (data.graphVersion && data.graphVersion !== graph.metadata.version)
-            throw Error('Destination and walking graph editions differ.');
           if (data.entry && data.entry.graphVersion !== graph.metadata.version)
             throw Error('Housing and walking graph editions differ.');
           answer = graph.city.access(data.originPoint, sites, kind === 'routes', data.entry);

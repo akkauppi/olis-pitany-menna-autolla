@@ -2,6 +2,7 @@ import { inside, project } from './spatial.js';
 
 // A school campus has one physical site and may teach several stages.
 export function serviceGroups(site) {
+  if (site.recreationCategories) return site.recreationCategories;
   if (site.category === 'school') return site.schoolLevels ?? [];
   if (site.category === 'supermarket' || site.category === 'convenience') return ['grocery'];
   return [site.category];

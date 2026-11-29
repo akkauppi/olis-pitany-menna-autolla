@@ -147,13 +147,13 @@ export async function cityCatchments(homes, sites, limitMetres, selectedIds = []
   return cityCall({ kind: 'catchments', limitMetres, selectedIds, focusId }, sites, homes);
 }
 
-export function cityCustomDistances(homes, customSites) {
+export function cityCustomDistances(homes, customSites, graphVersion = null) {
   if (!customSites.length || !homes.length)
     return Promise.resolve({
       distances: new Int32Array(homes.length).fill(-1),
       nearest: new Int32Array(homes.length).fill(-1)
     });
-  return cityCall({ kind: 'custom' }, customSites, homes);
+  return cityCall({ kind: 'custom', graphVersion }, customSites, homes);
 }
 
 export function cityPointAccess(originAbsoluteXY, sites, entry = null, graphVersion = null) {

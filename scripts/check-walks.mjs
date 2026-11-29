@@ -69,7 +69,7 @@ try {
     await ready(example);
     await example.waitForSelector('.route-choice');
     assert.match(await example.locator('#home-description').innerText(), /Estimated first leg/);
-    assert.equal(await example.locator('.route-choice').count(), 9);
+    await example.waitForFunction(() => document.querySelectorAll('.route-choice').length === 12);
     assert.match(await example.locator('#home-dist').innerText(), /465 m/);
     assert.equal(await example.locator('.school-stages').evaluate(el => el.open), false);
     assert.equal(await example.getByRole('slider', { name: 'Schools', exact: true }).inputValue(), '5');
@@ -169,7 +169,7 @@ try {
     await lake.locator('summary').click();
     for (const [activity, name, walk] of [
       ['path', 'Oittaan rantapolku', 'noin 510 m'],
-      ['pier', 'Oittaan uimalaiturin alku', 'noin 560 m']
+      ['bathing', 'Oittaan uimaranta', 'noin 550 m']
     ]) {
       await example.selectOption('#shore-activity', activity);
       assert((await lake.locator('summary').innerText()).includes(name));
@@ -183,6 +183,22 @@ try {
       await example.click('#service-routes');
       await example.waitForFunction(() => document.querySelectorAll('#route-choices button').length > 1);
     }
+    await example.selectOption('#colour-mode', 'fixed');
+    await example.locator('#calc-title').click();
+    await example.selectOption('#calc-category', 'lake');
+    const originalScore = await example.locator('#summary-score').textContent();
+    await example.selectOption('#calc-importance', '5');
+    await example.waitForFunction(before => document.querySelector('#summary-score').textContent !== before, originalScore);
+    const lakeRow = example.locator('#home-dist tr').filter({ hasText: 'Järvenranta' });
+    assert.match(await lakeRow.innerText(), /Oittaan uimaranta/);
+    assert.equal(await lakeRow.locator('td').last().innerText(), '5');
+    await example.click('#sites-mode');
+    await example.selectOption('#business-category', 'sea');
+    await example.fill('#site-search', 'Matinkylän uimaranta');
+    const beach = example.locator('#rank-rows button').filter({ hasText: 'Matinkylän uimaranta' });
+    await beach.click();
+    await example.waitForFunction(() => document.querySelector('#site-detail').textContent.includes('asuntoa kävelyetäisyydellä'));
+    assert.match(await example.locator('#summary-score').innerText(), /Matinkylän uimaranta/);
     await example.goto(url + '?building=101119332X&lang=en');
     await ready(example);
     await example.locator('#recreation-title').click();
@@ -283,6 +299,7 @@ try {
   await p.waitForURL(/lang=en/);
   await ready(p);
   await p.waitForSelector('.route-choice');
+  await p.waitForFunction(() => document.querySelector('#route-choices').textContent.includes('Lakeshore'));
   const distances = await p
     .locator('#home-dist tr')
     .evaluateAll((rows) => rows.map((row) => [row.cells[0].textContent, row.cells[2].textContent]));

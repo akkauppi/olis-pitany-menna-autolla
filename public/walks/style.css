@@ -385,8 +385,8 @@ dialog h2 {
   margin: 0;
   min-height: 25px;
 }
-.school-stages { margin: 0 0 6px 12px; padding-inline-start: 8px; border-inline-start: 2px solid var(--rule); }
-.school-stages summary { cursor: pointer; }
+.school-stages, .recreation-priorities { margin: 0 0 6px 12px; padding-inline-start: 8px; border-inline-start: 2px solid var(--rule); }
+.school-stages summary, .recreation-priorities summary { cursor: pointer; }
 .school-stages p { margin-block: 6px; }
 .weight output {
   font: 12px var(--mono);
@@ -918,6 +918,6 @@ footer {
 }
 
 #shore-activity-label { display: block; }
-#shore-activity { max-width: 100%; margin: 4px 0 10px; }
+#shore-activity, #priority-shore-activity { max-width: 100%; margin: 4px 0 10px; }
 #recreation-results details { padding-block: 4px; }
 #recreation-results li { margin-block: 5px; }

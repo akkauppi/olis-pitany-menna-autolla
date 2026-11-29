@@ -10,6 +10,28 @@ export const vertices = {
     // OSM way 1551085726
     [14107654439, 421049, 25481122.532, 6681068.520],
   ],
+  mellstenSand: [
+    // Where sandy footway 832204164 meets the beach and walkway 146821074.
+    [7769792324, 258508, 25487408.395, 6671242.617],
+  ],
+  oittaaBeachAccess: [
+    // Public footway 102021569 inside beach polygon 20999625, including its
+    // junctions with pedestrian approaches 1418241236 and 1505244381.
+    [2925789151, 142169, 25481103.008, 6681048.510],
+    [5336340663, 197134, 25481147.236, 6680961.832],
+    [373108507, 41938, 25481195.162, 6680892.684],
+  ],
+  matinkylaBeach: [
+    // Public path junctions on the sand boundary of beach way 34485902.
+    // Approach ways 7972263, 1272720694 and 1272720698 respectively.
+    [1709722735, 109895, 25486419.677, 6670908.787],
+    [11818374686, 348836, 25486354.758, 6670872.394],
+    [11818374790, 348848, 25486312.619, 6670738.050],
+  ],
+  laaksolahtiBeach: [
+    // Path 572795528 enters the sand polygon 44047200 at this shared node.
+    [12582104520, 374305, 25486097.608, 6681583.259],
+  ],
   leimuniitty: [
     // OSM way 23025842
     [247465522, 19523, 25489587.589, 6673746.181],
