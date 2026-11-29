@@ -1,0 +1,664 @@
+{
+  "slices": {
+    "all": {
+      "pairs": 741,
+      "classification": {
+        "B always higher": 163,
+        "reversible": 91,
+        "A always higher": 487
+      },
+      "medianAbsoluteBaselineGap": 10.033998520762387,
+      "minimumJointGap": -30.106567645661116,
+      "maximumJointGap": 39.87178886957002,
+      "weightOatStrictButJointNonStrict": 51,
+      "all20OatStrictButJointNonStrict": 45
+    },
+    "belowOne": {
+      "pairs": 48,
+      "classification": {
+        "reversible": 47,
+        "A always higher": 1
+      },
+      "medianAbsoluteBaselineGap": 0.4136152297192514,
+      "minimumJointGap": -5.8595130838531775,
+      "maximumJointGap": 5.949874219891546,
+      "weightOatStrictButJointNonStrict": 12,
+      "all20OatStrictButJointNonStrict": 7
+    },
+    "oneToFiveInclusive": {
+      "pairs": 127,
+      "classification": {
+        "B always higher": 36,
+        "reversible": 41,
+        "A always higher": 50
+      },
+      "medianAbsoluteBaselineGap": 3.0692281062677873,
+      "minimumJointGap": -8.361919852081282,
+      "maximumJointGap": 9.460751940025236,
+      "weightOatStrictButJointNonStrict": 36,
+      "all20OatStrictButJointNonStrict": 35
+    },
+    "aboveFive": {
+      "pairs": 566,
+      "classification": {
+        "B always higher": 127,
+        "A always higher": 436,
+        "reversible": 3
+      },
+      "medianAbsoluteBaselineGap": 13.346228151689575,
+      "minimumJointGap": -30.106567645661116,
+      "maximumJointGap": 39.87178886957002,
+      "weightOatStrictButJointNonStrict": 3,
+      "all20OatStrictButJointNonStrict": 3
+    },
+    "adjacent": {
+      "pairs": 38,
+      "classification": {
+        "reversible": 30,
+        "A always higher": 5,
+        "B always higher": 3
+      },
+      "medianAbsoluteBaselineGap": 0.51477087689212,
+      "minimumJointGap": -6.552463214605708,
+      "maximumJointGap": 5.674579875256755,
+      "weightOatStrictButJointNonStrict": 7,
+      "all20OatStrictButJointNonStrict": 6
+    },
+    "decisionSelected": {
+      "pairs": 3,
+      "classification": {
+        "reversible": 2,
+        "A always higher": 1
+      },
+      "medianAbsoluteBaselineGap": 0.09262102987103449,
+      "minimumJointGap": -4.071810778224641,
+      "maximumJointGap": 39.196317582182836,
+      "weightOatStrictButJointNonStrict": 0,
+      "all20OatStrictButJointNonStrict": 0
+    },
+    "housingPeers": {
+      "pairs": 15,
+      "classification": {
+        "B always higher": 4,
+        "A always higher": 7,
+        "reversible": 4
+      },
+      "medianAbsoluteBaselineGap": 5.827084922539406,
+      "minimumJointGap": -13.04674111510921,
+      "maximumJointGap": 17.317845094036755,
+      "weightOatStrictButJointNonStrict": 2,
+      "all20OatStrictButJointNonStrict": 2
+    },
+    "legacyHousingPeers": {
+      "pairs": 26,
+      "classification": {
+        "B always higher": 5,
+        "A always higher": 16,
+        "reversible": 5
+      },
+      "medianAbsoluteBaselineGap": 6.3493930199046105,
+      "minimumJointGap": -13.04674111510921,
+      "maximumJointGap": 21.53126176155822,
+      "weightOatStrictButJointNonStrict": 3,
+      "all20OatStrictButJointNonStrict": 3
+    },
+    "alternativeHousingPeers": {
+      "pairs": 25,
+      "classification": {
+        "B always higher": 5,
+        "A always higher": 15,
+        "reversible": 5
+      },
+      "medianAbsoluteBaselineGap": 6.809626950969925,
+      "minimumJointGap": -13.04674111510921,
+      "maximumJointGap": 21.53126176155822,
+      "weightOatStrictButJointNonStrict": 3,
+      "all20OatStrictButJointNonStrict": 3
+    }
+  },
+  "peerDiagnostics": {
+    "scale": "population SD over comparison districts",
+    "logDensitySd": 0.7459755978298012,
+    "smallBuildingShareSd": 0.2441621019259847,
+    "caliper": 0.25,
+    "alternativeCaliper": 0.5,
+    "unmatched": 13,
+    "alternativeUnmatched": 1
+  },
+  "selected": [
+    {
+      "districtAId": "15",
+      "districtA": "Niittykumpu",
+      "districtBId": "23",
+      "districtB": "Matinkylä",
+      "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "model": "exponential_half_distance_v1",
+      "benchmark": "espoo_everyday_v1",
+      "bounds": "benchmark_raw_times_[0.75,1.25]",
+      "tolerancePoints": 1e-9,
+      "baselineGap": -0.09262102987103449,
+      "absoluteBaselineGap": 0.09262102987103449,
+      "minimum": -1.9860710492765388,
+      "maximum": 1.4177324515673004,
+      "minimumRaw": [
+        3.75,
+        2.25,
+        1.25,
+        2.5,
+        0.75
+      ],
+      "minimumNormalized": [
+        0.3571428571428571,
+        0.21428571428571425,
+        0.11904761904761903,
+        0.23809523809523805,
+        0.07142857142857142
+      ],
+      "maximumRaw": [
+        3.75,
+        3.75,
+        0.75,
+        1.5,
+        1.25
+      ],
+      "maximumNormalized": [
+        0.3409090909090909,
+        0.3409090909090909,
+        0.06818181818181818,
+        0.13636363636363635,
+        0.11363636363636362
+      ],
+      "classification": "reversible",
+      "weightOatClass": "reversible",
+      "all20OatClass": "reversible",
+      "weightOatStrictButJointNonStrict": false,
+      "all20OatStrictButJointNonStrict": false,
+      "adjacent": true,
+      "decisionSelected": true,
+      "logDensityZ": 0.45280093927549403,
+      "smallBuildingZ": -0.2527533605123758,
+      "housingDistance": 0.5185681747456824,
+      "legacyNearestPeer": false,
+      "peerAtCaliper": false,
+      "peerAtAlternativeCaliper": false
+    },
+    {
+      "districtAId": "23",
+      "districtA": "Matinkylä",
+      "districtBId": "82",
+      "districtB": "Perusmäki",
+      "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "model": "exponential_half_distance_v1",
+      "benchmark": "espoo_everyday_v1",
+      "bounds": "benchmark_raw_times_[0.75,1.25]",
+      "tolerancePoints": 1e-9,
+      "baselineGap": 36.58708505770172,
+      "absoluteBaselineGap": 36.58708505770172,
+      "minimum": 33.97785253322061,
+      "maximum": 39.196317582182836,
+      "minimumRaw": [
+        3.75,
+        3.75,
+        1.25,
+        2.5,
+        0.75
+      ],
+      "minimumNormalized": [
+        0.3125,
+        0.3125,
+        0.10416666666666666,
+        0.20833333333333331,
+        0.0625
+      ],
+      "maximumRaw": [
+        6.25,
+        2.25,
+        0.75,
+        1.5,
+        1.25
+      ],
+      "maximumNormalized": [
+        0.5208333333333334,
+        0.1875,
+        0.0625,
+        0.125,
+        0.10416666666666667
+      ],
+      "classification": "A always higher",
+      "weightOatClass": "A always higher",
+      "all20OatClass": "A always higher",
+      "weightOatStrictButJointNonStrict": false,
+      "all20OatStrictButJointNonStrict": false,
+      "adjacent": false,
+      "decisionSelected": true,
+      "logDensityZ": 3.2277265359682987,
+      "smallBuildingZ": -2.8858990809769782,
+      "housingDistance": 4.329738109467787,
+      "legacyNearestPeer": false,
+      "peerAtCaliper": false,
+      "peerAtAlternativeCaliper": false
+    },
+    {
+      "districtAId": "40",
+      "districtA": "Espoon keskus",
+      "districtBId": "57",
+      "districtB": "Karakallio",
+      "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "model": "exponential_half_distance_v1",
+      "benchmark": "espoo_everyday_v1",
+      "bounds": "benchmark_raw_times_[0.75,1.25]",
+      "tolerancePoints": 1e-9,
+      "baselineGap": 0.0028392502127645436,
+      "absoluteBaselineGap": 0.0028392502127645436,
+      "minimum": -4.071810778224641,
+      "maximum": 4.106627438702842,
+      "minimumRaw": [
+        6.25,
+        2.25,
+        0.75,
+        1.5,
+        0.75
+      ],
+      "minimumNormalized": [
+        0.5434782608695653,
+        0.1956521739130435,
+        0.06521739130434782,
+        0.13043478260869565,
+        0.06521739130434782
+      ],
+      "maximumRaw": [
+        3.75,
+        3.75,
+        1.25,
+        1.5,
+        1.25
+      ],
+      "maximumNormalized": [
+        0.32608695652173914,
+        0.32608695652173914,
+        0.10869565217391303,
+        0.13043478260869565,
+        0.10869565217391303
+      ],
+      "classification": "reversible",
+      "weightOatClass": "reversible",
+      "all20OatClass": "reversible",
+      "weightOatStrictButJointNonStrict": false,
+      "all20OatStrictButJointNonStrict": false,
+      "adjacent": true,
+      "decisionSelected": true,
+      "logDensityZ": 0.12170680521725732,
+      "smallBuildingZ": 0.09422415876600082,
+      "housingDistance": 0.1539179603923855,
+      "legacyNearestPeer": true,
+      "peerAtCaliper": true,
+      "peerAtAlternativeCaliper": true
+    }
+  ],
+  "legacyReference": {
+    "candidates": 36938,
+    "matchedBuildings": 1156,
+    "matchedApartments": 5971,
+    "uniquePairs": 871,
+    "medianGap": 0.46449484128854834,
+    "p90Gap": 1.282528115767768,
+    "largest": {
+      "id": "100251995A/102865236D",
+      "districts": [
+        "Muurala",
+        "Olari"
+      ],
+      "gap": 2.813171711454224,
+      "maxDistanceDifferenceM": 48.336
+    },
+    "theoreticalMaximumGap": 6.696700846319259
+  },
+  "legacyVarianceBetweenShare": 0.3610899068305765,
+  "legacyBaseline": {
+    "district": "Espoo (all)",
+    "apartments": 165085,
+    "buildings": 37576,
+    "occupiedCells": 2587,
+    "apartmentsPerOccupiedCell": 63.81329725550831,
+    "smallBuildingShare": 0.22525971469243117,
+    "unresolvedOriginApartments": 6,
+    "allFiveRoutedApartments": 161117,
+    "noBenchmarkRoutesApartments": 3753,
+    "exactApartments": 0,
+    "lower": 36.48492703962413,
+    "upper": 100,
+    "p10Lower": 17.893396920720587,
+    "medianLower": 35.51477366379347,
+    "p90Lower": 56.86344260625648,
+    "allFiveRoutedOnlyLower": 37.36268830862527,
+    "buildingWeightedLower": 26.24950746225539,
+    "points_grocery": 16.33212095515098,
+    "points_pharmacy": 4.92331600781126,
+    "points_library": 1.5525659815444486,
+    "points_bus": 11.561300992814685,
+    "points_rail": 2.115623102302692,
+    "within500Share_grocery": 0.31480146591150016,
+    "within500Share_pharmacy": 0.1041100039373656,
+    "within500Share_library": 0.08100069661083684,
+    "within500Share_bus": 0.8997243844080323,
+    "within500Share_rail": 0.17839294908683406,
+    "weight_grocery_0.75": 36.16955921953797,
+    "half_grocery_0.75": 32.95869572104239,
+    "weight_grocery_1.25": 36.74079149742983,
+    "half_grocery_1.25": 39.25970722340434,
+    "weight_pharmacy_0.75": 37.60437124018256,
+    "half_pharmacy_0.75": 35.034447958286336,
+    "weight_pharmacy_1.25": 35.497182156778244,
+    "half_pharmacy_1.25": 37.81840271459316,
+    "weight_library_0.75": 36.864802257944845,
+    "half_library_0.75": 35.98640909905191,
+    "weight_library_1.25": 36.12055693225499,
+    "half_library_1.25": 36.95093457578791,
+    "weight_bus_0.75": 35.05523665191683,
+    "half_bus_0.75": 35.32781962413224,
+    "weight_bus_1.25": 37.800242196314265,
+    "half_bus_1.25": 37.263437093644136,
+    "weight_rail_0.75": 36.72104299307018,
+    "half_rail_0.75": 35.97409803900535,
+    "weight_rail_1.25": 36.258448472032256,
+    "half_rail_1.25": 36.925691199625014,
+    "family": 35.85127348379891,
+    "student": 33.278773993678584,
+    "ageing": 33.05576295443409,
+    "park_5": 26.59184211261356,
+    "sea_5": 29.247445389223415,
+    "lake_5": 26.746842519543872,
+    "route_shift_-50": 39.09637484934934,
+    "route_shift_50": 34.04164062178232,
+    "threshold500": 32.87649796569286,
+    "linear500": 14.352805346033769,
+    "linear1000": 30.863594245489914
+  },
+  "categoryOrder": [
+    "grocery",
+    "pharmacy",
+    "library",
+    "bus",
+    "rail"
+  ],
+  "componentMeans": {
+    "10": [
+      26.146815779977825,
+      28.30066697959792,
+      16.983786881867164,
+      62.574613068706334,
+      35.837701380053645
+    ],
+    "12": [
+      37.5440353619651,
+      30.318106933194407,
+      27.470495172958785,
+      74.11903446470083,
+      45.78763336914075
+    ],
+    "13": [
+      46.120717423356574,
+      16.015057371397223,
+      21.345529503030264,
+      69.95696309843387,
+      11.696357354231045
+    ],
+    "14": [
+      43.460098585140905,
+      41.840251736581706,
+      31.52527668403408,
+      66.01703600704604,
+      14.703289629171273
+    ],
+    "15": [
+      51.103355772907136,
+      42.85787841556095,
+      6.636179373029924,
+      66.46353053118443,
+      52.700633441616326
+    ],
+    "16": [
+      38.94866227503093,
+      9.119701970411793,
+      13.851027874857799,
+      74.14238712663087,
+      22.3460807444655
+    ],
+    "17": [
+      52.18005700143089,
+      5.076456930719425,
+      49.441328168668086,
+      70.16396343518187,
+      45.41432615764544
+    ],
+    "20": [
+      41.3303153721583,
+      1.0062598113861834,
+      4.503039335871636,
+      63.643799416530946,
+      5.063985942772364
+    ],
+    "21": [
+      39.06061324734047,
+      5.653646648520494,
+      35.25568468409912,
+      72.0267308426756,
+      2.548183391865436
+    ],
+    "22": [
+      42.979323994792345,
+      44.364227111544466,
+      9.24857565433634,
+      71.74845583926263,
+      14.036091166827658
+    ],
+    "23": [
+      49.88904203960372,
+      35.459869979237375,
+      35.815179368683744,
+      71.89418728192187,
+      42.03736627842782
+    ],
+    "26": [
+      31.58777203046231,
+      1.5725420631607407,
+      6.797165841500694,
+      62.9784905485435,
+      3.1484961579590216
+    ],
+    "30": [
+      27.23076934504041,
+      2.897060081164747,
+      21.698920901269446,
+      64.58416462675012,
+      4.116266689822723
+    ],
+    "31": [
+      37.741664010087796,
+      4.342815054667248,
+      4.502194347599363,
+      69.92570334235612,
+      48.27253131238339
+    ],
+    "33": [
+      48.47497014193582,
+      8.446501191696875,
+      6.855737424634506,
+      71.1594167908418,
+      43.55991737564378
+    ],
+    "34": [
+      42.419205838768576,
+      23.54735902783703,
+      25.337494112441927,
+      69.12286996738098,
+      43.46732352193708
+    ],
+    "40": [
+      36.24603923809354,
+      24.683689640348287,
+      24.774166572816707,
+      72.52372787534587,
+      30.27932521327634
+    ],
+    "41": [
+      16.316204660718803,
+      15.342163960723425,
+      15.892917277966696,
+      41.236997837856485,
+      10.392941017004432
+    ],
+    "42": [
+      40.04872979677518,
+      2.650256260943667,
+      35.13022359487075,
+      71.10950147965846,
+      5.5878660888364555
+    ],
+    "43": [
+      12.901849987473534,
+      8.676227600818596,
+      11.397235363108091,
+      62.273194637549715,
+      8.715638623576918
+    ],
+    "44": [
+      46.214646262731286,
+      16.275181508578513,
+      31.64865172554362,
+      77.30336379804872,
+      30.676191783943832
+    ],
+    "45": [
+      20.1064779054665,
+      18.453821351784242,
+      16.530141334979195,
+      64.2152514136015,
+      10.168861013643042
+    ],
+    "46": [
+      37.98872301144131,
+      1.0920812343293362,
+      11.193189271192654,
+      65.29603503011845,
+      0.9365298452844981
+    ],
+    "47": [
+      35.70692144491043,
+      30.583631578661194,
+      7.2887162301627635,
+      67.11154107889261,
+      9.0604277858363
+    ],
+    "50": [
+      27.71001763916736,
+      3.14759025968316,
+      2.50922553947622,
+      68.93112368980225,
+      4.335375684893626
+    ],
+    "51": [
+      52.803682634431375,
+      25.82622639601912,
+      22.140949401749364,
+      76.71250796753394,
+      43.58612253660762
+    ],
+    "54": [
+      31.861183069002,
+      4.187609994482572,
+      4.043189565218633,
+      67.33247332631973,
+      26.08239954218636
+    ],
+    "55": [
+      41.002981506085604,
+      1.6263480146743678,
+      2.067048834451879,
+      49.84396165983516,
+      6.228204208889884
+    ],
+    "57": [
+      54.98659011869283,
+      7.850332612637951,
+      5.567843330389062,
+      72.85597746573885,
+      5.5843949524993866
+    ],
+    "60": [
+      32.273592855042615,
+      4.75473793644464,
+      18.519008299774526,
+      67.4235804273179,
+      0.9018063070030923
+    ],
+    "61": [
+      39.89640172465253,
+      38.14511521294496,
+      32.66961289329657,
+      73.56336143316236,
+      5.6185312119984525
+    ],
+    "62": [
+      34.84915269670617,
+      7.098074934126137,
+      2.317947911299301,
+      65.1441066480024,
+      0.40412491474152445
+    ],
+    "63": [
+      24.052601940628907,
+      5.992578447815442,
+      0.48445896968981383,
+      61.51154593154863,
+      0.2385201991234746
+    ],
+    "71": [
+      12.770159014427087,
+      12.247815708207996,
+      8.166488436376666,
+      63.56671149055378,
+      2.260461563509133
+    ],
+    "72": [
+      14.734173028349261,
+      4.570300585163305,
+      7.4422547497987,
+      54.00771440060305,
+      1.2108780947005615
+    ],
+    "80": [
+      4.149359821923749,
+      0.1474670527118712,
+      0.029387705223349093,
+      66.12871910886189,
+      0.005646399267308569
+    ],
+    "81": [
+      23.538523912844582,
+      0.9565656453368183,
+      0.7871044430528324,
+      59.50196279617743,
+      0.00010315679783314956
+    ],
+    "82": [
+      1.8676882226875222,
+      2.604871677569107,
+      2.1907772658935185,
+      59.538420906487545,
+      0.000044429251837289755
+    ],
+    "85": [
+      0.3487279420166191,
+      31.79818304550839,
+      28.72744041207045,
+      52.82079683305381,
+      0.00001073683429975942
+    ]
+  },
+  "surviving50m": 580,
+  "reversalsAlignedLinear": 60
+}

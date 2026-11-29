@@ -1,0 +1,5818 @@
+[
+  {
+    "id": "espoo_everyday_v1",
+    "rawWeights": {
+      "grocery": 5,
+      "pharmacy": 3,
+      "library": 1,
+      "bus": 2,
+      "rail": 1
+    },
+    "normalizedWeights": {
+      "grocery": 0.41666666666666663,
+      "pharmacy": 0.24999999999999994,
+      "library": 0.08333333333333333,
+      "bus": 0.16666666666666666,
+      "rail": 0.08333333333333333
+    },
+    "effectiveWeightPercent": {
+      "grocery": 41.666666666666664,
+      "pharmacy": 24.999999999999993,
+      "library": 8.333333333333332,
+      "bus": 16.666666666666664,
+      "rail": 8.333333333333332
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 500,
+      "rail": 500
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.023819042715368846,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 36.4849270396241,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 37.36268830862527,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 0,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 2.5934809855243657e-13,
+      "minimumMeanLower": 11.53505997118877,
+      "maximumMeanLower": 48.12214502889035
+    }
+  },
+  {
+    "id": "weight_grocery_0.75",
+    "rawWeights": {
+      "grocery": 3.75,
+      "pharmacy": 3,
+      "library": 1,
+      "bus": 2,
+      "rail": 1
+    },
+    "normalizedWeights": {
+      "grocery": 0.3488372093023256,
+      "pharmacy": 0.27906976744186046,
+      "library": 0.09302325581395349,
+      "bus": 0.18604651162790697,
+      "rail": 0.09302325581395349
+    },
+    "effectiveWeightPercent": {
+      "grocery": 34.883720930232556,
+      "pharmacy": 27.906976744186046,
+      "library": 9.30232558139535,
+      "bus": 18.6046511627907,
+      "rail": 9.30232558139535
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 500,
+      "rail": 500
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.023793803192294877,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 36.16955921953796,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 37.03713592679104,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 19,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 4.184238741627798,
+      "minimumMeanLower": 12.65917296520055,
+      "maximumMeanLower": 47.916691888110044
+    }
+  },
+  {
+    "id": "half_grocery_0.75",
+    "rawWeights": {
+      "grocery": 5,
+      "pharmacy": 3,
+      "library": 1,
+      "bus": 2,
+      "rail": 1
+    },
+    "normalizedWeights": {
+      "grocery": 0.41666666666666663,
+      "pharmacy": 0.24999999999999994,
+      "library": 0.08333333333333333,
+      "bus": 0.16666666666666666,
+      "rail": 0.08333333333333333
+    },
+    "effectiveWeightPercent": {
+      "grocery": 41.666666666666664,
+      "pharmacy": 24.999999999999993,
+      "library": 8.333333333333332,
+      "bus": 16.666666666666664,
+      "rail": 8.333333333333332
+    },
+    "distanceParametersM": {
+      "grocery": 375,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 500,
+      "rail": 500
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.023819042715368846,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 32.958695721042375,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 33.74961273479964,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 10,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 4.0255480449695895,
+      "minimumMeanLower": 10.991892186022787,
+      "maximumMeanLower": 44.558660356115034
+    }
+  },
+  {
+    "id": "weight_grocery_1.25",
+    "rawWeights": {
+      "grocery": 6.25,
+      "pharmacy": 3,
+      "library": 1,
+      "bus": 2,
+      "rail": 1
+    },
+    "normalizedWeights": {
+      "grocery": 0.4716981132075471,
+      "pharmacy": 0.22641509433962262,
+      "library": 0.07547169811320754,
+      "bus": 0.1509433962264151,
+      "rail": 0.07547169811320754
+    },
+    "effectiveWeightPercent": {
+      "grocery": 47.16981132075471,
+      "pharmacy": 22.641509433962263,
+      "library": 7.547169811320755,
+      "bus": 15.09433962264151,
+      "rail": 7.547169811320755
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 500,
+      "rail": 500
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.02383952006427792,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 36.74079149742983,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 37.626815712754926,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 16,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 3.3947597337735687,
+      "minimumMeanLower": 10.62304376849998,
+      "maximumMeanLower": 48.319508128631504
+    }
+  },
+  {
+    "id": "half_grocery_1.25",
+    "rawWeights": {
+      "grocery": 5,
+      "pharmacy": 3,
+      "library": 1,
+      "bus": 2,
+      "rail": 1
+    },
+    "normalizedWeights": {
+      "grocery": 0.41666666666666663,
+      "pharmacy": 0.24999999999999994,
+      "library": 0.08333333333333333,
+      "bus": 0.16666666666666666,
+      "rail": 0.08333333333333333
+    },
+    "effectiveWeightPercent": {
+      "grocery": 41.666666666666664,
+      "pharmacy": 24.999999999999993,
+      "library": 8.333333333333332,
+      "bus": 16.666666666666664,
+      "rail": 8.333333333333332
+    },
+    "distanceParametersM": {
+      "grocery": 625,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 500,
+      "rail": 500
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.023819042715368846,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 39.25970722340433,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 40.20580596001748,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 5,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 2.985780723996143,
+      "minimumMeanLower": 12.40476567782471,
+      "maximumMeanLower": 50.77779918794021
+    }
+  },
+  {
+    "id": "weight_pharmacy_0.75",
+    "rawWeights": {
+      "grocery": 5,
+      "pharmacy": 2.25,
+      "library": 1,
+      "bus": 2,
+      "rail": 1
+    },
+    "normalizedWeights": {
+      "grocery": 0.4444444444444444,
+      "pharmacy": 0.2,
+      "library": 0.08888888888888889,
+      "bus": 0.17777777777777778,
+      "rail": 0.08888888888888889
+    },
+    "effectiveWeightPercent": {
+      "grocery": 44.44444444444444,
+      "pharmacy": 20,
+      "library": 8.88888888888889,
+      "bus": 17.77777777777778,
+      "rail": 8.88888888888889
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 500,
+      "rail": 500
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.02380457205547311,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 37.60437124018255,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 38.50831612759009,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 14,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 3.335926203954674,
+      "minimumMeanLower": 12.13040585743008,
+      "maximumMeanLower": 48.96629669886737
+    }
+  },
+  {
+    "id": "half_pharmacy_0.75",
+    "rawWeights": {
+      "grocery": 5,
+      "pharmacy": 3,
+      "library": 1,
+      "bus": 2,
+      "rail": 1
+    },
+    "normalizedWeights": {
+      "grocery": 0.41666666666666663,
+      "pharmacy": 0.24999999999999994,
+      "library": 0.08333333333333333,
+      "bus": 0.16666666666666666,
+      "rail": 0.08333333333333333
+    },
+    "effectiveWeightPercent": {
+      "grocery": 41.666666666666664,
+      "pharmacy": 24.999999999999993,
+      "library": 8.333333333333332,
+      "bus": 16.666666666666664,
+      "rail": 8.333333333333332
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 375,
+      "library": 500,
+      "bus": 500,
+      "rail": 500
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.023819042715368846,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 35.034447958286336,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 35.87648673372849,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 14,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 2.4295333164031376,
+      "minimumMeanLower": 11.124960510135514,
+      "maximumMeanLower": 46.00555453268071
+    }
+  },
+  {
+    "id": "weight_pharmacy_1.25",
+    "rawWeights": {
+      "grocery": 5,
+      "pharmacy": 3.75,
+      "library": 1,
+      "bus": 2,
+      "rail": 1
+    },
+    "normalizedWeights": {
+      "grocery": 0.392156862745098,
+      "pharmacy": 0.2941176470588235,
+      "library": 0.0784313725490196,
+      "bus": 0.1568627450980392,
+      "rail": 0.0784313725490196
+    },
+    "effectiveWeightPercent": {
+      "grocery": 39.2156862745098,
+      "pharmacy": 29.411764705882348,
+      "library": 7.8431372549019605,
+      "bus": 15.686274509803921,
+      "rail": 7.8431372549019605
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 500,
+      "rail": 500
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.023831810944688624,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 35.49718215677824,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 36.35184023306791,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 20,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 2.9434642976069902,
+      "minimumMeanLower": 11.009754777446433,
+      "maximumMeanLower": 47.72530955293364
+    }
+  },
+  {
+    "id": "half_pharmacy_1.25",
+    "rawWeights": {
+      "grocery": 5,
+      "pharmacy": 3,
+      "library": 1,
+      "bus": 2,
+      "rail": 1
+    },
+    "normalizedWeights": {
+      "grocery": 0.41666666666666663,
+      "pharmacy": 0.24999999999999994,
+      "library": 0.08333333333333333,
+      "bus": 0.16666666666666666,
+      "rail": 0.08333333333333333
+    },
+    "effectiveWeightPercent": {
+      "grocery": 41.666666666666664,
+      "pharmacy": 24.999999999999993,
+      "library": 8.333333333333332,
+      "bus": 16.666666666666664,
+      "rail": 8.333333333333332
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 625,
+      "library": 500,
+      "bus": 500,
+      "rail": 500
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.023819042715368846,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 37.81840271459316,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 38.72900490961876,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 13,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 1.8877924520899256,
+      "minimumMeanLower": 12.121975584001326,
+      "maximumMeanLower": 49.83803799919492
+    }
+  },
+  {
+    "id": "weight_library_0.75",
+    "rawWeights": {
+      "grocery": 5,
+      "pharmacy": 3,
+      "library": 0.75,
+      "bus": 2,
+      "rail": 1
+    },
+    "normalizedWeights": {
+      "grocery": 0.425531914893617,
+      "pharmacy": 0.2553191489361702,
+      "library": 0.06382978723404255,
+      "bus": 0.1702127659574468,
+      "rail": 0.0851063829787234
+    },
+    "effectiveWeightPercent": {
+      "grocery": 42.5531914893617,
+      "pharmacy": 25.53191489361702,
+      "library": 6.382978723404255,
+      "bus": 17.02127659574468,
+      "rail": 8.51063829787234
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 500,
+      "rail": 500
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.02381442441965744,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 36.864802257944845,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 37.7514767378425,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 5,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 1.0814577780055679,
+      "minimumMeanLower": 11.733874496833359,
+      "maximumMeanLower": 48.91023345914695
+    }
+  },
+  {
+    "id": "half_library_0.75",
+    "rawWeights": {
+      "grocery": 5,
+      "pharmacy": 3,
+      "library": 1,
+      "bus": 2,
+      "rail": 1
+    },
+    "normalizedWeights": {
+      "grocery": 0.41666666666666663,
+      "pharmacy": 0.24999999999999994,
+      "library": 0.08333333333333333,
+      "bus": 0.16666666666666666,
+      "rail": 0.08333333333333333
+    },
+    "effectiveWeightPercent": {
+      "grocery": 41.666666666666664,
+      "pharmacy": 24.999999999999993,
+      "library": 8.333333333333332,
+      "bus": 16.666666666666664,
+      "rail": 8.333333333333332
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 375,
+      "bus": 500,
+      "rail": 500
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.023819042715368846,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 35.98640909905191,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 36.851892835649984,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 5,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 0.7807904920551998,
+      "minimumMeanLower": 11.41628100343244,
+      "maximumMeanLower": 47.71085192254065
+    }
+  },
+  {
+    "id": "weight_library_1.25",
+    "rawWeights": {
+      "grocery": 5,
+      "pharmacy": 3,
+      "library": 1.25,
+      "bus": 2,
+      "rail": 1
+    },
+    "normalizedWeights": {
+      "grocery": 0.4081632653061224,
+      "pharmacy": 0.24489795918367344,
+      "library": 0.1020408163265306,
+      "bus": 0.16326530612244897,
+      "rail": 0.08163265306122448
+    },
+    "effectiveWeightPercent": {
+      "grocery": 40.81632653061224,
+      "pharmacy": 24.489795918367342,
+      "library": 10.20408163265306,
+      "bus": 16.3265306122449,
+      "rail": 8.16326530612245
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 500,
+      "rail": 500
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.02382347250921448,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 36.120556932254985,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 36.98976879488606,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 10,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 1.0373166442093833,
+      "minimumMeanLower": 11.344360324141935,
+      "maximumMeanLower": 47.87098246439636
+    }
+  },
+  {
+    "id": "half_library_1.25",
+    "rawWeights": {
+      "grocery": 5,
+      "pharmacy": 3,
+      "library": 1,
+      "bus": 2,
+      "rail": 1
+    },
+    "normalizedWeights": {
+      "grocery": 0.41666666666666663,
+      "pharmacy": 0.24999999999999994,
+      "library": 0.08333333333333333,
+      "bus": 0.16666666666666666,
+      "rail": 0.08333333333333333
+    },
+    "effectiveWeightPercent": {
+      "grocery": 41.666666666666664,
+      "pharmacy": 24.999999999999993,
+      "library": 8.333333333333332,
+      "bus": 16.666666666666664,
+      "rail": 8.333333333333332
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 625,
+      "bus": 500,
+      "rail": 500
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.023819042715368846,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 36.95093457578792,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 37.840172708828874,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 6,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 0.612420598864027,
+      "minimumMeanLower": 11.711866706872302,
+      "maximumMeanLower": 48.70349765318301
+    }
+  },
+  {
+    "id": "weight_bus_0.75",
+    "rawWeights": {
+      "grocery": 5,
+      "pharmacy": 3,
+      "library": 1,
+      "bus": 1.5,
+      "rail": 1
+    },
+    "normalizedWeights": {
+      "grocery": 0.4347826086956521,
+      "pharmacy": 0.26086956521739124,
+      "library": 0.08695652173913043,
+      "bus": 0.13043478260869562,
+      "rail": 0.08695652173913043
+    },
+    "effectiveWeightPercent": {
+      "grocery": 43.47826086956521,
+      "pharmacy": 26.086956521739125,
+      "library": 8.695652173913043,
+      "bus": 13.043478260869563,
+      "rail": 8.695652173913043
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 500,
+      "rail": 500
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.02386622964981149,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 35.05523665191682,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 35.9023073903352,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 7,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 1.5175901388782762,
+      "minimumMeanLower": 9.44795732182797,
+      "maximumMeanLower": 47.22804545414275
+    }
+  },
+  {
+    "id": "half_bus_0.75",
+    "rawWeights": {
+      "grocery": 5,
+      "pharmacy": 3,
+      "library": 1,
+      "bus": 2,
+      "rail": 1
+    },
+    "normalizedWeights": {
+      "grocery": 0.41666666666666663,
+      "pharmacy": 0.24999999999999994,
+      "library": 0.08333333333333333,
+      "bus": 0.16666666666666666,
+      "rail": 0.08333333333333333
+    },
+    "effectiveWeightPercent": {
+      "grocery": 41.666666666666664,
+      "pharmacy": 24.999999999999993,
+      "library": 8.333333333333332,
+      "bus": 16.666666666666664,
+      "rail": 8.333333333333332
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 375,
+      "rail": 500
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.023819042715368846,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 35.32781962413226,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 36.17752649522834,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 2,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 0.6978488021994274,
+      "minimumMeanLower": 10.166926523229145,
+      "maximumMeanLower": 47.02920209969833
+    }
+  },
+  {
+    "id": "weight_bus_1.25",
+    "rawWeights": {
+      "grocery": 5,
+      "pharmacy": 3,
+      "library": 1,
+      "bus": 2.5,
+      "rail": 1
+    },
+    "normalizedWeights": {
+      "grocery": 0.4,
+      "pharmacy": 0.24,
+      "library": 0.08,
+      "bus": 0.2,
+      "rail": 0.08
+    },
+    "effectiveWeightPercent": {
+      "grocery": 40,
+      "pharmacy": 24,
+      "library": 8,
+      "bus": 20,
+      "rail": 8
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 500,
+      "rail": 500
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.023775630735681615,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 37.800242196314265,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 38.7062387534516,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 6,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 1.3961829277679811,
+      "minimumMeanLower": 13.455194408600722,
+      "maximumMeanLower": 49.073026719011786
+    }
+  },
+  {
+    "id": "half_bus_1.25",
+    "rawWeights": {
+      "grocery": 5,
+      "pharmacy": 3,
+      "library": 1,
+      "bus": 2,
+      "rail": 1
+    },
+    "normalizedWeights": {
+      "grocery": 0.41666666666666663,
+      "pharmacy": 0.24999999999999994,
+      "library": 0.08333333333333333,
+      "bus": 0.16666666666666666,
+      "rail": 0.08333333333333333
+    },
+    "effectiveWeightPercent": {
+      "grocery": 41.666666666666664,
+      "pharmacy": 24.999999999999993,
+      "library": 8.333333333333332,
+      "bus": 16.666666666666664,
+      "rail": 8.333333333333332
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 625,
+      "rail": 500
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.023819042715368846,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 37.26343709364415,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 38.1600969937082,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 5,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 0.5776287566018432,
+      "minimumMeanLower": 12.510097481168154,
+      "maximumMeanLower": 48.84660501835399
+    }
+  },
+  {
+    "id": "weight_rail_0.75",
+    "rawWeights": {
+      "grocery": 5,
+      "pharmacy": 3,
+      "library": 1,
+      "bus": 2,
+      "rail": 0.75
+    },
+    "normalizedWeights": {
+      "grocery": 0.425531914893617,
+      "pharmacy": 0.2553191489361702,
+      "library": 0.0851063829787234,
+      "bus": 0.1702127659574468,
+      "rail": 0.06382978723404255
+    },
+    "effectiveWeightPercent": {
+      "grocery": 42.5531914893617,
+      "pharmacy": 25.53191489361702,
+      "library": 8.51063829787234,
+      "bus": 17.02127659574468,
+      "rail": 6.382978723404255
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 500,
+      "rail": 500
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.02381442441965744,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 36.721042993070164,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 37.60417696040228,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 10,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 1.0936477391474817,
+      "minimumMeanLower": 11.780485833783167,
+      "maximumMeanLower": 48.25160840655991
+    }
+  },
+  {
+    "id": "half_rail_0.75",
+    "rawWeights": {
+      "grocery": 5,
+      "pharmacy": 3,
+      "library": 1,
+      "bus": 2,
+      "rail": 1
+    },
+    "normalizedWeights": {
+      "grocery": 0.41666666666666663,
+      "pharmacy": 0.24999999999999994,
+      "library": 0.08333333333333333,
+      "bus": 0.16666666666666666,
+      "rail": 0.08333333333333333
+    },
+    "effectiveWeightPercent": {
+      "grocery": 41.666666666666664,
+      "pharmacy": 24.999999999999993,
+      "library": 8.333333333333332,
+      "bus": 16.666666666666664,
+      "rail": 8.333333333333332
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 500,
+      "rail": 375
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.023819042715368846,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 35.97409803900535,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 36.839278578012454,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 9,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 0.8065592329340738,
+      "minimumMeanLower": 11.535056306772777,
+      "maximumMeanLower": 47.41944102142724
+    }
+  },
+  {
+    "id": "weight_rail_1.25",
+    "rawWeights": {
+      "grocery": 5,
+      "pharmacy": 3,
+      "library": 1,
+      "bus": 2,
+      "rail": 1.25
+    },
+    "normalizedWeights": {
+      "grocery": 0.4081632653061224,
+      "pharmacy": 0.24489795918367344,
+      "library": 0.08163265306122448,
+      "bus": 0.16326530612244897,
+      "rail": 0.1020408163265306
+    },
+    "effectiveWeightPercent": {
+      "grocery": 40.81632653061224,
+      "pharmacy": 24.489795918367342,
+      "library": 8.16326530612245,
+      "bus": 16.3265306122449,
+      "rail": 10.20408163265306
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 500,
+      "rail": 500
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.02382347250921448,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 36.25844847203224,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 37.13105633651189,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 5,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 1.0490090559170646,
+      "minimumMeanLower": 11.299651490741093,
+      "maximumMeanLower": 48.1248527631541
+    }
+  },
+  {
+    "id": "half_rail_1.25",
+    "rawWeights": {
+      "grocery": 5,
+      "pharmacy": 3,
+      "library": 1,
+      "bus": 2,
+      "rail": 1
+    },
+    "normalizedWeights": {
+      "grocery": 0.41666666666666663,
+      "pharmacy": 0.24999999999999994,
+      "library": 0.08333333333333333,
+      "bus": 0.16666666666666666,
+      "rail": 0.08333333333333333
+    },
+    "effectiveWeightPercent": {
+      "grocery": 41.666666666666664,
+      "pharmacy": 24.999999999999993,
+      "library": 8.333333333333332,
+      "bus": 16.666666666666664,
+      "rail": 8.333333333333332
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 500,
+      "rail": 625
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.023819042715368846,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 36.925691199625035,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 37.81430763714898,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 7,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 0.6449864698831504,
+      "minimumMeanLower": 11.535118401902892,
+      "maximumMeanLower": 48.670762507212444
+    }
+  },
+  {
+    "id": "family",
+    "rawWeights": {
+      "grocery": 4,
+      "pharmacy": 2,
+      "library": 2,
+      "primary": 1.6666666666666667,
+      "lowerSecondary": 1.6666666666666667,
+      "upperSecondary": 1.6666666666666667,
+      "kindergarten": 5,
+      "bus": 2,
+      "rail": 1
+    },
+    "normalizedWeights": {
+      "grocery": 0.19047619047619044,
+      "pharmacy": 0.09523809523809522,
+      "library": 0.09523809523809522,
+      "primary": 0.07936507936507936,
+      "lowerSecondary": 0.07936507936507936,
+      "upperSecondary": 0.07936507936507936,
+      "kindergarten": 0.23809523809523803,
+      "bus": 0.09523809523809522,
+      "rail": 0.04761904761904761
+    },
+    "effectiveWeightPercent": {
+      "grocery": 19.047619047619044,
+      "pharmacy": 9.523809523809522,
+      "library": 9.523809523809522,
+      "primary": 7.936507936507936,
+      "lowerSecondary": 7.936507936507936,
+      "upperSecondary": 7.936507936507936,
+      "kindergarten": 23.809523809523803,
+      "bus": 9.523809523809522,
+      "rail": 4.761904761904761
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "primary": 500,
+      "lowerSecondary": 500,
+      "upperSecondary": 500,
+      "kindergarten": 500,
+      "bus": 500,
+      "rail": 500
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 45,
+        "apartments": 546
+      },
+      "resolvedNoRoute": {
+        "buildings": 587,
+        "apartments": 3416
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "primary": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "lowerSecondary": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "upperSecondary": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "kindergarten": {
+        "buildings": 36962,
+        "apartments": 161448
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.023434680835413783,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 35.85127348379892,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 36.67824734177961,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 80,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 13.90203815115207,
+      "minimumMeanLower": 10.346023737514233,
+      "maximumMeanLower": 47.938688173459056
+    }
+  },
+  {
+    "id": "student",
+    "rawWeights": {
+      "grocery": 4,
+      "pharmacy": 1,
+      "library": 4,
+      "bus": 2,
+      "rail": 3
+    },
+    "normalizedWeights": {
+      "grocery": 0.2857142857142857,
+      "pharmacy": 0.07142857142857142,
+      "library": 0.2857142857142857,
+      "bus": 0.14285714285714285,
+      "rail": 0.21428571428571427
+    },
+    "effectiveWeightPercent": {
+      "grocery": 28.57142857142857,
+      "pharmacy": 7.142857142857142,
+      "library": 28.57142857142857,
+      "bus": 14.285714285714285,
+      "rail": 21.428571428571427
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 500,
+      "rail": 500
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.0238500512722883,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 33.27877399367858,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 34.08054418708286,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 68,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 18.09184347726358,
+      "minimumMeanLower": 9.851122052330261,
+      "maximumMeanLower": 49.15235021102964
+    }
+  },
+  {
+    "id": "ageing",
+    "rawWeights": {
+      "grocery": 5,
+      "pharmacy": 5,
+      "library": 2,
+      "bus": 2,
+      "rail": 1
+    },
+    "normalizedWeights": {
+      "grocery": 0.3333333333333333,
+      "pharmacy": 0.3333333333333333,
+      "library": 0.13333333333333333,
+      "bus": 0.13333333333333333,
+      "rail": 0.06666666666666667
+    },
+    "effectiveWeightPercent": {
+      "grocery": 33.33333333333333,
+      "pharmacy": 33.33333333333333,
+      "library": 13.333333333333334,
+      "bus": 13.333333333333334,
+      "rail": 6.666666666666667
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 500,
+      "rail": 500
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.02386245469505608,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 33.055762954434115,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 33.85322892581356,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 40,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 8.467701662896857,
+      "minimumMeanLower": 9.72141601835315,
+      "maximumMeanLower": 45.61337731158963
+    }
+  },
+  {
+    "id": "park_5",
+    "rawWeights": {
+      "grocery": 5,
+      "pharmacy": 3,
+      "library": 1,
+      "bus": 2,
+      "rail": 1,
+      "park": 5
+    },
+    "normalizedWeights": {
+      "grocery": 0.2941176470588235,
+      "pharmacy": 0.1764705882352941,
+      "library": 0.058823529411764705,
+      "bus": 0.11764705882352941,
+      "rail": 0.058823529411764705,
+      "park": 0.2941176470588235
+    },
+    "effectiveWeightPercent": {
+      "grocery": 29.411764705882348,
+      "pharmacy": 17.64705882352941,
+      "library": 5.88235294117647,
+      "bus": 11.76470588235294,
+      "rail": 5.88235294117647,
+      "park": 29.411764705882348
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 500,
+      "rail": 500,
+      "park": 500
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "park": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.023882883861967717,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 26.59184211261356,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 27.23207110373461,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 15,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 10.334156662784487,
+      "minimumMeanLower": 8.142976774684504,
+      "maximumMeanLower": 36.83341283817972
+    }
+  },
+  {
+    "id": "sea_5",
+    "rawWeights": {
+      "grocery": 5,
+      "pharmacy": 3,
+      "library": 1,
+      "bus": 2,
+      "rail": 1,
+      "sea": 5
+    },
+    "normalizedWeights": {
+      "grocery": 0.2941176470588235,
+      "pharmacy": 0.1764705882352941,
+      "library": 0.058823529411764705,
+      "bus": 0.11764705882352941,
+      "rail": 0.058823529411764705,
+      "sea": 0.2941176470588235
+    },
+    "effectiveWeightPercent": {
+      "grocery": 29.411764705882348,
+      "pharmacy": 17.64705882352941,
+      "library": 5.88235294117647,
+      "bus": 11.76470588235294,
+      "rail": 5.88235294117647,
+      "sea": 29.411764705882348
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 500,
+      "rail": 500,
+      "sea": 500
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 23,
+        "apartments": 217
+      },
+      "resolvedNoRoute": {
+        "buildings": 609,
+        "apartments": 3745
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "sea": {
+        "buildings": 36940,
+        "apartments": 161119
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.023879320635180803,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 29.247445389223444,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 29.952732462597073,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 71,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 24.54663074110242,
+      "minimumMeanLower": 8.142395413423598,
+      "maximumMeanLower": 44.56920461656249
+    }
+  },
+  {
+    "id": "lake_5",
+    "rawWeights": {
+      "grocery": 5,
+      "pharmacy": 3,
+      "library": 1,
+      "bus": 2,
+      "rail": 1,
+      "lake": 5
+    },
+    "normalizedWeights": {
+      "grocery": 0.2941176470588235,
+      "pharmacy": 0.1764705882352941,
+      "library": 0.058823529411764705,
+      "bus": 0.11764705882352941,
+      "rail": 0.058823529411764705,
+      "lake": 0.2941176470588235
+    },
+    "effectiveWeightPercent": {
+      "grocery": 29.411764705882348,
+      "pharmacy": 17.64705882352941,
+      "library": 5.88235294117647,
+      "bus": 11.76470588235294,
+      "rail": 5.88235294117647,
+      "lake": 29.411764705882348
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 500,
+      "rail": 500,
+      "lake": 500
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "lake": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.023882883861967717,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 26.746842519543858,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 27.39088887081126,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 53,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 15.761906506872503,
+      "minimumMeanLower": 8.170050911594052,
+      "maximumMeanLower": 34.20383789978013
+    }
+  },
+  {
+    "id": "route_shift_-50",
+    "rawWeights": {
+      "grocery": 5,
+      "pharmacy": 3,
+      "library": 1,
+      "bus": 2,
+      "rail": 1
+    },
+    "normalizedWeights": {
+      "grocery": 0.41666666666666663,
+      "pharmacy": 0.24999999999999994,
+      "library": 0.08333333333333333,
+      "bus": 0.16666666666666666,
+      "rail": 0.08333333333333333
+    },
+    "effectiveWeightPercent": {
+      "grocery": 41.666666666666664,
+      "pharmacy": 24.999999999999993,
+      "library": 8.333333333333332,
+      "bus": 16.666666666666664,
+      "rail": 8.333333333333332
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 500,
+      "rail": 500
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": -50,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.023819042715368846,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 39.09637484934933,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 40.037327768137374,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 1,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 2.6224542298412175,
+      "minimumMeanLower": 12.358393037705444,
+      "maximumMeanLower": 51.567932325248385
+    }
+  },
+  {
+    "id": "route_shift_50",
+    "rawWeights": {
+      "grocery": 5,
+      "pharmacy": 3,
+      "library": 1,
+      "bus": 2,
+      "rail": 1
+    },
+    "normalizedWeights": {
+      "grocery": 0.41666666666666663,
+      "pharmacy": 0.24999999999999994,
+      "library": 0.08333333333333333,
+      "bus": 0.16666666666666666,
+      "rail": 0.08333333333333333
+    },
+    "effectiveWeightPercent": {
+      "grocery": 41.666666666666664,
+      "pharmacy": 24.999999999999993,
+      "library": 8.333333333333332,
+      "bus": 16.666666666666664,
+      "rail": 8.333333333333332
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 500,
+      "rail": 500
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": 50,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.023819042715368846,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 34.04164062178233,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 34.860620844453635,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 0,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 2.4501276347027385,
+      "minimumMeanLower": 10.762591512474742,
+      "maximumMeanLower": 44.899548935473724
+    }
+  },
+  {
+    "id": "threshold500",
+    "rawWeights": {
+      "grocery": 5,
+      "pharmacy": 3,
+      "library": 1,
+      "bus": 2,
+      "rail": 1
+    },
+    "normalizedWeights": {
+      "grocery": 0.41666666666666663,
+      "pharmacy": 0.24999999999999994,
+      "library": 0.08333333333333333,
+      "bus": 0.16666666666666666,
+      "rail": 0.08333333333333333
+    },
+    "effectiveWeightPercent": {
+      "grocery": 41.666666666666664,
+      "pharmacy": 24.999999999999993,
+      "library": 8.333333333333332,
+      "bus": 16.666666666666664,
+      "rail": 8.333333333333332
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 500,
+      "rail": 500
+    },
+    "curve": "indicator_distance_le_cutoff",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.023819042715368846,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 32.876497965692856,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 33.663941938672345,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 80,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 18.47098485489127,
+      "minimumMeanLower": 5.94702648675661,
+      "maximumMeanLower": 51.41987085412392
+    }
+  },
+  {
+    "id": "linear500",
+    "rawWeights": {
+      "grocery": 5,
+      "pharmacy": 3,
+      "library": 1,
+      "bus": 2,
+      "rail": 1
+    },
+    "normalizedWeights": {
+      "grocery": 0.41666666666666663,
+      "pharmacy": 0.24999999999999994,
+      "library": 0.08333333333333333,
+      "bus": 0.16666666666666666,
+      "rail": 0.08333333333333333
+    },
+    "effectiveWeightPercent": {
+      "grocery": 41.666666666666664,
+      "pharmacy": 24.999999999999993,
+      "library": 8.333333333333332,
+      "bus": 16.666666666666664,
+      "rail": 8.333333333333332
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 500,
+      "rail": 500
+    },
+    "curve": "max(0,1-distance/cutoff)",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.023819042715368846,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 14.352805346033753,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 14.686285783933304,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 94,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 25.326953932391596,
+      "minimumMeanLower": 2.1546055972013987,
+      "maximumMeanLower": 21.811492677710998
+    }
+  },
+  {
+    "id": "linear1000",
+    "rawWeights": {
+      "grocery": 5,
+      "pharmacy": 3,
+      "library": 1,
+      "bus": 2,
+      "rail": 1
+    },
+    "normalizedWeights": {
+      "grocery": 0.41666666666666663,
+      "pharmacy": 0.24999999999999994,
+      "library": 0.08333333333333333,
+      "bus": 0.16666666666666666,
+      "rail": 0.08333333333333333
+    },
+    "effectiveWeightPercent": {
+      "grocery": 41.666666666666664,
+      "pharmacy": 24.999999999999993,
+      "library": 8.333333333333332,
+      "bus": 16.666666666666664,
+      "rail": 8.333333333333332
+    },
+    "distanceParametersM": {
+      "grocery": 1000,
+      "pharmacy": 1000,
+      "library": 1000,
+      "bus": 1000,
+      "rail": 1000
+    },
+    "curve": "max(0,1-distance/cutoff)",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.023819042715368846,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 30.863594245489914,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 31.602583882520378,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 60,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 12.177645334981062,
+      "minimumMeanLower": 8.05893829335332,
+      "maximumMeanLower": 45.676305093679616
+    }
+  },
+  {
+    "id": "joint_0",
+    "rawWeights": {
+      "grocery": 3.75,
+      "pharmacy": 2.25,
+      "library": 0.75,
+      "bus": 1.5,
+      "rail": 0.75
+    },
+    "normalizedWeights": {
+      "grocery": 0.41666666666666663,
+      "pharmacy": 0.24999999999999994,
+      "library": 0.08333333333333333,
+      "bus": 0.16666666666666666,
+      "rail": 0.08333333333333333
+    },
+    "effectiveWeightPercent": {
+      "grocery": 41.666666666666664,
+      "pharmacy": 24.999999999999993,
+      "library": 8.333333333333332,
+      "bus": 16.666666666666664,
+      "rail": 8.333333333333332
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 500,
+      "rail": 500
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.023819042715368846,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 36.48492703962402,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 37.36268830862519,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 0,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 1.199040866595169e-14,
+      "minimumMeanLower": 11.53505997118878,
+      "maximumMeanLower": 48.12214502889049
+    }
+  },
+  {
+    "id": "joint_1",
+    "rawWeights": {
+      "grocery": 3.75,
+      "pharmacy": 2.25,
+      "library": 0.75,
+      "bus": 1.5,
+      "rail": 1.25
+    },
+    "normalizedWeights": {
+      "grocery": 0.3947368421052631,
+      "pharmacy": 0.23684210526315785,
+      "library": 0.07894736842105263,
+      "bus": 0.15789473684210525,
+      "rail": 0.13157894736842102
+    },
+    "effectiveWeightPercent": {
+      "grocery": 39.47368421052631,
+      "pharmacy": 23.684210526315784,
+      "library": 7.894736842105263,
+      "bus": 15.789473684210526,
+      "rail": 13.157894736842103
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 500,
+      "rail": 500
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.0238304669205497,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 35.90085073372973,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 36.76532164370172,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 15,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 2.705339144207027,
+      "minimumMeanLower": 10.927953890034203,
+      "maximumMeanLower": 48.2753718644193
+    }
+  },
+  {
+    "id": "joint_2",
+    "rawWeights": {
+      "grocery": 3.75,
+      "pharmacy": 2.25,
+      "library": 0.75,
+      "bus": 2.5,
+      "rail": 0.75
+    },
+    "normalizedWeights": {
+      "grocery": 0.37499999999999994,
+      "pharmacy": 0.22499999999999998,
+      "library": 0.075,
+      "bus": 0.24999999999999997,
+      "rail": 0.075
+    },
+    "effectiveWeightPercent": {
+      "grocery": 37.49999999999999,
+      "pharmacy": 22.499999999999996,
+      "library": 7.5,
+      "bus": 24.999999999999996,
+      "rail": 7.5
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 500,
+      "rail": 500
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.023710512766150764,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 39.77321493135042,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 40.72156442069201,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 13,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 3.4904573194199457,
+      "minimumMeanLower": 16.335396064718655,
+      "maximumMeanLower": 50.49934925419364
+    }
+  },
+  {
+    "id": "joint_3",
+    "rawWeights": {
+      "grocery": 3.75,
+      "pharmacy": 2.25,
+      "library": 0.75,
+      "bus": 2.5,
+      "rail": 1.25
+    },
+    "normalizedWeights": {
+      "grocery": 0.3571428571428571,
+      "pharmacy": 0.21428571428571425,
+      "library": 0.07142857142857142,
+      "bus": 0.23809523809523805,
+      "rail": 0.11904761904761903
+    },
+    "effectiveWeightPercent": {
+      "grocery": 35.71428571428571,
+      "pharmacy": 21.428571428571423,
+      "library": 7.142857142857142,
+      "bus": 23.809523809523807,
+      "rail": 11.904761904761903
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 500,
+      "rail": 500
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.023726017044610494,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 39.08817980260195,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 40.021143337567594,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 20,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 3.686965544853443,
+      "minimumMeanLower": 15.557522177315473,
+      "maximumMeanLower": 50.09639768391907
+    }
+  },
+  {
+    "id": "joint_4",
+    "rawWeights": {
+      "grocery": 3.75,
+      "pharmacy": 2.25,
+      "library": 1.25,
+      "bus": 1.5,
+      "rail": 0.75
+    },
+    "normalizedWeights": {
+      "grocery": 0.3947368421052631,
+      "pharmacy": 0.23684210526315785,
+      "library": 0.13157894736842102,
+      "bus": 0.15789473684210525,
+      "rail": 0.07894736842105263
+    },
+    "effectiveWeightPercent": {
+      "grocery": 39.47368421052631,
+      "pharmacy": 23.684210526315784,
+      "library": 13.157894736842103,
+      "bus": 15.789473684210526,
+      "rail": 7.894736842105263
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 500,
+      "rail": 500
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.0238304669205497,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 35.54523571009294,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 36.400948510034375,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 23,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 2.6751850298030746,
+      "minimumMeanLower": 11.043255618278502,
+      "maximumMeanLower": 47.474409994142775
+    }
+  },
+  {
+    "id": "joint_5",
+    "rawWeights": {
+      "grocery": 3.75,
+      "pharmacy": 2.25,
+      "library": 1.25,
+      "bus": 1.5,
+      "rail": 1.25
+    },
+    "normalizedWeights": {
+      "grocery": 0.37499999999999994,
+      "pharmacy": 0.22499999999999998,
+      "library": 0.12499999999999999,
+      "bus": 0.15,
+      "rail": 0.12499999999999999
+    },
+    "effectiveWeightPercent": {
+      "grocery": 37.49999999999999,
+      "pharmacy": 22.499999999999996,
+      "library": 12.499999999999998,
+      "bus": 15,
+      "rail": 12.499999999999998
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 500,
+      "rail": 500
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.023840748705212463,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 35.03734778596992,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 35.88153716828662,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 19,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 3.7187950075858582,
+      "minimumMeanLower": 10.491095058827172,
+      "maximumMeanLower": 47.20255780835703
+    }
+  },
+  {
+    "id": "joint_6",
+    "rawWeights": {
+      "grocery": 3.75,
+      "pharmacy": 2.25,
+      "library": 1.25,
+      "bus": 2.5,
+      "rail": 0.75
+    },
+    "normalizedWeights": {
+      "grocery": 0.3571428571428571,
+      "pharmacy": 0.21428571428571425,
+      "library": 0.11904761904761903,
+      "bus": 0.23809523809523805,
+      "rail": 0.07142857142857142
+    },
+    "effectiveWeightPercent": {
+      "grocery": 35.71428571428571,
+      "pharmacy": 21.428571428571423,
+      "library": 11.904761904761903,
+      "bus": 23.809523809523807,
+      "rail": 7.142857142857142
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 500,
+      "rail": 500
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.023726017044610494,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 38.766432876454374,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 39.691472407106666,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 26,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 4.68770187319593,
+      "minimumMeanLower": 15.661842788584126,
+      "maximumMeanLower": 49.80010306916935
+    }
+  },
+  {
+    "id": "joint_7",
+    "rawWeights": {
+      "grocery": 3.75,
+      "pharmacy": 2.25,
+      "library": 1.25,
+      "bus": 2.5,
+      "rail": 1.25
+    },
+    "normalizedWeights": {
+      "grocery": 0.3409090909090909,
+      "pharmacy": 0.20454545454545453,
+      "library": 0.11363636363636362,
+      "bus": 0.22727272727272724,
+      "rail": 0.11363636363636362
+    },
+    "effectiveWeightPercent": {
+      "grocery": 34.090909090909086,
+      "pharmacy": 20.454545454545453,
+      "library": 11.363636363636362,
+      "bus": 22.727272727272723,
+      "rail": 11.363636363636362
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 500,
+      "rail": 500
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.023740111843210242,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 38.15829852878067,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 39.06971101019633,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 25,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 3.906392252816538,
+      "minimumMeanLower": 14.949942863159931,
+      "maximumMeanLower": 49.447251396862924
+    }
+  },
+  {
+    "id": "joint_8",
+    "rawWeights": {
+      "grocery": 3.75,
+      "pharmacy": 3.75,
+      "library": 0.75,
+      "bus": 1.5,
+      "rail": 0.75
+    },
+    "normalizedWeights": {
+      "grocery": 0.3571428571428571,
+      "pharmacy": 0.3571428571428571,
+      "library": 0.07142857142857142,
+      "bus": 0.14285714285714285,
+      "rail": 0.07142857142857142
+    },
+    "effectiveWeightPercent": {
+      "grocery": 35.71428571428571,
+      "pharmacy": 35.71428571428571,
+      "library": 7.142857142857142,
+      "bus": 14.285714285714285,
+      "rail": 7.142857142857142
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 500,
+      "rail": 500
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.023850051272288297,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 34.086118038427024,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 34.907771553700265,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 33,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 7.148413294188533,
+      "minimumMeanLower": 10.259318786385972,
+      "maximumMeanLower": 47.29071748709682
+    }
+  },
+  {
+    "id": "joint_9",
+    "rawWeights": {
+      "grocery": 3.75,
+      "pharmacy": 3.75,
+      "library": 0.75,
+      "bus": 1.5,
+      "rail": 1.25
+    },
+    "normalizedWeights": {
+      "grocery": 0.3409090909090909,
+      "pharmacy": 0.3409090909090909,
+      "library": 0.06818181818181818,
+      "bus": 0.13636363636363635,
+      "rail": 0.11363636363636362
+    },
+    "effectiveWeightPercent": {
+      "grocery": 34.090909090909086,
+      "pharmacy": 34.090909090909086,
+      "library": 6.8181818181818175,
+      "bus": 13.636363636363635,
+      "rail": 11.363636363636362
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 500,
+      "rail": 500
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.02385850815144815,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 33.69072527430001,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 34.50345110467204,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 29,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 6.403309230802453,
+      "minimumMeanLower": 9.792988133788963,
+      "maximumMeanLower": 47.53662275775679
+    }
+  },
+  {
+    "id": "joint_10",
+    "rawWeights": {
+      "grocery": 3.75,
+      "pharmacy": 3.75,
+      "library": 0.75,
+      "bus": 2.5,
+      "rail": 0.75
+    },
+    "normalizedWeights": {
+      "grocery": 0.32608695652173914,
+      "pharmacy": 0.32608695652173914,
+      "library": 0.06521739130434782,
+      "bus": 0.21739130434782605,
+      "rail": 0.06521739130434782
+    },
+    "effectiveWeightPercent": {
+      "grocery": 32.608695652173914,
+      "pharmacy": 32.608695652173914,
+      "library": 6.521739130434782,
+      "bus": 21.739130434782606,
+      "rail": 6.521739130434782
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 500,
+      "rail": 500
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.02375298100714915,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 37.15409090090189,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 38.0420044124475,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 36,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 7.046290428815851,
+      "minimumMeanLower": 14.54445810117741,
+      "maximumMeanLower": 48.95791862136531
+    }
+  },
+  {
+    "id": "joint_11",
+    "rawWeights": {
+      "grocery": 3.75,
+      "pharmacy": 3.75,
+      "library": 0.75,
+      "bus": 2.5,
+      "rail": 1.25
+    },
+    "normalizedWeights": {
+      "grocery": 0.3125,
+      "pharmacy": 0.3125,
+      "library": 0.0625,
+      "bus": 0.20833333333333331,
+      "rail": 0.10416666666666666
+    },
+    "effectiveWeightPercent": {
+      "grocery": 31.25,
+      "pharmacy": 31.25,
+      "library": 6.25,
+      "bus": 20.833333333333332,
+      "rail": 10.416666666666666
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 500,
+      "rail": 500
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.02376477774075981,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 36.66381533118234,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 37.540784298390484,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 33,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 5.831980474436854,
+      "minimumMeanLower": 13.938440864847179,
+      "maximumMeanLower": 49.1138650722091
+    }
+  },
+  {
+    "id": "joint_12",
+    "rawWeights": {
+      "grocery": 3.75,
+      "pharmacy": 3.75,
+      "library": 1.25,
+      "bus": 1.5,
+      "rail": 0.75
+    },
+    "normalizedWeights": {
+      "grocery": 0.3409090909090909,
+      "pharmacy": 0.3409090909090909,
+      "library": 0.11363636363636362,
+      "bus": 0.13636363636363635,
+      "rail": 0.06818181818181818
+    },
+    "effectiveWeightPercent": {
+      "grocery": 34.090909090909086,
+      "pharmacy": 34.090909090909086,
+      "library": 11.363636363636362,
+      "bus": 13.636363636363635,
+      "rail": 6.8181818181818175
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 500,
+      "rail": 500
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.02385850815144815,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 33.383603208431865,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 34.188765216504784,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 35,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 7.709853835227289,
+      "minimumMeanLower": 9.892566899090859,
+      "maximumMeanLower": 45.83606362847386
+    }
+  },
+  {
+    "id": "joint_13",
+    "rawWeights": {
+      "grocery": 3.75,
+      "pharmacy": 3.75,
+      "library": 1.25,
+      "bus": 1.5,
+      "rail": 1.25
+    },
+    "normalizedWeights": {
+      "grocery": 0.32608695652173914,
+      "pharmacy": 0.32608695652173914,
+      "library": 0.10869565217391303,
+      "bus": 0.13043478260869565,
+      "rail": 0.10869565217391303
+    },
+    "effectiveWeightPercent": {
+      "grocery": 32.608695652173914,
+      "pharmacy": 32.608695652173914,
+      "library": 10.869565217391303,
+      "bus": 13.043478260869565,
+      "rail": 10.869565217391303
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 500,
+      "rail": 500
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.023866229649811496,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 33.03594555709277,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 33.83328506252976,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 31,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 7.942861267739662,
+      "minimumMeanLower": 9.462457226489164,
+      "maximumMeanLower": 45.75834261059476
+    }
+  },
+  {
+    "id": "joint_14",
+    "rawWeights": {
+      "grocery": 3.75,
+      "pharmacy": 3.75,
+      "library": 1.25,
+      "bus": 2.5,
+      "rail": 0.75
+    },
+    "normalizedWeights": {
+      "grocery": 0.3125,
+      "pharmacy": 0.3125,
+      "library": 0.10416666666666666,
+      "bus": 0.20833333333333331,
+      "rail": 0.0625
+    },
+    "effectiveWeightPercent": {
+      "grocery": 31.25,
+      "pharmacy": 31.25,
+      "library": 10.416666666666666,
+      "bus": 20.833333333333332,
+      "rail": 6.25
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 500,
+      "rail": 500
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.023764777740759812,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 36.38228677080321,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 37.25232223423718,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 36,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 7.071679713993753,
+      "minimumMeanLower": 14.029721399707249,
+      "maximumMeanLower": 48.00757393292786
+    }
+  },
+  {
+    "id": "joint_15",
+    "rawWeights": {
+      "grocery": 3.75,
+      "pharmacy": 3.75,
+      "library": 1.25,
+      "bus": 2.5,
+      "rail": 1.25
+    },
+    "normalizedWeights": {
+      "grocery": 0.3,
+      "pharmacy": 0.3,
+      "library": 0.09999999999999999,
+      "bus": 0.19999999999999998,
+      "rail": 0.09999999999999999
+    },
+    "effectiveWeightPercent": {
+      "grocery": 30,
+      "pharmacy": 30,
+      "library": 10,
+      "bus": 20,
+      "rail": 10
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 500,
+      "rail": 500
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.023775630735681615,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 35.94249438907639,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 36.802738211870846,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 29,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 7.196890635599853,
+      "minimumMeanLower": 13.468534320889033,
+      "maximumMeanLower": 47.76876562674786
+    }
+  },
+  {
+    "id": "joint_16",
+    "rawWeights": {
+      "grocery": 6.25,
+      "pharmacy": 2.25,
+      "library": 0.75,
+      "bus": 1.5,
+      "rail": 0.75
+    },
+    "normalizedWeights": {
+      "grocery": 0.5434782608695653,
+      "pharmacy": 0.1956521739130435,
+      "library": 0.06521739130434782,
+      "bus": 0.13043478260869565,
+      "rail": 0.06521739130434782
+    },
+    "effectiveWeightPercent": {
+      "grocery": 54.34782608695653,
+      "pharmacy": 19.565217391304348,
+      "library": 6.521739130434782,
+      "bus": 13.043478260869565,
+      "rail": 6.521739130434782
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 500,
+      "rail": 500
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.023866229649811496,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 37.07452774674102,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 37.97132971814079,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 30,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 7.822707212608542,
+      "minimumMeanLower": 9.43345741716677,
+      "maximumMeanLower": 48.69774829769071
+    }
+  },
+  {
+    "id": "joint_17",
+    "rawWeights": {
+      "grocery": 6.25,
+      "pharmacy": 2.25,
+      "library": 0.75,
+      "bus": 1.5,
+      "rail": 1.25
+    },
+    "normalizedWeights": {
+      "grocery": 0.5208333333333334,
+      "pharmacy": 0.1875,
+      "library": 0.0625,
+      "bus": 0.125,
+      "rail": 0.10416666666666667
+    },
+    "effectiveWeightPercent": {
+      "grocery": 52.083333333333336,
+      "pharmacy": 18.75,
+      "library": 6.25,
+      "bus": 12.5,
+      "rail": 10.416666666666668
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 500,
+      "rail": 500
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.02387330768997789,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 36.58756730844483,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 37.47305438301322,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 28,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 7.071679713993756,
+      "minimumMeanLower": 9.040398542670312,
+      "maximumMeanLower": 48.864535178687596
+    }
+  },
+  {
+    "id": "joint_18",
+    "rawWeights": {
+      "grocery": 6.25,
+      "pharmacy": 2.25,
+      "library": 0.75,
+      "bus": 2.5,
+      "rail": 0.75
+    },
+    "normalizedWeights": {
+      "grocery": 0.5,
+      "pharmacy": 0.18,
+      "library": 0.06,
+      "bus": 0.2,
+      "rail": 0.06
+    },
+    "effectiveWeightPercent": {
+      "grocery": 50,
+      "pharmacy": 18,
+      "library": 6,
+      "bus": 20,
+      "rail": 6
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 500,
+      "rail": 500
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.02377563073568162,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 39.657990003552776,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 40.60973929503299,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 27,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 7.307432366320501,
+      "minimumMeanLower": 13.441854496312432,
+      "maximumMeanLower": 50.37728781127566
+    }
+  },
+  {
+    "id": "joint_19",
+    "rawWeights": {
+      "grocery": 6.25,
+      "pharmacy": 2.25,
+      "library": 0.75,
+      "bus": 2.5,
+      "rail": 1.25
+    },
+    "normalizedWeights": {
+      "grocery": 0.4807692307692307,
+      "pharmacy": 0.17307692307692307,
+      "library": 0.05769230769230769,
+      "bus": 0.19230769230769232,
+      "rail": 0.09615384615384616
+    },
+    "effectiveWeightPercent": {
+      "grocery": 48.07692307692307,
+      "pharmacy": 17.307692307692307,
+      "library": 5.769230769230769,
+      "bus": 19.230769230769234,
+      "rail": 9.615384615384617
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 500,
+      "rail": 500
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.023785648884840208,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 39.109124127555845,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 40.04831554041939,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 27,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 6.523722475961563,
+      "minimumMeanLower": 12.924861801425486,
+      "maximumMeanLower": 50.21830405195659
+    }
+  },
+  {
+    "id": "joint_20",
+    "rawWeights": {
+      "grocery": 6.25,
+      "pharmacy": 2.25,
+      "library": 1.25,
+      "bus": 1.5,
+      "rail": 0.75
+    },
+    "normalizedWeights": {
+      "grocery": 0.5208333333333334,
+      "pharmacy": 0.1875,
+      "library": 0.10416666666666667,
+      "bus": 0.125,
+      "rail": 0.0625
+    },
+    "effectiveWeightPercent": {
+      "grocery": 52.083333333333336,
+      "pharmacy": 18.75,
+      "library": 10.416666666666668,
+      "bus": 12.5,
+      "rail": 6.25
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 500,
+      "rail": 500
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.02387330768997789,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 36.3060387480657,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 37.184592318859906,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 31,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 5.831980474436843,
+      "minimumMeanLower": 9.131679077530382,
+      "maximumMeanLower": 47.977458336947144
+    }
+  },
+  {
+    "id": "joint_21",
+    "rawWeights": {
+      "grocery": 6.25,
+      "pharmacy": 2.25,
+      "library": 1.25,
+      "bus": 1.5,
+      "rail": 1.25
+    },
+    "normalizedWeights": {
+      "grocery": 0.5000000000000001,
+      "pharmacy": 0.18000000000000002,
+      "library": 0.10000000000000002,
+      "bus": 0.12000000000000001,
+      "rail": 0.10000000000000002
+    },
+    "effectiveWeightPercent": {
+      "grocery": 50.000000000000014,
+      "pharmacy": 18.000000000000004,
+      "library": 10.000000000000002,
+      "bus": 12.000000000000002,
+      "rail": 10.000000000000002
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 500,
+      "rail": 500
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.023879819486930978,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 35.86929628724838,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 36.73771749310868,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 25,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 6.4825871945105895,
+      "minimumMeanLower": 8.766413691599242,
+      "maximumMeanLower": 47.739854654606376
+    }
+  },
+  {
+    "id": "joint_22",
+    "rawWeights": {
+      "grocery": 6.25,
+      "pharmacy": 2.25,
+      "library": 1.25,
+      "bus": 2.5,
+      "rail": 0.75
+    },
+    "normalizedWeights": {
+      "grocery": 0.4807692307692307,
+      "pharmacy": 0.17307692307692307,
+      "library": 0.09615384615384616,
+      "bus": 0.19230769230769232,
+      "rail": 0.05769230769230769
+    },
+    "effectiveWeightPercent": {
+      "grocery": 48.07692307692307,
+      "pharmacy": 17.307692307692307,
+      "library": 9.615384615384617,
+      "bus": 19.230769230769234,
+      "rail": 5.769230769230769
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 500,
+      "rail": 500
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.023785648884840208,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 38.8492516102828,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 39.78204286581633,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 25,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 5.418184733755929,
+      "minimumMeanLower": 13.009120756680934,
+      "maximumMeanLower": 49.81720671732981
+    }
+  },
+  {
+    "id": "joint_23",
+    "rawWeights": {
+      "grocery": 6.25,
+      "pharmacy": 2.25,
+      "library": 1.25,
+      "bus": 2.5,
+      "rail": 1.25
+    },
+    "normalizedWeights": {
+      "grocery": 0.4629629629629629,
+      "pharmacy": 0.16666666666666666,
+      "library": 0.09259259259259259,
+      "bus": 0.18518518518518517,
+      "rail": 0.09259259259259259
+    },
+    "effectiveWeightPercent": {
+      "grocery": 46.29629629629629,
+      "pharmacy": 16.666666666666664,
+      "library": 9.25925925925926,
+      "bus": 18.51851851851852,
+      "rail": 9.25925925925926
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 500,
+      "rail": 500
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.023794924948875938,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 38.350667373888356,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 39.27206800690014,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 25,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 5.559877006591076,
+      "minimumMeanLower": 12.5273031149243,
+      "maximumMeanLower": 49.52906447885196
+    }
+  },
+  {
+    "id": "joint_24",
+    "rawWeights": {
+      "grocery": 6.25,
+      "pharmacy": 3.75,
+      "library": 0.75,
+      "bus": 1.5,
+      "rail": 0.75
+    },
+    "normalizedWeights": {
+      "grocery": 0.4807692307692307,
+      "pharmacy": 0.28846153846153844,
+      "library": 0.05769230769230769,
+      "bus": 0.11538461538461538,
+      "rail": 0.05769230769230769
+    },
+    "effectiveWeightPercent": {
+      "grocery": 48.07692307692307,
+      "pharmacy": 28.846153846153843,
+      "library": 5.769230769230769,
+      "bus": 11.538461538461538,
+      "rail": 5.769230769230769
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 500,
+      "rail": 500
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.02388583037642613,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 35.068997318029936,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 35.918284484218844,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 19,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 3.3054088293063053,
+      "minimumMeanLower": 8.645543677982422,
+      "maximumMeanLower": 48.023917157444956
+    }
+  },
+  {
+    "id": "joint_25",
+    "rawWeights": {
+      "grocery": 6.25,
+      "pharmacy": 3.75,
+      "library": 0.75,
+      "bus": 1.5,
+      "rail": 1.25
+    },
+    "normalizedWeights": {
+      "grocery": 0.4629629629629629,
+      "pharmacy": 0.27777777777777773,
+      "library": 0.05555555555555555,
+      "bus": 0.1111111111111111,
+      "rail": 0.09259259259259259
+    },
+    "effectiveWeightPercent": {
+      "grocery": 46.29629629629629,
+      "pharmacy": 27.777777777777775,
+      "library": 5.555555555555555,
+      "bus": 11.11111111111111,
+      "rail": 9.25925925925926
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 500,
+      "rail": 500
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.02389139601484757,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 34.71042249986707,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 35.551411787584044,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 11,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 3.645990345819051,
+      "minimumMeanLower": 8.32534000210351,
+      "maximumMeanLower": 48.19712887167352
+    }
+  },
+  {
+    "id": "joint_26",
+    "rawWeights": {
+      "grocery": 6.25,
+      "pharmacy": 3.75,
+      "library": 0.75,
+      "bus": 2.5,
+      "rail": 0.75
+    },
+    "normalizedWeights": {
+      "grocery": 0.4464285714285714,
+      "pharmacy": 0.26785714285714285,
+      "library": 0.05357142857142856,
+      "bus": 0.17857142857142858,
+      "rail": 0.05357142857142856
+    },
+    "effectiveWeightPercent": {
+      "grocery": 44.64285714285714,
+      "pharmacy": 26.785714285714285,
+      "library": 5.357142857142856,
+      "bus": 17.857142857142858,
+      "rail": 5.357142857142856
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 500,
+      "rail": 500
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.023803538436909123,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 37.51891222080552,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 38.42065340886703,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 17,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 2.6562821482756176,
+      "minimumMeanLower": 12.280749194304219,
+      "maximumMeanLower": 49.34103239842635
+    }
+  },
+  {
+    "id": "joint_27",
+    "rawWeights": {
+      "grocery": 6.25,
+      "pharmacy": 3.75,
+      "library": 0.75,
+      "bus": 2.5,
+      "rail": 1.25
+    },
+    "normalizedWeights": {
+      "grocery": 0.43103448275862066,
+      "pharmacy": 0.2586206896551724,
+      "library": 0.051724137931034475,
+      "bus": 0.17241379310344826,
+      "rail": 0.08620689655172413
+    },
+    "effectiveWeightPercent": {
+      "grocery": 43.103448275862064,
+      "pharmacy": 25.86206896551724,
+      "library": 5.1724137931034475,
+      "bus": 17.241379310344826,
+      "rail": 8.620689655172413
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 500,
+      "rail": 500
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.02381155789128484,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 37.10058687621335,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 37.99279369390883,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 8,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 1.752707433319241,
+      "minimumMeanLower": 11.857276616198961,
+      "maximumMeanLower": 49.45688071026048
+    }
+  },
+  {
+    "id": "joint_28",
+    "rawWeights": {
+      "grocery": 6.25,
+      "pharmacy": 3.75,
+      "library": 1.25,
+      "bus": 1.5,
+      "rail": 0.75
+    },
+    "normalizedWeights": {
+      "grocery": 0.4629629629629629,
+      "pharmacy": 0.27777777777777773,
+      "library": 0.09259259259259259,
+      "bus": 0.1111111111111111,
+      "rail": 0.05555555555555555
+    },
+    "effectiveWeightPercent": {
+      "grocery": 46.29629629629629,
+      "pharmacy": 27.777777777777775,
+      "library": 9.25925925925926,
+      "bus": 11.11111111111111,
+      "rail": 5.555555555555555
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 500,
+      "rail": 500
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.02389139601484757,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 34.46017489064118,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 35.295001063892215,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 21,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 2.8676398682193387,
+      "minimumMeanLower": 8.406478255312463,
+      "maximumMeanLower": 46.58661518609049
+    }
+  },
+  {
+    "id": "joint_29",
+    "rawWeights": {
+      "grocery": 6.25,
+      "pharmacy": 3.75,
+      "library": 1.25,
+      "bus": 1.5,
+      "rail": 1.25
+    },
+    "normalizedWeights": {
+      "grocery": 0.4464285714285714,
+      "pharmacy": 0.26785714285714285,
+      "library": 0.08928571428571429,
+      "bus": 0.10714285714285712,
+      "rail": 0.08928571428571429
+    },
+    "effectiveWeightPercent": {
+      "grocery": 44.64285714285714,
+      "pharmacy": 26.785714285714285,
+      "library": 8.928571428571429,
+      "bus": 10.714285714285712,
+      "rail": 8.928571428571429
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 500,
+      "rail": 500
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.023896564107667478,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 34.13614997410516,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 34.963491085720314,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 12,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 2.4931837995856725,
+      "minimumMeanLower": 8.106248475810297,
+      "maximumMeanLower": 46.71280924672196
+    }
+  },
+  {
+    "id": "joint_30",
+    "rawWeights": {
+      "grocery": 6.25,
+      "pharmacy": 3.75,
+      "library": 1.25,
+      "bus": 2.5,
+      "rail": 0.75
+    },
+    "normalizedWeights": {
+      "grocery": 0.43103448275862066,
+      "pharmacy": 0.2586206896551724,
+      "library": 0.08620689655172413,
+      "bus": 0.17241379310344826,
+      "rail": 0.051724137931034475
+    },
+    "effectiveWeightPercent": {
+      "grocery": 43.103448275862064,
+      "pharmacy": 25.86206896551724,
+      "library": 8.620689655172413,
+      "bus": 17.241379310344826,
+      "rail": 5.1724137931034475
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 500,
+      "rail": 500
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.02381155789128484,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 36.86759772279614,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 37.75406646840264,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 15,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 1.7724635772390833,
+      "minimumMeanLower": 11.932819127807296,
+      "maximumMeanLower": 48.331964985803005
+    }
+  },
+  {
+    "id": "joint_31",
+    "rawWeights": {
+      "grocery": 6.25,
+      "pharmacy": 3.75,
+      "library": 1.25,
+      "bus": 2.5,
+      "rail": 1.25
+    },
+    "normalizedWeights": {
+      "grocery": 0.41666666666666663,
+      "pharmacy": 0.24999999999999994,
+      "library": 0.08333333333333333,
+      "bus": 0.16666666666666666,
+      "rail": 0.08333333333333333
+    },
+    "effectiveWeightPercent": {
+      "grocery": 41.666666666666664,
+      "pharmacy": 24.999999999999993,
+      "library": 8.333333333333332,
+      "bus": 16.666666666666664,
+      "rail": 8.333333333333332
+    },
+    "distanceParametersM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 500,
+      "rail": 500
+    },
+    "curve": "exponential_half_distance_v1",
+    "routePerturbationMetres": 0,
+    "apartments": 165085,
+    "buildings": 37576,
+    "counts": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "resolvedNoRoute": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "unresolvedOrigin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "byCategory": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "apartmentWeightedMissingActiveWeightShare": 0.023819042715368846,
+    "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+    "fullStockMeanLower": 36.48492703962402,
+    "fullStockMeanUpper": 100,
+    "completeRouteRecordedCandidateMean": 37.36268830862519,
+    "excludedFromCompleteRouteMeanApartments": 3968,
+    "districtContrasts": {
+      "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+      "pairs": 741,
+      "reversed": 0,
+      "touchesTie": 0,
+      "largestAbsoluteGapChange": 1.199040866595169e-14,
+      "minimumMeanLower": 11.53505997118878,
+      "maximumMeanLower": 48.12214502889049
+    }
+  }
+]

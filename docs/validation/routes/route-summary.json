@@ -1,0 +1,5099 @@
+{
+  "cityByReason": {
+    "separate_weak_components": {
+      "buildings": 632,
+      "apartments": 3962
+    },
+    "origin_attachment_failed": {
+      "buildings": 6,
+      "apartments": 6
+    }
+  },
+  "city": {
+    "before": {
+      "complete": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "no_routes_resolved_origin": {
+        "buildings": 611,
+        "apartments": 3747
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "unresolved_origin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "after": {
+      "complete": {
+        "buildings": 37107,
+        "apartments": 162770
+      },
+      "no_routes_resolved_origin": {
+        "buildings": 442,
+        "apartments": 2094
+      },
+      "partial": {
+        "buildings": 21,
+        "apartments": 215
+      },
+      "unresolved_origin": {
+        "buildings": 6,
+        "apartments": 6
+      }
+    },
+    "changed": {
+      "complete__to__complete": {
+        "buildings": 23,
+        "apartments": 214
+      },
+      "no_routes_resolved_origin__to__complete": {
+        "buildings": 169,
+        "apartments": 1653
+      }
+    },
+    "apartments": 165085,
+    "buildings": 37576,
+    "beforeCoverage": {
+      "grocery": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "pharmacy": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "library": {
+        "buildings": 36938,
+        "apartments": 161117
+      },
+      "bus": {
+        "buildings": 36959,
+        "apartments": 161332
+      },
+      "rail": {
+        "buildings": 36938,
+        "apartments": 161117
+      }
+    },
+    "afterCoverage": {
+      "grocery": {
+        "buildings": 37107,
+        "apartments": 162770
+      },
+      "pharmacy": {
+        "buildings": 37107,
+        "apartments": 162770
+      },
+      "library": {
+        "buildings": 37107,
+        "apartments": 162770
+      },
+      "bus": {
+        "buildings": 37128,
+        "apartments": 162985
+      },
+      "rail": {
+        "buildings": 37107,
+        "apartments": 162770
+      }
+    },
+    "meanBefore": 36.48492703962413,
+    "meanAfter": 36.845311272467356,
+    "beforeCompleteCase": {
+      "included": 161117,
+      "excluded": 3968,
+      "candidateMean": 37.36268830862527
+    },
+    "afterCompleteCase": {
+      "included": 162770,
+      "excluded": 2315,
+      "candidateMean": 37.34876379738101
+    }
+  },
+  "districts": {
+    "Otaniemi": {
+      "before": {
+        "complete": {
+          "buildings": 57,
+          "apartments": 2785
+        }
+      },
+      "after": {
+        "complete": {
+          "buildings": 57,
+          "apartments": 2785
+        }
+      },
+      "changed": {},
+      "apartments": 2785,
+      "buildings": 57,
+      "beforeCoverage": {
+        "grocery": {
+          "buildings": 57,
+          "apartments": 2785
+        },
+        "pharmacy": {
+          "buildings": 57,
+          "apartments": 2785
+        },
+        "library": {
+          "buildings": 57,
+          "apartments": 2785
+        },
+        "bus": {
+          "buildings": 57,
+          "apartments": 2785
+        },
+        "rail": {
+          "buildings": 57,
+          "apartments": 2785
+        }
+      },
+      "afterCoverage": {
+        "grocery": {
+          "buildings": 57,
+          "apartments": 2785
+        },
+        "pharmacy": {
+          "buildings": 57,
+          "apartments": 2785
+        },
+        "library": {
+          "buildings": 57,
+          "apartments": 2785
+        },
+        "bus": {
+          "buildings": 57,
+          "apartments": 2785
+        },
+        "rail": {
+          "buildings": 57,
+          "apartments": 2785
+        }
+      },
+      "meanBefore": 32.80056618650136,
+      "meanAfter": 32.80056618650136,
+      "beforeCompleteCase": {
+        "included": 2785,
+        "excluded": 0,
+        "candidateMean": 32.80056618650136
+      },
+      "afterCompleteCase": {
+        "included": 2785,
+        "excluded": 0,
+        "candidateMean": 32.80056618650136
+      }
+    },
+    "Kauklahti": {
+      "before": {
+        "complete": {
+          "buildings": 688,
+          "apartments": 2900
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 2,
+          "apartments": 3
+        }
+      },
+      "after": {
+        "complete": {
+          "buildings": 688,
+          "apartments": 2900
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 2,
+          "apartments": 3
+        }
+      },
+      "changed": {
+        "complete__to__complete": {
+          "buildings": 6,
+          "apartments": 29
+        }
+      },
+      "apartments": 2903,
+      "buildings": 690,
+      "beforeCoverage": {
+        "grocery": {
+          "buildings": 688,
+          "apartments": 2900
+        },
+        "pharmacy": {
+          "buildings": 688,
+          "apartments": 2900
+        },
+        "library": {
+          "buildings": 688,
+          "apartments": 2900
+        },
+        "bus": {
+          "buildings": 688,
+          "apartments": 2900
+        },
+        "rail": {
+          "buildings": 688,
+          "apartments": 2900
+        }
+      },
+      "afterCoverage": {
+        "grocery": {
+          "buildings": 688,
+          "apartments": 2900
+        },
+        "pharmacy": {
+          "buildings": 688,
+          "apartments": 2900
+        },
+        "library": {
+          "buildings": 688,
+          "apartments": 2900
+        },
+        "bus": {
+          "buildings": 688,
+          "apartments": 2900
+        },
+        "rail": {
+          "buildings": 688,
+          "apartments": 2900
+        }
+      },
+      "meanBefore": 41.40252891208137,
+      "meanAfter": 41.32168349484897,
+      "beforeCompleteCase": {
+        "included": 2900,
+        "excluded": 3,
+        "candidateMean": 41.44535911440422
+      },
+      "afterCompleteCase": {
+        "included": 2900,
+        "excluded": 3,
+        "candidateMean": 41.36443006398157
+      }
+    },
+    "Leppävaara": {
+      "before": {
+        "complete": {
+          "buildings": 1001,
+          "apartments": 18153
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 2,
+          "apartments": 30
+        }
+      },
+      "after": {
+        "complete": {
+          "buildings": 1001,
+          "apartments": 18153
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 2,
+          "apartments": 30
+        }
+      },
+      "changed": {},
+      "apartments": 18183,
+      "buildings": 1003,
+      "beforeCoverage": {
+        "grocery": {
+          "buildings": 1001,
+          "apartments": 18153
+        },
+        "pharmacy": {
+          "buildings": 1001,
+          "apartments": 18153
+        },
+        "library": {
+          "buildings": 1001,
+          "apartments": 18153
+        },
+        "bus": {
+          "buildings": 1001,
+          "apartments": 18153
+        },
+        "rail": {
+          "buildings": 1001,
+          "apartments": 18153
+        }
+      },
+      "afterCoverage": {
+        "grocery": {
+          "buildings": 1001,
+          "apartments": 18153
+        },
+        "pharmacy": {
+          "buildings": 1001,
+          "apartments": 18153
+        },
+        "library": {
+          "buildings": 1001,
+          "apartments": 18153
+        },
+        "bus": {
+          "buildings": 1001,
+          "apartments": 18153
+        },
+        "rail": {
+          "buildings": 1001,
+          "apartments": 18153
+        }
+      },
+      "meanBefore": 46.72076501946982,
+      "meanAfter": 46.72076501946982,
+      "beforeCompleteCase": {
+        "included": 18153,
+        "excluded": 30,
+        "candidateMean": 46.797976662205684
+      },
+      "afterCompleteCase": {
+        "included": 18153,
+        "excluded": 30,
+        "candidateMean": 46.797976662205684
+      }
+    },
+    "Saunalahti": {
+      "before": {
+        "complete": {
+          "buildings": 1755,
+          "apartments": 5491
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 17,
+          "apartments": 182
+        }
+      },
+      "after": {
+        "complete": {
+          "buildings": 1763,
+          "apartments": 5654
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 9,
+          "apartments": 19
+        }
+      },
+      "changed": {
+        "no_routes_resolved_origin__to__complete": {
+          "buildings": 8,
+          "apartments": 163
+        }
+      },
+      "apartments": 5673,
+      "buildings": 1772,
+      "beforeCoverage": {
+        "grocery": {
+          "buildings": 1755,
+          "apartments": 5491
+        },
+        "pharmacy": {
+          "buildings": 1755,
+          "apartments": 5491
+        },
+        "library": {
+          "buildings": 1755,
+          "apartments": 5491
+        },
+        "bus": {
+          "buildings": 1755,
+          "apartments": 5491
+        },
+        "rail": {
+          "buildings": 1755,
+          "apartments": 5491
+        }
+      },
+      "afterCoverage": {
+        "grocery": {
+          "buildings": 1763,
+          "apartments": 5654
+        },
+        "pharmacy": {
+          "buildings": 1763,
+          "apartments": 5654
+        },
+        "library": {
+          "buildings": 1763,
+          "apartments": 5654
+        },
+        "bus": {
+          "buildings": 1763,
+          "apartments": 5654
+        },
+        "rail": {
+          "buildings": 1763,
+          "apartments": 5654
+        }
+      },
+      "meanBefore": 32.59429253414422,
+      "meanAfter": 33.5468606930414,
+      "beforeCompleteCase": {
+        "included": 5491,
+        "excluded": 182,
+        "candidateMean": 33.674635138626876
+      },
+      "afterCompleteCase": {
+        "included": 5654,
+        "excluded": 19,
+        "candidateMean": 33.6595933342101
+      }
+    },
+    "Kolmperä": {
+      "before": {
+        "complete": {
+          "buildings": 89,
+          "apartments": 96
+        },
+        "partial": {
+          "buildings": 2,
+          "apartments": 2
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 1,
+          "apartments": 1
+        }
+      },
+      "after": {
+        "complete": {
+          "buildings": 89,
+          "apartments": 96
+        },
+        "partial": {
+          "buildings": 2,
+          "apartments": 2
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 1,
+          "apartments": 1
+        }
+      },
+      "changed": {},
+      "apartments": 99,
+      "buildings": 92,
+      "beforeCoverage": {
+        "grocery": {
+          "buildings": 89,
+          "apartments": 96
+        },
+        "pharmacy": {
+          "buildings": 89,
+          "apartments": 96
+        },
+        "library": {
+          "buildings": 89,
+          "apartments": 96
+        },
+        "bus": {
+          "buildings": 91,
+          "apartments": 98
+        },
+        "rail": {
+          "buildings": 89,
+          "apartments": 96
+        }
+      },
+      "afterCoverage": {
+        "grocery": {
+          "buildings": 89,
+          "apartments": 96
+        },
+        "pharmacy": {
+          "buildings": 89,
+          "apartments": 96
+        },
+        "library": {
+          "buildings": 89,
+          "apartments": 96
+        },
+        "bus": {
+          "buildings": 91,
+          "apartments": 98
+        },
+        "rail": {
+          "buildings": 89,
+          "apartments": 96
+        }
+      },
+      "meanBefore": 5.217639268574261,
+      "meanAfter": 5.217639268574261,
+      "beforeCompleteCase": {
+        "included": 96,
+        "excluded": 3,
+        "candidateMean": 5.1721972953468365
+      },
+      "afterCompleteCase": {
+        "included": 96,
+        "excluded": 3,
+        "candidateMean": 5.1721972953468365
+      }
+    },
+    "Espoonkartano": {
+      "before": {
+        "no_routes_resolved_origin": {
+          "buildings": 20,
+          "apartments": 27
+        },
+        "complete": {
+          "buildings": 250,
+          "apartments": 329
+        }
+      },
+      "after": {
+        "no_routes_resolved_origin": {
+          "buildings": 18,
+          "apartments": 25
+        },
+        "complete": {
+          "buildings": 252,
+          "apartments": 331
+        }
+      },
+      "changed": {
+        "no_routes_resolved_origin__to__complete": {
+          "buildings": 2,
+          "apartments": 2
+        }
+      },
+      "apartments": 356,
+      "buildings": 270,
+      "beforeCoverage": {
+        "grocery": {
+          "buildings": 250,
+          "apartments": 329
+        },
+        "pharmacy": {
+          "buildings": 250,
+          "apartments": 329
+        },
+        "library": {
+          "buildings": 250,
+          "apartments": 329
+        },
+        "bus": {
+          "buildings": 250,
+          "apartments": 329
+        },
+        "rail": {
+          "buildings": 250,
+          "apartments": 329
+        }
+      },
+      "afterCoverage": {
+        "grocery": {
+          "buildings": 252,
+          "apartments": 331
+        },
+        "pharmacy": {
+          "buildings": 252,
+          "apartments": 331
+        },
+        "library": {
+          "buildings": 252,
+          "apartments": 331
+        },
+        "bus": {
+          "buildings": 252,
+          "apartments": 331
+        },
+        "rail": {
+          "buildings": 252,
+          "apartments": 331
+        }
+      },
+      "meanBefore": 10.804861009699978,
+      "meanAfter": 10.892420087525146,
+      "beforeCompleteCase": {
+        "included": 329,
+        "excluded": 27,
+        "candidateMean": 11.691582125997545
+      },
+      "afterCompleteCase": {
+        "included": 331,
+        "excluded": 25,
+        "candidateMean": 11.715110426462092
+      }
+    },
+    "Perusmäki": {
+      "before": {
+        "complete": {
+          "buildings": 824,
+          "apartments": 1114
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 9,
+          "apartments": 9
+        }
+      },
+      "after": {
+        "complete": {
+          "buildings": 824,
+          "apartments": 1114
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 9,
+          "apartments": 9
+        }
+      },
+      "changed": {},
+      "apartments": 1123,
+      "buildings": 833,
+      "beforeCoverage": {
+        "grocery": {
+          "buildings": 824,
+          "apartments": 1114
+        },
+        "pharmacy": {
+          "buildings": 824,
+          "apartments": 1114
+        },
+        "library": {
+          "buildings": 824,
+          "apartments": 1114
+        },
+        "bus": {
+          "buildings": 824,
+          "apartments": 1114
+        },
+        "rail": {
+          "buildings": 824,
+          "apartments": 1114
+        }
+      },
+      "afterCoverage": {
+        "grocery": {
+          "buildings": 824,
+          "apartments": 1114
+        },
+        "pharmacy": {
+          "buildings": 824,
+          "apartments": 1114
+        },
+        "library": {
+          "buildings": 824,
+          "apartments": 1114
+        },
+        "bus": {
+          "buildings": 824,
+          "apartments": 1114
+        },
+        "rail": {
+          "buildings": 824,
+          "apartments": 1114
+        }
+      },
+      "meanBefore": 11.53505997118877,
+      "meanAfter": 11.53505997118877,
+      "beforeCompleteCase": {
+        "included": 1114,
+        "excluded": 9,
+        "candidateMean": 11.628251658568212
+      },
+      "afterCompleteCase": {
+        "included": 1114,
+        "excluded": 9,
+        "candidateMean": 11.628251658568212
+      }
+    },
+    "Kurttila": {
+      "before": {
+        "complete": {
+          "buildings": 1025,
+          "apartments": 1684
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 2,
+          "apartments": 2
+        }
+      },
+      "after": {
+        "complete": {
+          "buildings": 1025,
+          "apartments": 1684
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 2,
+          "apartments": 2
+        }
+      },
+      "changed": {},
+      "apartments": 1686,
+      "buildings": 1027,
+      "beforeCoverage": {
+        "grocery": {
+          "buildings": 1025,
+          "apartments": 1684
+        },
+        "pharmacy": {
+          "buildings": 1025,
+          "apartments": 1684
+        },
+        "library": {
+          "buildings": 1025,
+          "apartments": 1684
+        },
+        "bus": {
+          "buildings": 1025,
+          "apartments": 1684
+        },
+        "rail": {
+          "buildings": 1025,
+          "apartments": 1684
+        }
+      },
+      "afterCoverage": {
+        "grocery": {
+          "buildings": 1025,
+          "apartments": 1684
+        },
+        "pharmacy": {
+          "buildings": 1025,
+          "apartments": 1684
+        },
+        "library": {
+          "buildings": 1025,
+          "apartments": 1684
+        },
+        "bus": {
+          "buildings": 1025,
+          "apartments": 1684
+        },
+        "rail": {
+          "buildings": 1025,
+          "apartments": 1684
+        }
+      },
+      "meanBefore": 25.9186132298759,
+      "meanAfter": 25.9186132298759,
+      "beforeCompleteCase": {
+        "included": 1684,
+        "excluded": 2,
+        "candidateMean": 25.9493954308615
+      },
+      "afterCompleteCase": {
+        "included": 1684,
+        "excluded": 2,
+        "candidateMean": 25.9493954308615
+      }
+    },
+    "Laaksolahti": {
+      "before": {
+        "complete": {
+          "buildings": 2781,
+          "apartments": 4694
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 46,
+          "apartments": 60
+        },
+        "partial": {
+          "buildings": 1,
+          "apartments": 1
+        }
+      },
+      "after": {
+        "complete": {
+          "buildings": 2797,
+          "apartments": 4720
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 30,
+          "apartments": 34
+        },
+        "partial": {
+          "buildings": 1,
+          "apartments": 1
+        }
+      },
+      "changed": {
+        "no_routes_resolved_origin__to__complete": {
+          "buildings": 16,
+          "apartments": 26
+        }
+      },
+      "apartments": 4755,
+      "buildings": 2828,
+      "beforeCoverage": {
+        "grocery": {
+          "buildings": 2781,
+          "apartments": 4694
+        },
+        "pharmacy": {
+          "buildings": 2781,
+          "apartments": 4694
+        },
+        "library": {
+          "buildings": 2781,
+          "apartments": 4694
+        },
+        "bus": {
+          "buildings": 2782,
+          "apartments": 4695
+        },
+        "rail": {
+          "buildings": 2781,
+          "apartments": 4694
+        }
+      },
+      "afterCoverage": {
+        "grocery": {
+          "buildings": 2797,
+          "apartments": 4720
+        },
+        "pharmacy": {
+          "buildings": 2797,
+          "apartments": 4720
+        },
+        "library": {
+          "buildings": 2797,
+          "apartments": 4720
+        },
+        "bus": {
+          "buildings": 2798,
+          "apartments": 4721
+        },
+        "rail": {
+          "buildings": 2797,
+          "apartments": 4720
+        }
+      },
+      "meanBefore": 27.491679462163322,
+      "meanAfter": 27.620402530953765,
+      "beforeCompleteCase": {
+        "included": 4694,
+        "excluded": 61,
+        "candidateMean": 27.845546984319174
+      },
+      "afterCompleteCase": {
+        "included": 4720,
+        "excluded": 35,
+        "candidateMean": 27.82183807976542
+      }
+    },
+    "Muurala": {
+      "before": {
+        "complete": {
+          "buildings": 585,
+          "apartments": 1294
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 18,
+          "apartments": 63
+        }
+      },
+      "after": {
+        "complete": {
+          "buildings": 585,
+          "apartments": 1294
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 18,
+          "apartments": 63
+        }
+      },
+      "changed": {},
+      "apartments": 1357,
+      "buildings": 603,
+      "beforeCoverage": {
+        "grocery": {
+          "buildings": 585,
+          "apartments": 1294
+        },
+        "pharmacy": {
+          "buildings": 585,
+          "apartments": 1294
+        },
+        "library": {
+          "buildings": 585,
+          "apartments": 1294
+        },
+        "bus": {
+          "buildings": 585,
+          "apartments": 1294
+        },
+        "rail": {
+          "buildings": 585,
+          "apartments": 1294
+        }
+      },
+      "afterCoverage": {
+        "grocery": {
+          "buildings": 585,
+          "apartments": 1294
+        },
+        "pharmacy": {
+          "buildings": 585,
+          "apartments": 1294
+        },
+        "library": {
+          "buildings": 585,
+          "apartments": 1294
+        },
+        "bus": {
+          "buildings": 585,
+          "apartments": 1294
+        },
+        "rail": {
+          "buildings": 585,
+          "apartments": 1294
+        }
+      },
+      "meanBefore": 35.071477344526606,
+      "meanAfter": 35.071477344526606,
+      "beforeCompleteCase": {
+        "included": 1294,
+        "excluded": 63,
+        "candidateMean": 36.778975855117935
+      },
+      "afterCompleteCase": {
+        "included": 1294,
+        "excluded": 63,
+        "candidateMean": 36.778975855117935
+      }
+    },
+    "Kaitaa": {
+      "before": {
+        "complete": {
+          "buildings": 1085,
+          "apartments": 5009
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 14,
+          "apartments": 164
+        }
+      },
+      "after": {
+        "complete": {
+          "buildings": 1089,
+          "apartments": 5020
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 10,
+          "apartments": 153
+        }
+      },
+      "changed": {
+        "no_routes_resolved_origin__to__complete": {
+          "buildings": 4,
+          "apartments": 11
+        }
+      },
+      "apartments": 5173,
+      "buildings": 1099,
+      "beforeCoverage": {
+        "grocery": {
+          "buildings": 1085,
+          "apartments": 5009
+        },
+        "pharmacy": {
+          "buildings": 1085,
+          "apartments": 5009
+        },
+        "library": {
+          "buildings": 1085,
+          "apartments": 5009
+        },
+        "bus": {
+          "buildings": 1085,
+          "apartments": 5009
+        },
+        "rail": {
+          "buildings": 1085,
+          "apartments": 5009
+        }
+      },
+      "afterCoverage": {
+        "grocery": {
+          "buildings": 1089,
+          "apartments": 5020
+        },
+        "pharmacy": {
+          "buildings": 1089,
+          "apartments": 5020
+        },
+        "library": {
+          "buildings": 1089,
+          "apartments": 5020
+        },
+        "bus": {
+          "buildings": 1089,
+          "apartments": 5020
+        },
+        "rail": {
+          "buildings": 1089,
+          "apartments": 5020
+        }
+      },
+      "meanBefore": 32.86357479659472,
+      "meanAfter": 32.92562208102329,
+      "beforeCompleteCase": {
+        "included": 5009,
+        "excluded": 164,
+        "candidateMean": 33.93956327066969
+      },
+      "afterCompleteCase": {
+        "included": 5020,
+        "excluded": 153,
+        "candidateMean": 33.929132076719824
+      }
+    },
+    "Niittykumpu": {
+      "before": {
+        "complete": {
+          "buildings": 382,
+          "apartments": 6438
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 12,
+          "apartments": 376
+        }
+      },
+      "after": {
+        "complete": {
+          "buildings": 382,
+          "apartments": 6438
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 12,
+          "apartments": 376
+        }
+      },
+      "changed": {},
+      "apartments": 6814,
+      "buildings": 394,
+      "beforeCoverage": {
+        "grocery": {
+          "buildings": 382,
+          "apartments": 6438
+        },
+        "pharmacy": {
+          "buildings": 382,
+          "apartments": 6438
+        },
+        "library": {
+          "buildings": 382,
+          "apartments": 6438
+        },
+        "bus": {
+          "buildings": 382,
+          "apartments": 6438
+        },
+        "rail": {
+          "buildings": 382,
+          "apartments": 6438
+        }
+      },
+      "afterCoverage": {
+        "grocery": {
+          "buildings": 382,
+          "apartments": 6438
+        },
+        "pharmacy": {
+          "buildings": 382,
+          "apartments": 6438
+        },
+        "library": {
+          "buildings": 382,
+          "apartments": 6438
+        },
+        "bus": {
+          "buildings": 382,
+          "apartments": 6438
+        },
+        "rail": {
+          "buildings": 382,
+          "apartments": 6438
+        }
+      },
+      "meanBefore": 48.02952399901946,
+      "meanAfter": 48.02952399901946,
+      "beforeCompleteCase": {
+        "included": 6438,
+        "excluded": 376,
+        "candidateMean": 50.83460337516598
+      },
+      "afterCompleteCase": {
+        "included": 6438,
+        "excluded": 376,
+        "candidateMean": 50.83460337516598
+      }
+    },
+    "Suvisaaristo": {
+      "before": {
+        "no_routes_resolved_origin": {
+          "buildings": 20,
+          "apartments": 20
+        },
+        "complete": {
+          "buildings": 273,
+          "apartments": 284
+        },
+        "unresolved_origin": {
+          "buildings": 2,
+          "apartments": 2
+        }
+      },
+      "after": {
+        "no_routes_resolved_origin": {
+          "buildings": 20,
+          "apartments": 20
+        },
+        "complete": {
+          "buildings": 273,
+          "apartments": 284
+        },
+        "unresolved_origin": {
+          "buildings": 2,
+          "apartments": 2
+        }
+      },
+      "changed": {},
+      "apartments": 306,
+      "buildings": 295,
+      "beforeCoverage": {
+        "grocery": {
+          "buildings": 273,
+          "apartments": 284
+        },
+        "pharmacy": {
+          "buildings": 273,
+          "apartments": 284
+        },
+        "library": {
+          "buildings": 273,
+          "apartments": 284
+        },
+        "bus": {
+          "buildings": 273,
+          "apartments": 284
+        },
+        "rail": {
+          "buildings": 273,
+          "apartments": 284
+        }
+      },
+      "afterCoverage": {
+        "grocery": {
+          "buildings": 273,
+          "apartments": 284
+        },
+        "pharmacy": {
+          "buildings": 273,
+          "apartments": 284
+        },
+        "library": {
+          "buildings": 273,
+          "apartments": 284
+        },
+        "bus": {
+          "buildings": 273,
+          "apartments": 284
+        },
+        "rail": {
+          "buildings": 273,
+          "apartments": 284
+        }
+      },
+      "meanBefore": 7.6298239051791485,
+      "meanAfter": 7.6298239051791485,
+      "beforeCompleteCase": {
+        "included": 284,
+        "excluded": 22,
+        "candidateMean": 8.220866602059223
+      },
+      "afterCompleteCase": {
+        "included": 284,
+        "excluded": 22,
+        "candidateMean": 8.220866602059223
+      }
+    },
+    "Westend": {
+      "before": {
+        "complete": {
+          "buildings": 636,
+          "apartments": 1550
+        }
+      },
+      "after": {
+        "complete": {
+          "buildings": 636,
+          "apartments": 1550
+        }
+      },
+      "changed": {},
+      "apartments": 1550,
+      "buildings": 636,
+      "beforeCoverage": {
+        "grocery": {
+          "buildings": 636,
+          "apartments": 1550
+        },
+        "pharmacy": {
+          "buildings": 636,
+          "apartments": 1550
+        },
+        "library": {
+          "buildings": 636,
+          "apartments": 1550
+        },
+        "bus": {
+          "buildings": 636,
+          "apartments": 1550
+        },
+        "rail": {
+          "buildings": 636,
+          "apartments": 1550
+        }
+      },
+      "afterCoverage": {
+        "grocery": {
+          "buildings": 636,
+          "apartments": 1550
+        },
+        "pharmacy": {
+          "buildings": 636,
+          "apartments": 1550
+        },
+        "library": {
+          "buildings": 636,
+          "apartments": 1550
+        },
+        "bus": {
+          "buildings": 636,
+          "apartments": 1550
+        },
+        "rail": {
+          "buildings": 636,
+          "apartments": 1550
+        }
+      },
+      "meanBefore": 37.63371435709195,
+      "meanAfter": 37.63371435709195,
+      "beforeCompleteCase": {
+        "included": 1550,
+        "excluded": 0,
+        "candidateMean": 37.63371435709195
+      },
+      "afterCompleteCase": {
+        "included": 1550,
+        "excluded": 0,
+        "candidateMean": 37.63371435709195
+      }
+    },
+    "Kaupunginkallio": {
+      "before": {
+        "complete": {
+          "buildings": 409,
+          "apartments": 568
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 76,
+          "apartments": 99
+        }
+      },
+      "after": {
+        "complete": {
+          "buildings": 409,
+          "apartments": 568
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 76,
+          "apartments": 99
+        }
+      },
+      "changed": {},
+      "apartments": 667,
+      "buildings": 485,
+      "beforeCoverage": {
+        "grocery": {
+          "buildings": 409,
+          "apartments": 568
+        },
+        "pharmacy": {
+          "buildings": 409,
+          "apartments": 568
+        },
+        "library": {
+          "buildings": 409,
+          "apartments": 568
+        },
+        "bus": {
+          "buildings": 409,
+          "apartments": 568
+        },
+        "rail": {
+          "buildings": 409,
+          "apartments": 568
+        }
+      },
+      "afterCoverage": {
+        "grocery": {
+          "buildings": 409,
+          "apartments": 568
+        },
+        "pharmacy": {
+          "buildings": 409,
+          "apartments": 568
+        },
+        "library": {
+          "buildings": 409,
+          "apartments": 568
+        },
+        "bus": {
+          "buildings": 409,
+          "apartments": 568
+        },
+        "rail": {
+          "buildings": 409,
+          "apartments": 568
+        }
+      },
+      "meanBefore": 19.697280763037366,
+      "meanAfter": 19.697280763037366,
+      "beforeCompleteCase": {
+        "included": 568,
+        "excluded": 99,
+        "candidateMean": 23.13043357208789
+      },
+      "afterCompleteCase": {
+        "included": 568,
+        "excluded": 99,
+        "candidateMean": 23.13043357208789
+      }
+    },
+    "Pohjois-Tapiola": {
+      "before": {
+        "complete": {
+          "buildings": 863,
+          "apartments": 3284
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 4,
+          "apartments": 4
+        }
+      },
+      "after": {
+        "complete": {
+          "buildings": 863,
+          "apartments": 3284
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 4,
+          "apartments": 4
+        }
+      },
+      "changed": {},
+      "apartments": 3288,
+      "buildings": 867,
+      "beforeCoverage": {
+        "grocery": {
+          "buildings": 863,
+          "apartments": 3284
+        },
+        "pharmacy": {
+          "buildings": 863,
+          "apartments": 3284
+        },
+        "library": {
+          "buildings": 863,
+          "apartments": 3284
+        },
+        "bus": {
+          "buildings": 863,
+          "apartments": 3284
+        },
+        "rail": {
+          "buildings": 863,
+          "apartments": 3284
+        }
+      },
+      "afterCoverage": {
+        "grocery": {
+          "buildings": 863,
+          "apartments": 3284
+        },
+        "pharmacy": {
+          "buildings": 863,
+          "apartments": 3284
+        },
+        "library": {
+          "buildings": 863,
+          "apartments": 3284
+        },
+        "bus": {
+          "buildings": 863,
+          "apartments": 3284
+        },
+        "rail": {
+          "buildings": 863,
+          "apartments": 3284
+        }
+      },
+      "meanBefore": 33.88202501324798,
+      "meanAfter": 33.88202501324798,
+      "beforeCompleteCase": {
+        "included": 3284,
+        "excluded": 4,
+        "candidateMean": 33.92329422763684
+      },
+      "afterCompleteCase": {
+        "included": 3284,
+        "excluded": 4,
+        "candidateMean": 33.92329422763684
+      }
+    },
+    "Tapiola": {
+      "before": {
+        "complete": {
+          "buildings": 492,
+          "apartments": 8732
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 10,
+          "apartments": 306
+        },
+        "partial": {
+          "buildings": 4,
+          "apartments": 197
+        }
+      },
+      "after": {
+        "complete": {
+          "buildings": 492,
+          "apartments": 8732
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 10,
+          "apartments": 306
+        },
+        "partial": {
+          "buildings": 4,
+          "apartments": 197
+        }
+      },
+      "changed": {},
+      "apartments": 9235,
+      "buildings": 506,
+      "beforeCoverage": {
+        "grocery": {
+          "buildings": 492,
+          "apartments": 8732
+        },
+        "pharmacy": {
+          "buildings": 492,
+          "apartments": 8732
+        },
+        "library": {
+          "buildings": 492,
+          "apartments": 8732
+        },
+        "bus": {
+          "buildings": 496,
+          "apartments": 8929
+        },
+        "rail": {
+          "buildings": 492,
+          "apartments": 8732
+        }
+      },
+      "afterCoverage": {
+        "grocery": {
+          "buildings": 492,
+          "apartments": 8732
+        },
+        "pharmacy": {
+          "buildings": 492,
+          "apartments": 8732
+        },
+        "library": {
+          "buildings": 492,
+          "apartments": 8732
+        },
+        "bus": {
+          "buildings": 496,
+          "apartments": 8929
+        },
+        "rail": {
+          "buildings": 492,
+          "apartments": 8732
+        }
+      },
+      "meanBefore": 41.68089125674247,
+      "meanAfter": 41.68089125674247,
+      "beforeCompleteCase": {
+        "included": 8732,
+        "excluded": 503,
+        "candidateMean": 43.72559483951258
+      },
+      "afterCompleteCase": {
+        "included": 8732,
+        "excluded": 503,
+        "candidateMean": 43.72559483951258
+      }
+    },
+    "Siikajärvi": {
+      "before": {
+        "complete": {
+          "buildings": 308,
+          "apartments": 323
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 1,
+          "apartments": 1
+        }
+      },
+      "after": {
+        "complete": {
+          "buildings": 308,
+          "apartments": 323
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 1,
+          "apartments": 1
+        }
+      },
+      "changed": {},
+      "apartments": 324,
+      "buildings": 309,
+      "beforeCoverage": {
+        "grocery": {
+          "buildings": 308,
+          "apartments": 323
+        },
+        "pharmacy": {
+          "buildings": 308,
+          "apartments": 323
+        },
+        "library": {
+          "buildings": 308,
+          "apartments": 323
+        },
+        "bus": {
+          "buildings": 308,
+          "apartments": 323
+        },
+        "rail": {
+          "buildings": 308,
+          "apartments": 323
+        }
+      },
+      "afterCoverage": {
+        "grocery": {
+          "buildings": 308,
+          "apartments": 323
+        },
+        "pharmacy": {
+          "buildings": 308,
+          "apartments": 323
+        },
+        "library": {
+          "buildings": 308,
+          "apartments": 323
+        },
+        "bus": {
+          "buildings": 308,
+          "apartments": 323
+        },
+        "rail": {
+          "buildings": 308,
+          "apartments": 323
+        }
+      },
+      "meanBefore": 9.199792242348613,
+      "meanAfter": 9.199792242348613,
+      "beforeCompleteCase": {
+        "included": 323,
+        "excluded": 1,
+        "candidateMean": 9.228274571272292
+      },
+      "afterCompleteCase": {
+        "included": 323,
+        "excluded": 1,
+        "candidateMean": 9.228274571272292
+      }
+    },
+    "Nöykkiö": {
+      "before": {
+        "complete": {
+          "buildings": 1977,
+          "apartments": 3643
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 15,
+          "apartments": 47
+        }
+      },
+      "after": {
+        "complete": {
+          "buildings": 1991,
+          "apartments": 3689
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 1,
+          "apartments": 1
+        }
+      },
+      "changed": {
+        "no_routes_resolved_origin__to__complete": {
+          "buildings": 14,
+          "apartments": 46
+        }
+      },
+      "apartments": 3690,
+      "buildings": 1992,
+      "beforeCoverage": {
+        "grocery": {
+          "buildings": 1977,
+          "apartments": 3643
+        },
+        "pharmacy": {
+          "buildings": 1977,
+          "apartments": 3643
+        },
+        "library": {
+          "buildings": 1977,
+          "apartments": 3643
+        },
+        "bus": {
+          "buildings": 1977,
+          "apartments": 3643
+        },
+        "rail": {
+          "buildings": 1977,
+          "apartments": 3643
+        }
+      },
+      "afterCoverage": {
+        "grocery": {
+          "buildings": 1991,
+          "apartments": 3689
+        },
+        "pharmacy": {
+          "buildings": 1991,
+          "apartments": 3689
+        },
+        "library": {
+          "buildings": 1991,
+          "apartments": 3689
+        },
+        "bus": {
+          "buildings": 1991,
+          "apartments": 3689
+        },
+        "rail": {
+          "buildings": 1991,
+          "apartments": 3689
+        }
+      },
+      "meanBefore": 24.985711984440734,
+      "meanAfter": 25.48261349778494,
+      "beforeCompleteCase": {
+        "included": 3643,
+        "excluded": 47,
+        "candidateMean": 25.308064019375873
+      },
+      "afterCompleteCase": {
+        "included": 3689,
+        "excluded": 1,
+        "candidateMean": 25.48952122711478
+      }
+    },
+    "Niipperi": {
+      "before": {
+        "complete": {
+          "buildings": 683,
+          "apartments": 1182
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 22,
+          "apartments": 93
+        }
+      },
+      "after": {
+        "complete": {
+          "buildings": 683,
+          "apartments": 1182
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 22,
+          "apartments": 93
+        }
+      },
+      "changed": {},
+      "apartments": 1275,
+      "buildings": 705,
+      "beforeCoverage": {
+        "grocery": {
+          "buildings": 683,
+          "apartments": 1182
+        },
+        "pharmacy": {
+          "buildings": 683,
+          "apartments": 1182
+        },
+        "library": {
+          "buildings": 683,
+          "apartments": 1182
+        },
+        "bus": {
+          "buildings": 683,
+          "apartments": 1182
+        },
+        "rail": {
+          "buildings": 683,
+          "apartments": 1182
+        }
+      },
+      "afterCoverage": {
+        "grocery": {
+          "buildings": 683,
+          "apartments": 1182
+        },
+        "pharmacy": {
+          "buildings": 683,
+          "apartments": 1182
+        },
+        "library": {
+          "buildings": 683,
+          "apartments": 1182
+        },
+        "bus": {
+          "buildings": 683,
+          "apartments": 1182
+        },
+        "rail": {
+          "buildings": 683,
+          "apartments": 1182
+        }
+      },
+      "meanBefore": 20.029454141036553,
+      "meanAfter": 20.029454141036553,
+      "beforeCompleteCase": {
+        "included": 1182,
+        "excluded": 93,
+        "candidateMean": 21.60537565974755
+      },
+      "afterCompleteCase": {
+        "included": 1182,
+        "excluded": 93,
+        "candidateMean": 21.60537565974755
+      }
+    },
+    "Espoon keskus": {
+      "before": {
+        "complete": {
+          "buildings": 1303,
+          "apartments": 10920
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 18,
+          "apartments": 142
+        }
+      },
+      "after": {
+        "complete": {
+          "buildings": 1303,
+          "apartments": 10920
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 18,
+          "apartments": 142
+        }
+      },
+      "changed": {},
+      "apartments": 11062,
+      "buildings": 1321,
+      "beforeCoverage": {
+        "grocery": {
+          "buildings": 1303,
+          "apartments": 10920
+        },
+        "pharmacy": {
+          "buildings": 1303,
+          "apartments": 10920
+        },
+        "library": {
+          "buildings": 1303,
+          "apartments": 10920
+        },
+        "bus": {
+          "buildings": 1303,
+          "apartments": 10920
+        },
+        "rail": {
+          "buildings": 1303,
+          "apartments": 10920
+        }
+      },
+      "afterCoverage": {
+        "grocery": {
+          "buildings": 1303,
+          "apartments": 10920
+        },
+        "pharmacy": {
+          "buildings": 1303,
+          "apartments": 10920
+        },
+        "library": {
+          "buildings": 1303,
+          "apartments": 10920
+        },
+        "bus": {
+          "buildings": 1303,
+          "apartments": 10920
+        },
+        "rail": {
+          "buildings": 1303,
+          "apartments": 10920
+        }
+      },
+      "meanBefore": 37.94851772069144,
+      "meanAfter": 37.94851772069144,
+      "beforeCompleteCase": {
+        "included": 10920,
+        "excluded": 142,
+        "candidateMean": 38.44198745661984
+      },
+      "afterCompleteCase": {
+        "included": 10920,
+        "excluded": 142,
+        "candidateMean": 38.44198745661984
+      }
+    },
+    "Henttaa": {
+      "before": {
+        "complete": {
+          "buildings": 389,
+          "apartments": 4791
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 4,
+          "apartments": 55
+        }
+      },
+      "after": {
+        "complete": {
+          "buildings": 389,
+          "apartments": 4791
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 4,
+          "apartments": 55
+        }
+      },
+      "changed": {},
+      "apartments": 4846,
+      "buildings": 393,
+      "beforeCoverage": {
+        "grocery": {
+          "buildings": 389,
+          "apartments": 4791
+        },
+        "pharmacy": {
+          "buildings": 389,
+          "apartments": 4791
+        },
+        "library": {
+          "buildings": 389,
+          "apartments": 4791
+        },
+        "bus": {
+          "buildings": 389,
+          "apartments": 4791
+        },
+        "rail": {
+          "buildings": 389,
+          "apartments": 4791
+        }
+      },
+      "afterCoverage": {
+        "grocery": {
+          "buildings": 389,
+          "apartments": 4791
+        },
+        "pharmacy": {
+          "buildings": 389,
+          "apartments": 4791
+        },
+        "library": {
+          "buildings": 389,
+          "apartments": 4791
+        },
+        "bus": {
+          "buildings": 389,
+          "apartments": 4791
+        },
+        "rail": {
+          "buildings": 389,
+          "apartments": 4791
+        }
+      },
+      "meanBefore": 32.84344466196499,
+      "meanAfter": 32.84344466196499,
+      "beforeCompleteCase": {
+        "included": 4791,
+        "excluded": 55,
+        "candidateMean": 33.22048274512259
+      },
+      "afterCompleteCase": {
+        "included": 4791,
+        "excluded": 55,
+        "candidateMean": 33.22048274512259
+      }
+    },
+    "Lahnus": {
+      "before": {
+        "complete": {
+          "buildings": 353,
+          "apartments": 374
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 2,
+          "apartments": 2
+        },
+        "partial": {
+          "buildings": 3,
+          "apartments": 3
+        }
+      },
+      "after": {
+        "complete": {
+          "buildings": 353,
+          "apartments": 374
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 2,
+          "apartments": 2
+        },
+        "partial": {
+          "buildings": 3,
+          "apartments": 3
+        }
+      },
+      "changed": {},
+      "apartments": 379,
+      "buildings": 358,
+      "beforeCoverage": {
+        "grocery": {
+          "buildings": 353,
+          "apartments": 374
+        },
+        "pharmacy": {
+          "buildings": 353,
+          "apartments": 374
+        },
+        "library": {
+          "buildings": 353,
+          "apartments": 374
+        },
+        "bus": {
+          "buildings": 356,
+          "apartments": 377
+        },
+        "rail": {
+          "buildings": 353,
+          "apartments": 374
+        }
+      },
+      "afterCoverage": {
+        "grocery": {
+          "buildings": 353,
+          "apartments": 374
+        },
+        "pharmacy": {
+          "buildings": 353,
+          "apartments": 374
+        },
+        "library": {
+          "buildings": 353,
+          "apartments": 374
+        },
+        "bus": {
+          "buildings": 356,
+          "apartments": 377
+        },
+        "rail": {
+          "buildings": 353,
+          "apartments": 374
+        }
+      },
+      "meanBefore": 10.826159211869838,
+      "meanAfter": 10.826159211869838,
+      "beforeCompleteCase": {
+        "included": 374,
+        "excluded": 5,
+        "candidateMean": 10.856470019389267
+      },
+      "afterCompleteCase": {
+        "included": 374,
+        "excluded": 5,
+        "candidateMean": 10.856470019389267
+      }
+    },
+    "Gumböle": {
+      "before": {
+        "complete": {
+          "buildings": 243,
+          "apartments": 472
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 14,
+          "apartments": 43
+        }
+      },
+      "after": {
+        "complete": {
+          "buildings": 243,
+          "apartments": 472
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 14,
+          "apartments": 43
+        }
+      },
+      "changed": {},
+      "apartments": 515,
+      "buildings": 257,
+      "beforeCoverage": {
+        "grocery": {
+          "buildings": 243,
+          "apartments": 472
+        },
+        "pharmacy": {
+          "buildings": 243,
+          "apartments": 472
+        },
+        "library": {
+          "buildings": 243,
+          "apartments": 472
+        },
+        "bus": {
+          "buildings": 243,
+          "apartments": 472
+        },
+        "rail": {
+          "buildings": 243,
+          "apartments": 472
+        }
+      },
+      "afterCoverage": {
+        "grocery": {
+          "buildings": 243,
+          "apartments": 472
+        },
+        "pharmacy": {
+          "buildings": 243,
+          "apartments": 472
+        },
+        "library": {
+          "buildings": 243,
+          "apartments": 472
+        },
+        "bus": {
+          "buildings": 243,
+          "apartments": 472
+        },
+        "rail": {
+          "buildings": 243,
+          "apartments": 472
+        }
+      },
+      "meanBefore": 19.846217931479412,
+      "meanAfter": 19.846217931479412,
+      "beforeCompleteCase": {
+        "included": 472,
+        "excluded": 43,
+        "candidateMean": 21.654242022694696
+      },
+      "afterCompleteCase": {
+        "included": 472,
+        "excluded": 43,
+        "candidateMean": 21.654242022694696
+      }
+    },
+    "Lintuvaara": {
+      "before": {
+        "complete": {
+          "buildings": 1988,
+          "apartments": 3888
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 9,
+          "apartments": 41
+        }
+      },
+      "after": {
+        "complete": {
+          "buildings": 1996,
+          "apartments": 3924
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 1,
+          "apartments": 5
+        }
+      },
+      "changed": {
+        "no_routes_resolved_origin__to__complete": {
+          "buildings": 8,
+          "apartments": 36
+        }
+      },
+      "apartments": 3929,
+      "buildings": 1997,
+      "beforeCoverage": {
+        "grocery": {
+          "buildings": 1988,
+          "apartments": 3888
+        },
+        "pharmacy": {
+          "buildings": 1988,
+          "apartments": 3888
+        },
+        "library": {
+          "buildings": 1988,
+          "apartments": 3888
+        },
+        "bus": {
+          "buildings": 1988,
+          "apartments": 3888
+        },
+        "rail": {
+          "buildings": 1988,
+          "apartments": 3888
+        }
+      },
+      "afterCoverage": {
+        "grocery": {
+          "buildings": 1996,
+          "apartments": 3924
+        },
+        "pharmacy": {
+          "buildings": 1996,
+          "apartments": 3924
+        },
+        "library": {
+          "buildings": 1996,
+          "apartments": 3924
+        },
+        "bus": {
+          "buildings": 1996,
+          "apartments": 3924
+        },
+        "rail": {
+          "buildings": 1996,
+          "apartments": 3924
+        }
+      },
+      "meanBefore": 24.391642298238498,
+      "meanAfter": 24.558997589427374,
+      "beforeCompleteCase": {
+        "included": 3888,
+        "excluded": 41,
+        "candidateMean": 24.648858690786795
+      },
+      "afterCompleteCase": {
+        "included": 3924,
+        "excluded": 5,
+        "candidateMean": 24.590290909495454
+      }
+    },
+    "Haukilahti": {
+      "before": {
+        "complete": {
+          "buildings": 498,
+          "apartments": 3070
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 5,
+          "apartments": 42
+        }
+      },
+      "after": {
+        "complete": {
+          "buildings": 503,
+          "apartments": 3112
+        }
+      },
+      "changed": {
+        "complete__to__complete": {
+          "buildings": 2,
+          "apartments": 72
+        },
+        "no_routes_resolved_origin__to__complete": {
+          "buildings": 5,
+          "apartments": 42
+        }
+      },
+      "apartments": 3112,
+      "buildings": 503,
+      "beforeCoverage": {
+        "grocery": {
+          "buildings": 498,
+          "apartments": 3070
+        },
+        "pharmacy": {
+          "buildings": 498,
+          "apartments": 3070
+        },
+        "library": {
+          "buildings": 498,
+          "apartments": 3070
+        },
+        "bus": {
+          "buildings": 498,
+          "apartments": 3070
+        },
+        "rail": {
+          "buildings": 498,
+          "apartments": 3070
+        }
+      },
+      "afterCoverage": {
+        "grocery": {
+          "buildings": 503,
+          "apartments": 3112
+        },
+        "pharmacy": {
+          "buildings": 503,
+          "apartments": 3112
+        },
+        "library": {
+          "buildings": 503,
+          "apartments": 3112
+        },
+        "bus": {
+          "buildings": 503,
+          "apartments": 3112
+        },
+        "rail": {
+          "buildings": 503,
+          "apartments": 3112
+        }
+      },
+      "meanBefore": 43.423657205228935,
+      "meanAfter": 44.37308662257884,
+      "beforeCompleteCase": {
+        "included": 3070,
+        "excluded": 42,
+        "candidateMean": 44.01772678262946
+      },
+      "afterCompleteCase": {
+        "included": 3112,
+        "excluded": 0,
+        "candidateMean": 44.37308662257884
+      }
+    },
+    "Mankkaa": {
+      "before": {
+        "complete": {
+          "buildings": 1804,
+          "apartments": 3649
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 22,
+          "apartments": 53
+        }
+      },
+      "after": {
+        "complete": {
+          "buildings": 1805,
+          "apartments": 3651
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 21,
+          "apartments": 51
+        }
+      },
+      "changed": {
+        "no_routes_resolved_origin__to__complete": {
+          "buildings": 1,
+          "apartments": 2
+        }
+      },
+      "apartments": 3702,
+      "buildings": 1826,
+      "beforeCoverage": {
+        "grocery": {
+          "buildings": 1804,
+          "apartments": 3649
+        },
+        "pharmacy": {
+          "buildings": 1804,
+          "apartments": 3649
+        },
+        "library": {
+          "buildings": 1804,
+          "apartments": 3649
+        },
+        "bus": {
+          "buildings": 1804,
+          "apartments": 3649
+        },
+        "rail": {
+          "buildings": 1804,
+          "apartments": 3649
+        }
+      },
+      "afterCoverage": {
+        "grocery": {
+          "buildings": 1805,
+          "apartments": 3651
+        },
+        "pharmacy": {
+          "buildings": 1805,
+          "apartments": 3651
+        },
+        "library": {
+          "buildings": 1805,
+          "apartments": 3651
+        },
+        "bus": {
+          "buildings": 1805,
+          "apartments": 3651
+        },
+        "rail": {
+          "buildings": 1805,
+          "apartments": 3651
+        }
+      },
+      "meanBefore": 24.87992745319508,
+      "meanAfter": 24.892399249546767,
+      "beforeCompleteCase": {
+        "included": 3649,
+        "excluded": 53,
+        "candidateMean": 25.24129663790852
+      },
+      "afterCompleteCase": {
+        "included": 3651,
+        "excluded": 51,
+        "candidateMean": 25.240115590748324
+      }
+    },
+    "Viherlaakso": {
+      "before": {
+        "complete": {
+          "buildings": 618,
+          "apartments": 2859
+        }
+      },
+      "after": {
+        "complete": {
+          "buildings": 618,
+          "apartments": 2859
+        }
+      },
+      "changed": {},
+      "apartments": 2859,
+      "buildings": 618,
+      "beforeCoverage": {
+        "grocery": {
+          "buildings": 618,
+          "apartments": 2859
+        },
+        "pharmacy": {
+          "buildings": 618,
+          "apartments": 2859
+        },
+        "library": {
+          "buildings": 618,
+          "apartments": 2859
+        },
+        "bus": {
+          "buildings": 618,
+          "apartments": 2859
+        },
+        "rail": {
+          "buildings": 618,
+          "apartments": 2859
+        }
+      },
+      "afterCoverage": {
+        "grocery": {
+          "buildings": 618,
+          "apartments": 2859
+        },
+        "pharmacy": {
+          "buildings": 618,
+          "apartments": 2859
+        },
+        "library": {
+          "buildings": 618,
+          "apartments": 2859
+        },
+        "bus": {
+          "buildings": 618,
+          "apartments": 2859
+        },
+        "rail": {
+          "buildings": 618,
+          "apartments": 2859
+        }
+      },
+      "meanBefore": 41.611018436143105,
+      "meanAfter": 41.611018436143105,
+      "beforeCompleteCase": {
+        "included": 2859,
+        "excluded": 0,
+        "candidateMean": 41.611018436143105
+      },
+      "afterCompleteCase": {
+        "included": 2859,
+        "excluded": 0,
+        "candidateMean": 41.611018436143105
+      }
+    },
+    "Karhusuo": {
+      "before": {
+        "complete": {
+          "buildings": 530,
+          "apartments": 1305
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 2,
+          "apartments": 2
+        }
+      },
+      "after": {
+        "complete": {
+          "buildings": 531,
+          "apartments": 1306
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 1,
+          "apartments": 1
+        }
+      },
+      "changed": {
+        "no_routes_resolved_origin__to__complete": {
+          "buildings": 1,
+          "apartments": 1
+        }
+      },
+      "apartments": 1307,
+      "buildings": 532,
+      "beforeCoverage": {
+        "grocery": {
+          "buildings": 530,
+          "apartments": 1305
+        },
+        "pharmacy": {
+          "buildings": 530,
+          "apartments": 1305
+        },
+        "library": {
+          "buildings": 530,
+          "apartments": 1305
+        },
+        "bus": {
+          "buildings": 530,
+          "apartments": 1305
+        },
+        "rail": {
+          "buildings": 530,
+          "apartments": 1305
+        }
+      },
+      "afterCoverage": {
+        "grocery": {
+          "buildings": 531,
+          "apartments": 1306
+        },
+        "pharmacy": {
+          "buildings": 531,
+          "apartments": 1306
+        },
+        "library": {
+          "buildings": 531,
+          "apartments": 1306
+        },
+        "bus": {
+          "buildings": 531,
+          "apartments": 1306
+        },
+        "rail": {
+          "buildings": 531,
+          "apartments": 1306
+        }
+      },
+      "meanBefore": 17.004194045245118,
+      "meanAfter": 17.00890806664252,
+      "beforeCompleteCase": {
+        "included": 1305,
+        "excluded": 2,
+        "candidateMean": 17.030254112747407
+      },
+      "afterCompleteCase": {
+        "included": 1306,
+        "excluded": 1,
+        "candidateMean": 17.021931732849747
+      }
+    },
+    "Vanhakartano": {
+      "before": {
+        "complete": {
+          "buildings": 251,
+          "apartments": 608
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 1,
+          "apartments": 1
+        }
+      },
+      "after": {
+        "complete": {
+          "buildings": 251,
+          "apartments": 608
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 1,
+          "apartments": 1
+        }
+      },
+      "changed": {},
+      "apartments": 609,
+      "buildings": 252,
+      "beforeCoverage": {
+        "grocery": {
+          "buildings": 251,
+          "apartments": 608
+        },
+        "pharmacy": {
+          "buildings": 251,
+          "apartments": 608
+        },
+        "library": {
+          "buildings": 251,
+          "apartments": 608
+        },
+        "bus": {
+          "buildings": 251,
+          "apartments": 608
+        },
+        "rail": {
+          "buildings": 251,
+          "apartments": 608
+        }
+      },
+      "afterCoverage": {
+        "grocery": {
+          "buildings": 251,
+          "apartments": 608
+        },
+        "pharmacy": {
+          "buildings": 251,
+          "apartments": 608
+        },
+        "library": {
+          "buildings": 251,
+          "apartments": 608
+        },
+        "bus": {
+          "buildings": 251,
+          "apartments": 608
+        },
+        "rail": {
+          "buildings": 251,
+          "apartments": 608
+        }
+      },
+      "meanBefore": 12.790139382497395,
+      "meanAfter": 12.790139382497395,
+      "beforeCompleteCase": {
+        "included": 608,
+        "excluded": 1,
+        "candidateMean": 12.811175795955451
+      },
+      "afterCompleteCase": {
+        "included": 608,
+        "excluded": 1,
+        "candidateMean": 12.811175795955451
+      }
+    },
+    "Kilo": {
+      "before": {
+        "complete": {
+          "buildings": 1269,
+          "apartments": 6004
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 19,
+          "apartments": 129
+        }
+      },
+      "after": {
+        "complete": {
+          "buildings": 1269,
+          "apartments": 6004
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 19,
+          "apartments": 129
+        }
+      },
+      "changed": {
+        "complete__to__complete": {
+          "buildings": 1,
+          "apartments": 28
+        }
+      },
+      "apartments": 6133,
+      "buildings": 1288,
+      "beforeCoverage": {
+        "grocery": {
+          "buildings": 1269,
+          "apartments": 6004
+        },
+        "pharmacy": {
+          "buildings": 1269,
+          "apartments": 6004
+        },
+        "library": {
+          "buildings": 1269,
+          "apartments": 6004
+        },
+        "bus": {
+          "buildings": 1269,
+          "apartments": 6004
+        },
+        "rail": {
+          "buildings": 1269,
+          "apartments": 6004
+        }
+      },
+      "afterCoverage": {
+        "grocery": {
+          "buildings": 1269,
+          "apartments": 6004
+        },
+        "pharmacy": {
+          "buildings": 1269,
+          "apartments": 6004
+        },
+        "library": {
+          "buildings": 1269,
+          "apartments": 6004
+        },
+        "bus": {
+          "buildings": 1269,
+          "apartments": 6004
+        },
+        "rail": {
+          "buildings": 1269,
+          "apartments": 6004
+        }
+      },
+      "meanBefore": 28.054940090708506,
+      "meanAfter": 28.05670437197638,
+      "beforeCompleteCase": {
+        "included": 6004,
+        "excluded": 129,
+        "candidateMean": 28.657719449752708
+      },
+      "afterCompleteCase": {
+        "included": 6004,
+        "excluded": 129,
+        "candidateMean": 28.659521637796658
+      }
+    },
+    "Olari": {
+      "before": {
+        "complete": {
+          "buildings": 1618,
+          "apartments": 9701
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 36,
+          "apartments": 146
+        }
+      },
+      "after": {
+        "complete": {
+          "buildings": 1623,
+          "apartments": 9741
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 31,
+          "apartments": 106
+        }
+      },
+      "changed": {
+        "no_routes_resolved_origin__to__complete": {
+          "buildings": 5,
+          "apartments": 40
+        }
+      },
+      "apartments": 9847,
+      "buildings": 1654,
+      "beforeCoverage": {
+        "grocery": {
+          "buildings": 1618,
+          "apartments": 9701
+        },
+        "pharmacy": {
+          "buildings": 1618,
+          "apartments": 9701
+        },
+        "library": {
+          "buildings": 1618,
+          "apartments": 9701
+        },
+        "bus": {
+          "buildings": 1618,
+          "apartments": 9701
+        },
+        "rail": {
+          "buildings": 1618,
+          "apartments": 9701
+        }
+      },
+      "afterCoverage": {
+        "grocery": {
+          "buildings": 1623,
+          "apartments": 9741
+        },
+        "pharmacy": {
+          "buildings": 1623,
+          "apartments": 9741
+        },
+        "library": {
+          "buildings": 1623,
+          "apartments": 9741
+        },
+        "bus": {
+          "buildings": 1623,
+          "apartments": 9741
+        },
+        "rail": {
+          "buildings": 1623,
+          "apartments": 9741
+        }
+      },
+      "meanBefore": 42.897573317357,
+      "meanAfter": 43.004451910813714,
+      "beforeCompleteCase": {
+        "included": 9701,
+        "excluded": 146,
+        "candidateMean": 43.5431815746845
+      },
+      "afterCompleteCase": {
+        "included": 9741,
+        "excluded": 106,
+        "candidateMean": 43.472419460608016
+      }
+    },
+    "Järvenperä": {
+      "before": {
+        "complete": {
+          "buildings": 918,
+          "apartments": 2419
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 5,
+          "apartments": 28
+        }
+      },
+      "after": {
+        "complete": {
+          "buildings": 918,
+          "apartments": 2419
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 5,
+          "apartments": 28
+        }
+      },
+      "changed": {},
+      "apartments": 2447,
+      "buildings": 923,
+      "beforeCoverage": {
+        "grocery": {
+          "buildings": 918,
+          "apartments": 2419
+        },
+        "pharmacy": {
+          "buildings": 918,
+          "apartments": 2419
+        },
+        "library": {
+          "buildings": 918,
+          "apartments": 2419
+        },
+        "bus": {
+          "buildings": 918,
+          "apartments": 2419
+        },
+        "rail": {
+          "buildings": 918,
+          "apartments": 2419
+        }
+      },
+      "afterCoverage": {
+        "grocery": {
+          "buildings": 918,
+          "apartments": 2419
+        },
+        "pharmacy": {
+          "buildings": 918,
+          "apartments": 2419
+        },
+        "library": {
+          "buildings": 918,
+          "apartments": 2419
+        },
+        "bus": {
+          "buildings": 918,
+          "apartments": 2419
+        },
+        "rail": {
+          "buildings": 918,
+          "apartments": 2419
+        }
+      },
+      "meanBefore": 21.832234673208394,
+      "meanAfter": 21.832234673208394,
+      "beforeCompleteCase": {
+        "included": 2419,
+        "excluded": 28,
+        "candidateMean": 22.084943466449335
+      },
+      "afterCompleteCase": {
+        "included": 2419,
+        "excluded": 28,
+        "candidateMean": 22.084943466449335
+      }
+    },
+    "Karvasmäki": {
+      "before": {
+        "complete": {
+          "buildings": 117,
+          "apartments": 367
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 1,
+          "apartments": 1
+        }
+      },
+      "after": {
+        "complete": {
+          "buildings": 117,
+          "apartments": 367
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 1,
+          "apartments": 1
+        }
+      },
+      "changed": {},
+      "apartments": 368,
+      "buildings": 118,
+      "beforeCoverage": {
+        "grocery": {
+          "buildings": 117,
+          "apartments": 367
+        },
+        "pharmacy": {
+          "buildings": 117,
+          "apartments": 367
+        },
+        "library": {
+          "buildings": 117,
+          "apartments": 367
+        },
+        "bus": {
+          "buildings": 117,
+          "apartments": 367
+        },
+        "rail": {
+          "buildings": 117,
+          "apartments": 367
+        }
+      },
+      "afterCoverage": {
+        "grocery": {
+          "buildings": 117,
+          "apartments": 367
+        },
+        "pharmacy": {
+          "buildings": 117,
+          "apartments": 367
+        },
+        "library": {
+          "buildings": 117,
+          "apartments": 367
+        },
+        "bus": {
+          "buildings": 117,
+          "apartments": 367
+        },
+        "rail": {
+          "buildings": 117,
+          "apartments": 367
+        }
+      },
+      "meanBefore": 27.549634729694013,
+      "meanAfter": 27.549634729694013,
+      "beforeCompleteCase": {
+        "included": 367,
+        "excluded": 1,
+        "candidateMean": 27.624701854298085
+      },
+      "afterCompleteCase": {
+        "included": 367,
+        "excluded": 1,
+        "candidateMean": 27.624701854298085
+      }
+    },
+    "Kuurinniitty": {
+      "before": {
+        "complete": {
+          "buildings": 441,
+          "apartments": 624
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 6,
+          "apartments": 7
+        }
+      },
+      "after": {
+        "complete": {
+          "buildings": 441,
+          "apartments": 624
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 6,
+          "apartments": 7
+        }
+      },
+      "changed": {},
+      "apartments": 631,
+      "buildings": 447,
+      "beforeCoverage": {
+        "grocery": {
+          "buildings": 441,
+          "apartments": 624
+        },
+        "pharmacy": {
+          "buildings": 441,
+          "apartments": 624
+        },
+        "library": {
+          "buildings": 441,
+          "apartments": 624
+        },
+        "bus": {
+          "buildings": 441,
+          "apartments": 624
+        },
+        "rail": {
+          "buildings": 441,
+          "apartments": 624
+        }
+      },
+      "afterCoverage": {
+        "grocery": {
+          "buildings": 441,
+          "apartments": 624
+        },
+        "pharmacy": {
+          "buildings": 441,
+          "apartments": 624
+        },
+        "library": {
+          "buildings": 441,
+          "apartments": 624
+        },
+        "bus": {
+          "buildings": 441,
+          "apartments": 624
+        },
+        "rail": {
+          "buildings": 441,
+          "apartments": 624
+        }
+      },
+      "meanBefore": 28.877081700554637,
+      "meanAfter": 28.877081700554637,
+      "beforeCompleteCase": {
+        "included": 624,
+        "excluded": 7,
+        "candidateMean": 29.20102332219547
+      },
+      "afterCompleteCase": {
+        "included": 624,
+        "excluded": 7,
+        "candidateMean": 29.20102332219547
+      }
+    },
+    "Lippajärvi": {
+      "before": {
+        "complete": {
+          "buildings": 663,
+          "apartments": 2147
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 15,
+          "apartments": 40
+        }
+      },
+      "after": {
+        "complete": {
+          "buildings": 663,
+          "apartments": 2147
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 15,
+          "apartments": 40
+        }
+      },
+      "changed": {},
+      "apartments": 2187,
+      "buildings": 678,
+      "beforeCoverage": {
+        "grocery": {
+          "buildings": 663,
+          "apartments": 2147
+        },
+        "pharmacy": {
+          "buildings": 663,
+          "apartments": 2147
+        },
+        "library": {
+          "buildings": 663,
+          "apartments": 2147
+        },
+        "bus": {
+          "buildings": 663,
+          "apartments": 2147
+        },
+        "rail": {
+          "buildings": 663,
+          "apartments": 2147
+        }
+      },
+      "afterCoverage": {
+        "grocery": {
+          "buildings": 663,
+          "apartments": 2147
+        },
+        "pharmacy": {
+          "buildings": 663,
+          "apartments": 2147
+        },
+        "library": {
+          "buildings": 663,
+          "apartments": 2147
+        },
+        "bus": {
+          "buildings": 663,
+          "apartments": 2147
+        },
+        "rail": {
+          "buildings": 663,
+          "apartments": 2147
+        }
+      },
+      "meanBefore": 27.37918953399624,
+      "meanAfter": 27.37918953399624,
+      "beforeCompleteCase": {
+        "included": 2147,
+        "excluded": 40,
+        "candidateMean": 27.88928156071252
+      },
+      "afterCompleteCase": {
+        "included": 2147,
+        "excluded": 40,
+        "candidateMean": 27.88928156071252
+      }
+    },
+    "Sepänkylä": {
+      "before": {
+        "complete": {
+          "buildings": 375,
+          "apartments": 2054
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 2,
+          "apartments": 26
+        }
+      },
+      "after": {
+        "complete": {
+          "buildings": 375,
+          "apartments": 2054
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 2,
+          "apartments": 26
+        }
+      },
+      "changed": {},
+      "apartments": 2080,
+      "buildings": 377,
+      "beforeCoverage": {
+        "grocery": {
+          "buildings": 375,
+          "apartments": 2054
+        },
+        "pharmacy": {
+          "buildings": 375,
+          "apartments": 2054
+        },
+        "library": {
+          "buildings": 375,
+          "apartments": 2054
+        },
+        "bus": {
+          "buildings": 375,
+          "apartments": 2054
+        },
+        "rail": {
+          "buildings": 375,
+          "apartments": 2054
+        }
+      },
+      "afterCoverage": {
+        "grocery": {
+          "buildings": 375,
+          "apartments": 2054
+        },
+        "pharmacy": {
+          "buildings": 375,
+          "apartments": 2054
+        },
+        "library": {
+          "buildings": 375,
+          "apartments": 2054
+        },
+        "bus": {
+          "buildings": 375,
+          "apartments": 2054
+        },
+        "rail": {
+          "buildings": 375,
+          "apartments": 2054
+        }
+      },
+      "meanBefore": 26.489760661455225,
+      "meanAfter": 26.489760661455225,
+      "beforeCompleteCase": {
+        "included": 2054,
+        "excluded": 26,
+        "candidateMean": 26.825074087549595
+      },
+      "afterCompleteCase": {
+        "included": 2054,
+        "excluded": 26,
+        "candidateMean": 26.825074087549595
+      }
+    },
+    "Latokaski": {
+      "before": {
+        "complete": {
+          "buildings": 1406,
+          "apartments": 2927
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 7,
+          "apartments": 11
+        }
+      },
+      "after": {
+        "complete": {
+          "buildings": 1408,
+          "apartments": 2931
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 5,
+          "apartments": 7
+        }
+      },
+      "changed": {
+        "no_routes_resolved_origin__to__complete": {
+          "buildings": 2,
+          "apartments": 4
+        }
+      },
+      "apartments": 2938,
+      "buildings": 1413,
+      "beforeCoverage": {
+        "grocery": {
+          "buildings": 1406,
+          "apartments": 2927
+        },
+        "pharmacy": {
+          "buildings": 1406,
+          "apartments": 2927
+        },
+        "library": {
+          "buildings": 1406,
+          "apartments": 2927
+        },
+        "bus": {
+          "buildings": 1406,
+          "apartments": 2927
+        },
+        "rail": {
+          "buildings": 1406,
+          "apartments": 2927
+        }
+      },
+      "afterCoverage": {
+        "grocery": {
+          "buildings": 1408,
+          "apartments": 2931
+        },
+        "pharmacy": {
+          "buildings": 1408,
+          "apartments": 2931
+        },
+        "library": {
+          "buildings": 1408,
+          "apartments": 2931
+        },
+        "bus": {
+          "buildings": 1408,
+          "apartments": 2931
+        },
+        "rail": {
+          "buildings": 1408,
+          "apartments": 2931
+        }
+      },
+      "meanBefore": 27.99513732807573,
+      "meanAfter": 28.046961369004514,
+      "beforeCompleteCase": {
+        "included": 2927,
+        "excluded": 11,
+        "candidateMean": 28.100346248680047
+      },
+      "afterCompleteCase": {
+        "included": 2931,
+        "excluded": 7,
+        "candidateMean": 28.113944900080266
+      }
+    },
+    "Kalajärvi": {
+      "before": {
+        "complete": {
+          "buildings": 744,
+          "apartments": 1103
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 1,
+          "apartments": 1
+        }
+      },
+      "after": {
+        "complete": {
+          "buildings": 744,
+          "apartments": 1103
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 1,
+          "apartments": 1
+        }
+      },
+      "changed": {},
+      "apartments": 1104,
+      "buildings": 745,
+      "beforeCoverage": {
+        "grocery": {
+          "buildings": 744,
+          "apartments": 1103
+        },
+        "pharmacy": {
+          "buildings": 744,
+          "apartments": 1103
+        },
+        "library": {
+          "buildings": 744,
+          "apartments": 1103
+        },
+        "bus": {
+          "buildings": 744,
+          "apartments": 1103
+        },
+        "rail": {
+          "buildings": 744,
+          "apartments": 1103
+        }
+      },
+      "afterCoverage": {
+        "grocery": {
+          "buildings": 744,
+          "apartments": 1103
+        },
+        "pharmacy": {
+          "buildings": 744,
+          "apartments": 1103
+        },
+        "library": {
+          "buildings": 744,
+          "apartments": 1103
+        },
+        "bus": {
+          "buildings": 744,
+          "apartments": 1103
+        },
+        "rail": {
+          "buildings": 744,
+          "apartments": 1103
+        }
+      },
+      "meanBefore": 19.292269471801713,
+      "meanAfter": 19.292269471801713,
+      "beforeCompleteCase": {
+        "included": 1103,
+        "excluded": 1,
+        "candidateMean": 19.309760196617493
+      },
+      "afterCompleteCase": {
+        "included": 1103,
+        "excluded": 1,
+        "candidateMean": 19.309760196617493
+      }
+    },
+    "Luukki": {
+      "before": {
+        "complete": {
+          "buildings": 47,
+          "apartments": 56
+        }
+      },
+      "after": {
+        "complete": {
+          "buildings": 47,
+          "apartments": 56
+        }
+      },
+      "changed": {},
+      "apartments": 56,
+      "buildings": 47,
+      "beforeCoverage": {
+        "grocery": {
+          "buildings": 47,
+          "apartments": 56
+        },
+        "pharmacy": {
+          "buildings": 47,
+          "apartments": 56
+        },
+        "library": {
+          "buildings": 47,
+          "apartments": 56
+        },
+        "bus": {
+          "buildings": 47,
+          "apartments": 56
+        },
+        "rail": {
+          "buildings": 47,
+          "apartments": 56
+        }
+      },
+      "afterCoverage": {
+        "grocery": {
+          "buildings": 47,
+          "apartments": 56
+        },
+        "pharmacy": {
+          "buildings": 47,
+          "apartments": 56
+        },
+        "library": {
+          "buildings": 47,
+          "apartments": 56
+        },
+        "bus": {
+          "buildings": 47,
+          "apartments": 56
+        },
+        "rail": {
+          "buildings": 47,
+          "apartments": 56
+        }
+      },
+      "meanBefore": 10.13782736196132,
+      "meanAfter": 10.13782736196132,
+      "beforeCompleteCase": {
+        "included": 56,
+        "excluded": 0,
+        "candidateMean": 10.13782736196132
+      },
+      "afterCompleteCase": {
+        "included": 56,
+        "excluded": 0,
+        "candidateMean": 10.13782736196132
+      }
+    },
+    "Vanttila": {
+      "before": {
+        "complete": {
+          "buildings": 422,
+          "apartments": 958
+        }
+      },
+      "after": {
+        "complete": {
+          "buildings": 422,
+          "apartments": 958
+        }
+      },
+      "changed": {},
+      "apartments": 958,
+      "buildings": 422,
+      "beforeCoverage": {
+        "grocery": {
+          "buildings": 422,
+          "apartments": 958
+        },
+        "pharmacy": {
+          "buildings": 422,
+          "apartments": 958
+        },
+        "library": {
+          "buildings": 422,
+          "apartments": 958
+        },
+        "bus": {
+          "buildings": 422,
+          "apartments": 958
+        },
+        "rail": {
+          "buildings": 422,
+          "apartments": 958
+        }
+      },
+      "afterCoverage": {
+        "grocery": {
+          "buildings": 422,
+          "apartments": 958
+        },
+        "pharmacy": {
+          "buildings": 422,
+          "apartments": 958
+        },
+        "library": {
+          "buildings": 422,
+          "apartments": 958
+        },
+        "bus": {
+          "buildings": 422,
+          "apartments": 958
+        },
+        "rail": {
+          "buildings": 422,
+          "apartments": 958
+        }
+      },
+      "meanBefore": 19.599766333467343,
+      "meanAfter": 19.599766333467343,
+      "beforeCompleteCase": {
+        "included": 958,
+        "excluded": 0,
+        "candidateMean": 19.599766333467343
+      },
+      "afterCompleteCase": {
+        "included": 958,
+        "excluded": 0,
+        "candidateMean": 19.599766333467343
+      }
+    },
+    "Högnäs": {
+      "before": {
+        "complete": {
+          "buildings": 87,
+          "apartments": 94
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 1,
+          "apartments": 1
+        }
+      },
+      "after": {
+        "complete": {
+          "buildings": 87,
+          "apartments": 94
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 1,
+          "apartments": 1
+        }
+      },
+      "changed": {},
+      "apartments": 95,
+      "buildings": 88,
+      "beforeCoverage": {
+        "grocery": {
+          "buildings": 87,
+          "apartments": 94
+        },
+        "pharmacy": {
+          "buildings": 87,
+          "apartments": 94
+        },
+        "library": {
+          "buildings": 87,
+          "apartments": 94
+        },
+        "bus": {
+          "buildings": 87,
+          "apartments": 94
+        },
+        "rail": {
+          "buildings": 87,
+          "apartments": 94
+        }
+      },
+      "afterCoverage": {
+        "grocery": {
+          "buildings": 87,
+          "apartments": 94
+        },
+        "pharmacy": {
+          "buildings": 87,
+          "apartments": 94
+        },
+        "library": {
+          "buildings": 87,
+          "apartments": 94
+        },
+        "bus": {
+          "buildings": 87,
+          "apartments": 94
+        },
+        "rail": {
+          "buildings": 87,
+          "apartments": 94
+        }
+      },
+      "meanBefore": 16.0192444286095,
+      "meanAfter": 16.0192444286095,
+      "beforeCompleteCase": {
+        "included": 94,
+        "excluded": 1,
+        "candidateMean": 16.189661922530878
+      },
+      "afterCompleteCase": {
+        "included": 94,
+        "excluded": 1,
+        "candidateMean": 16.189661922530878
+      }
+    },
+    "Soukka": {
+      "before": {
+        "complete": {
+          "buildings": 670,
+          "apartments": 4217
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 11,
+          "apartments": 92
+        },
+        "unresolved_origin": {
+          "buildings": 2,
+          "apartments": 2
+        }
+      },
+      "after": {
+        "complete": {
+          "buildings": 671,
+          "apartments": 4298
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 10,
+          "apartments": 11
+        },
+        "unresolved_origin": {
+          "buildings": 2,
+          "apartments": 2
+        }
+      },
+      "changed": {
+        "no_routes_resolved_origin__to__complete": {
+          "buildings": 1,
+          "apartments": 81
+        },
+        "complete__to__complete": {
+          "buildings": 2,
+          "apartments": 33
+        }
+      },
+      "apartments": 4311,
+      "buildings": 683,
+      "beforeCoverage": {
+        "grocery": {
+          "buildings": 670,
+          "apartments": 4217
+        },
+        "pharmacy": {
+          "buildings": 670,
+          "apartments": 4217
+        },
+        "library": {
+          "buildings": 670,
+          "apartments": 4217
+        },
+        "bus": {
+          "buildings": 670,
+          "apartments": 4217
+        },
+        "rail": {
+          "buildings": 670,
+          "apartments": 4217
+        }
+      },
+      "afterCoverage": {
+        "grocery": {
+          "buildings": 671,
+          "apartments": 4298
+        },
+        "pharmacy": {
+          "buildings": 671,
+          "apartments": 4298
+        },
+        "library": {
+          "buildings": 671,
+          "apartments": 4298
+        },
+        "bus": {
+          "buildings": 671,
+          "apartments": 4298
+        },
+        "rail": {
+          "buildings": 671,
+          "apartments": 4298
+        }
+      },
+      "meanBefore": 38.37073688889428,
+      "meanAfter": 39.20506432982841,
+      "beforeCompleteCase": {
+        "included": 4217,
+        "excluded": 94,
+        "candidateMean": 39.22604854826256
+      },
+      "afterCompleteCase": {
+        "included": 4298,
+        "excluded": 13,
+        "candidateMean": 39.32364642296191
+      }
+    },
+    "Matinkylä": {
+      "before": {
+        "complete": {
+          "buildings": 1428,
+          "apartments": 12008
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 25,
+          "apartments": 304
+        },
+        "unresolved_origin": {
+          "buildings": 2,
+          "apartments": 2
+        }
+      },
+      "after": {
+        "complete": {
+          "buildings": 1448,
+          "apartments": 12216
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 5,
+          "apartments": 96
+        },
+        "unresolved_origin": {
+          "buildings": 2,
+          "apartments": 2
+        }
+      },
+      "changed": {
+        "no_routes_resolved_origin__to__complete": {
+          "buildings": 20,
+          "apartments": 208
+        },
+        "complete__to__complete": {
+          "buildings": 1,
+          "apartments": 24
+        }
+      },
+      "apartments": 12314,
+      "buildings": 1455,
+      "beforeCoverage": {
+        "grocery": {
+          "buildings": 1428,
+          "apartments": 12008
+        },
+        "pharmacy": {
+          "buildings": 1428,
+          "apartments": 12008
+        },
+        "library": {
+          "buildings": 1428,
+          "apartments": 12008
+        },
+        "bus": {
+          "buildings": 1428,
+          "apartments": 12008
+        },
+        "rail": {
+          "buildings": 1428,
+          "apartments": 12008
+        }
+      },
+      "afterCoverage": {
+        "grocery": {
+          "buildings": 1448,
+          "apartments": 12216
+        },
+        "pharmacy": {
+          "buildings": 1448,
+          "apartments": 12216
+        },
+        "library": {
+          "buildings": 1448,
+          "apartments": 12216
+        },
+        "bus": {
+          "buildings": 1448,
+          "apartments": 12216
+        },
+        "rail": {
+          "buildings": 1448,
+          "apartments": 12216
+        }
+      },
+      "meanBefore": 48.12214502889035,
+      "meanAfter": 48.68606463225523,
+      "beforeCompleteCase": {
+        "included": 12008,
+        "excluded": 306,
+        "candidateMean": 49.34844219568252
+      },
+      "afterCompleteCase": {
+        "included": 12216,
+        "excluded": 98,
+        "candidateMean": 49.07663718742558
+      }
+    },
+    "Espoonlahti": {
+      "before": {
+        "complete": {
+          "buildings": 850,
+          "apartments": 9081
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 86,
+          "apartments": 1027
+        }
+      },
+      "after": {
+        "complete": {
+          "buildings": 932,
+          "apartments": 10072
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 4,
+          "apartments": 36
+        }
+      },
+      "changed": {
+        "no_routes_resolved_origin__to__complete": {
+          "buildings": 82,
+          "apartments": 991
+        },
+        "complete__to__complete": {
+          "buildings": 11,
+          "apartments": 28
+        }
+      },
+      "apartments": 10108,
+      "buildings": 936,
+      "beforeCoverage": {
+        "grocery": {
+          "buildings": 850,
+          "apartments": 9081
+        },
+        "pharmacy": {
+          "buildings": 850,
+          "apartments": 9081
+        },
+        "library": {
+          "buildings": 850,
+          "apartments": 9081
+        },
+        "bus": {
+          "buildings": 850,
+          "apartments": 9081
+        },
+        "rail": {
+          "buildings": 850,
+          "apartments": 9081
+        }
+      },
+      "afterCoverage": {
+        "grocery": {
+          "buildings": 932,
+          "apartments": 10072
+        },
+        "pharmacy": {
+          "buildings": 932,
+          "apartments": 10072
+        },
+        "library": {
+          "buildings": 932,
+          "apartments": 10072
+        },
+        "bus": {
+          "buildings": 932,
+          "apartments": 10072
+        },
+        "rail": {
+          "buildings": 932,
+          "apartments": 10072
+        }
+      },
+      "meanBefore": 40.81572198720794,
+      "meanAfter": 44.38775603693738,
+      "beforeCompleteCase": {
+        "included": 9081,
+        "excluded": 1027,
+        "candidateMean": 45.43170552215591
+      },
+      "afterCompleteCase": {
+        "included": 10072,
+        "excluded": 36,
+        "candidateMean": 44.546409652637315
+      }
+    },
+    "Laajalahti": {
+      "before": {
+        "complete": {
+          "buildings": 636,
+          "apartments": 1451
+        }
+      },
+      "after": {
+        "complete": {
+          "buildings": 636,
+          "apartments": 1451
+        }
+      },
+      "changed": {},
+      "apartments": 1451,
+      "buildings": 636,
+      "beforeCoverage": {
+        "grocery": {
+          "buildings": 636,
+          "apartments": 1451
+        },
+        "pharmacy": {
+          "buildings": 636,
+          "apartments": 1451
+        },
+        "library": {
+          "buildings": 636,
+          "apartments": 1451
+        },
+        "bus": {
+          "buildings": 636,
+          "apartments": 1451
+        },
+        "rail": {
+          "buildings": 636,
+          "apartments": 1451
+        }
+      },
+      "afterCoverage": {
+        "grocery": {
+          "buildings": 636,
+          "apartments": 1451
+        },
+        "pharmacy": {
+          "buildings": 636,
+          "apartments": 1451
+        },
+        "library": {
+          "buildings": 636,
+          "apartments": 1451
+        },
+        "bus": {
+          "buildings": 636,
+          "apartments": 1451
+        },
+        "rail": {
+          "buildings": 636,
+          "apartments": 1451
+        }
+      },
+      "meanBefore": 42.609436416332535,
+      "meanAfter": 42.609436416332535,
+      "beforeCompleteCase": {
+        "included": 1451,
+        "excluded": 0,
+        "candidateMean": 42.609436416332535
+      },
+      "afterCompleteCase": {
+        "included": 1451,
+        "excluded": 0,
+        "candidateMean": 42.609436416332535
+      }
+    },
+    "Röylä": {
+      "before": {
+        "complete": {
+          "buildings": 129,
+          "apartments": 140
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 1,
+          "apartments": 1
+        }
+      },
+      "after": {
+        "complete": {
+          "buildings": 129,
+          "apartments": 140
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 1,
+          "apartments": 1
+        }
+      },
+      "changed": {},
+      "apartments": 141,
+      "buildings": 130,
+      "beforeCoverage": {
+        "grocery": {
+          "buildings": 129,
+          "apartments": 140
+        },
+        "pharmacy": {
+          "buildings": 129,
+          "apartments": 140
+        },
+        "library": {
+          "buildings": 129,
+          "apartments": 140
+        },
+        "bus": {
+          "buildings": 129,
+          "apartments": 140
+        },
+        "rail": {
+          "buildings": 129,
+          "apartments": 140
+        }
+      },
+      "afterCoverage": {
+        "grocery": {
+          "buildings": 129,
+          "apartments": 140
+        },
+        "pharmacy": {
+          "buildings": 129,
+          "apartments": 140
+        },
+        "library": {
+          "buildings": 129,
+          "apartments": 140
+        },
+        "bus": {
+          "buildings": 129,
+          "apartments": 140
+        },
+        "rail": {
+          "buildings": 129,
+          "apartments": 140
+        }
+      },
+      "meanBefore": 9.071931955497314,
+      "meanAfter": 9.071931955497314,
+      "beforeCompleteCase": {
+        "included": 140,
+        "excluded": 1,
+        "candidateMean": 9.136731469465152
+      },
+      "afterCompleteCase": {
+        "included": 140,
+        "excluded": 1,
+        "candidateMean": 9.136731469465152
+      }
+    },
+    "Kunnarla": {
+      "before": {
+        "complete": {
+          "buildings": 97,
+          "apartments": 100
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 2,
+          "apartments": 2
+        }
+      },
+      "after": {
+        "complete": {
+          "buildings": 97,
+          "apartments": 100
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 2,
+          "apartments": 2
+        }
+      },
+      "changed": {},
+      "apartments": 102,
+      "buildings": 99,
+      "beforeCoverage": {
+        "grocery": {
+          "buildings": 97,
+          "apartments": 100
+        },
+        "pharmacy": {
+          "buildings": 97,
+          "apartments": 100
+        },
+        "library": {
+          "buildings": 97,
+          "apartments": 100
+        },
+        "bus": {
+          "buildings": 97,
+          "apartments": 100
+        },
+        "rail": {
+          "buildings": 97,
+          "apartments": 100
+        }
+      },
+      "afterCoverage": {
+        "grocery": {
+          "buildings": 97,
+          "apartments": 100
+        },
+        "pharmacy": {
+          "buildings": 97,
+          "apartments": 100
+        },
+        "library": {
+          "buildings": 97,
+          "apartments": 100
+        },
+        "bus": {
+          "buildings": 97,
+          "apartments": 100
+        },
+        "rail": {
+          "buildings": 97,
+          "apartments": 100
+        }
+      },
+      "meanBefore": 7.481991460929719,
+      "meanAfter": 7.481991460929719,
+      "beforeCompleteCase": {
+        "included": 100,
+        "excluded": 2,
+        "candidateMean": 7.631631290148314
+      },
+      "afterCompleteCase": {
+        "included": 100,
+        "excluded": 2,
+        "candidateMean": 7.631631290148314
+      }
+    },
+    "Nuuksio": {
+      "before": {
+        "complete": {
+          "buildings": 51,
+          "apartments": 53
+        }
+      },
+      "after": {
+        "complete": {
+          "buildings": 51,
+          "apartments": 53
+        }
+      },
+      "changed": {},
+      "apartments": 53,
+      "buildings": 51,
+      "beforeCoverage": {
+        "grocery": {
+          "buildings": 51,
+          "apartments": 53
+        },
+        "pharmacy": {
+          "buildings": 51,
+          "apartments": 53
+        },
+        "library": {
+          "buildings": 51,
+          "apartments": 53
+        },
+        "bus": {
+          "buildings": 51,
+          "apartments": 53
+        },
+        "rail": {
+          "buildings": 51,
+          "apartments": 53
+        }
+      },
+      "afterCoverage": {
+        "grocery": {
+          "buildings": 51,
+          "apartments": 53
+        },
+        "pharmacy": {
+          "buildings": 51,
+          "apartments": 53
+        },
+        "library": {
+          "buildings": 51,
+          "apartments": 53
+        },
+        "bus": {
+          "buildings": 51,
+          "apartments": 53
+        },
+        "rail": {
+          "buildings": 51,
+          "apartments": 53
+        }
+      },
+      "meanBefore": 8.729024428357112,
+      "meanAfter": 8.729024428357112,
+      "beforeCompleteCase": {
+        "included": 53,
+        "excluded": 0,
+        "candidateMean": 8.729024428357112
+      },
+      "afterCompleteCase": {
+        "included": 53,
+        "excluded": 0,
+        "candidateMean": 8.729024428357112
+      }
+    },
+    "Bodom": {
+      "before": {
+        "complete": {
+          "buildings": 104,
+          "apartments": 108
+        }
+      },
+      "after": {
+        "complete": {
+          "buildings": 104,
+          "apartments": 108
+        }
+      },
+      "changed": {},
+      "apartments": 108,
+      "buildings": 104,
+      "beforeCoverage": {
+        "grocery": {
+          "buildings": 104,
+          "apartments": 108
+        },
+        "pharmacy": {
+          "buildings": 104,
+          "apartments": 108
+        },
+        "library": {
+          "buildings": 104,
+          "apartments": 108
+        },
+        "bus": {
+          "buildings": 104,
+          "apartments": 108
+        },
+        "rail": {
+          "buildings": 104,
+          "apartments": 108
+        }
+      },
+      "afterCoverage": {
+        "grocery": {
+          "buildings": 104,
+          "apartments": 108
+        },
+        "pharmacy": {
+          "buildings": 104,
+          "apartments": 108
+        },
+        "library": {
+          "buildings": 104,
+          "apartments": 108
+        },
+        "bus": {
+          "buildings": 104,
+          "apartments": 108
+        },
+        "rail": {
+          "buildings": 104,
+          "apartments": 108
+        }
+      },
+      "meanBefore": 9.898828652004681,
+      "meanAfter": 9.898828652004681,
+      "beforeCompleteCase": {
+        "included": 108,
+        "excluded": 0,
+        "candidateMean": 9.898828652004681
+      },
+      "afterCompleteCase": {
+        "included": 108,
+        "excluded": 0,
+        "candidateMean": 9.898828652004681
+      }
+    },
+    "Karakallio": {
+      "before": {
+        "complete": {
+          "buildings": 322,
+          "apartments": 3285
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 1,
+          "apartments": 38
+        }
+      },
+      "after": {
+        "complete": {
+          "buildings": 322,
+          "apartments": 3285
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 1,
+          "apartments": 38
+        }
+      },
+      "changed": {},
+      "apartments": 3323,
+      "buildings": 323,
+      "beforeCoverage": {
+        "grocery": {
+          "buildings": 322,
+          "apartments": 3285
+        },
+        "pharmacy": {
+          "buildings": 322,
+          "apartments": 3285
+        },
+        "library": {
+          "buildings": 322,
+          "apartments": 3285
+        },
+        "bus": {
+          "buildings": 322,
+          "apartments": 3285
+        },
+        "rail": {
+          "buildings": 322,
+          "apartments": 3285
+        }
+      },
+      "afterCoverage": {
+        "grocery": {
+          "buildings": 322,
+          "apartments": 3285
+        },
+        "pharmacy": {
+          "buildings": 322,
+          "apartments": 3285
+        },
+        "library": {
+          "buildings": 322,
+          "apartments": 3285
+        },
+        "bus": {
+          "buildings": 322,
+          "apartments": 3285
+        },
+        "rail": {
+          "buildings": 322,
+          "apartments": 3285
+        }
+      },
+      "meanBefore": 37.94567847047869,
+      "meanAfter": 37.94567847047869,
+      "beforeCompleteCase": {
+        "included": 3285,
+        "excluded": 38,
+        "candidateMean": 38.38462391397282
+      },
+      "afterCompleteCase": {
+        "included": 3285,
+        "excluded": 38,
+        "candidateMean": 38.38462391397282
+      }
+    },
+    "Lakisto": {
+      "before": {
+        "complete": {
+          "buildings": 31,
+          "apartments": 215
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 8,
+          "apartments": 8
+        },
+        "partial": {
+          "buildings": 1,
+          "apartments": 1
+        }
+      },
+      "after": {
+        "complete": {
+          "buildings": 31,
+          "apartments": 215
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 8,
+          "apartments": 8
+        },
+        "partial": {
+          "buildings": 1,
+          "apartments": 1
+        }
+      },
+      "changed": {},
+      "apartments": 224,
+      "buildings": 40,
+      "beforeCoverage": {
+        "grocery": {
+          "buildings": 31,
+          "apartments": 215
+        },
+        "pharmacy": {
+          "buildings": 31,
+          "apartments": 215
+        },
+        "library": {
+          "buildings": 31,
+          "apartments": 215
+        },
+        "bus": {
+          "buildings": 32,
+          "apartments": 216
+        },
+        "rail": {
+          "buildings": 31,
+          "apartments": 215
+        }
+      },
+      "afterCoverage": {
+        "grocery": {
+          "buildings": 31,
+          "apartments": 215
+        },
+        "pharmacy": {
+          "buildings": 31,
+          "apartments": 215
+        },
+        "library": {
+          "buildings": 31,
+          "apartments": 215
+        },
+        "bus": {
+          "buildings": 32,
+          "apartments": 216
+        },
+        "rail": {
+          "buildings": 31,
+          "apartments": 215
+        }
+      },
+      "meanBefore": 11.553088762493545,
+      "meanAfter": 11.553088762493545,
+      "beforeCompleteCase": {
+        "included": 215,
+        "excluded": 9,
+        "candidateMean": 11.977442060863291
+      },
+      "afterCompleteCase": {
+        "included": 215,
+        "excluded": 9,
+        "candidateMean": 11.977442060863291
+      }
+    },
+    "Vanha-Nuuksio": {
+      "before": {
+        "complete": {
+          "buildings": 81,
+          "apartments": 81
+        }
+      },
+      "after": {
+        "complete": {
+          "buildings": 81,
+          "apartments": 81
+        }
+      },
+      "changed": {},
+      "apartments": 81,
+      "buildings": 81,
+      "beforeCoverage": {
+        "grocery": {
+          "buildings": 81,
+          "apartments": 81
+        },
+        "pharmacy": {
+          "buildings": 81,
+          "apartments": 81
+        },
+        "library": {
+          "buildings": 81,
+          "apartments": 81
+        },
+        "bus": {
+          "buildings": 81,
+          "apartments": 81
+        },
+        "rail": {
+          "buildings": 81,
+          "apartments": 81
+        }
+      },
+      "afterCoverage": {
+        "grocery": {
+          "buildings": 81,
+          "apartments": 81
+        },
+        "pharmacy": {
+          "buildings": 81,
+          "apartments": 81
+        },
+        "library": {
+          "buildings": 81,
+          "apartments": 81
+        },
+        "bus": {
+          "buildings": 81,
+          "apartments": 81
+        },
+        "rail": {
+          "buildings": 81,
+          "apartments": 81
+        }
+      },
+      "meanBefore": 11.188053153845146,
+      "meanAfter": 11.188053153845146,
+      "beforeCompleteCase": {
+        "included": 81,
+        "excluded": 0,
+        "candidateMean": 11.188053153845146
+      },
+      "afterCompleteCase": {
+        "included": 81,
+        "excluded": 0,
+        "candidateMean": 11.188053153845146
+      }
+    },
+    "Nupuri": {
+      "before": {
+        "complete": {
+          "buildings": 271,
+          "apartments": 412
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 12,
+          "apartments": 13
+        },
+        "partial": {
+          "buildings": 10,
+          "apartments": 11
+        }
+      },
+      "after": {
+        "complete": {
+          "buildings": 271,
+          "apartments": 412
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 12,
+          "apartments": 13
+        },
+        "partial": {
+          "buildings": 10,
+          "apartments": 11
+        }
+      },
+      "changed": {},
+      "apartments": 436,
+      "buildings": 293,
+      "beforeCoverage": {
+        "grocery": {
+          "buildings": 271,
+          "apartments": 412
+        },
+        "pharmacy": {
+          "buildings": 271,
+          "apartments": 412
+        },
+        "library": {
+          "buildings": 271,
+          "apartments": 412
+        },
+        "bus": {
+          "buildings": 281,
+          "apartments": 423
+        },
+        "rail": {
+          "buildings": 271,
+          "apartments": 412
+        }
+      },
+      "afterCoverage": {
+        "grocery": {
+          "buildings": 271,
+          "apartments": 412
+        },
+        "pharmacy": {
+          "buildings": 271,
+          "apartments": 412
+        },
+        "library": {
+          "buildings": 271,
+          "apartments": 412
+        },
+        "bus": {
+          "buildings": 281,
+          "apartments": 423
+        },
+        "rail": {
+          "buildings": 271,
+          "apartments": 412
+        }
+      },
+      "meanBefore": 7.119301610096368,
+      "meanAfter": 7.119301610096368,
+      "beforeCompleteCase": {
+        "included": 412,
+        "excluded": 24,
+        "candidateMean": 7.176490395672079
+      },
+      "afterCompleteCase": {
+        "included": 412,
+        "excluded": 24,
+        "candidateMean": 7.176490395672079
+      }
+    },
+    "Velskola": {
+      "before": {
+        "complete": {
+          "buildings": 21,
+          "apartments": 23
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 4,
+          "apartments": 4
+        }
+      },
+      "after": {
+        "complete": {
+          "buildings": 21,
+          "apartments": 23
+        },
+        "no_routes_resolved_origin": {
+          "buildings": 4,
+          "apartments": 4
+        }
+      },
+      "changed": {},
+      "apartments": 27,
+      "buildings": 25,
+      "beforeCoverage": {
+        "grocery": {
+          "buildings": 21,
+          "apartments": 23
+        },
+        "pharmacy": {
+          "buildings": 21,
+          "apartments": 23
+        },
+        "library": {
+          "buildings": 21,
+          "apartments": 23
+        },
+        "bus": {
+          "buildings": 21,
+          "apartments": 23
+        },
+        "rail": {
+          "buildings": 21,
+          "apartments": 23
+        }
+      },
+      "afterCoverage": {
+        "grocery": {
+          "buildings": 21,
+          "apartments": 23
+        },
+        "pharmacy": {
+          "buildings": 21,
+          "apartments": 23
+        },
+        "library": {
+          "buildings": 21,
+          "apartments": 23
+        },
+        "bus": {
+          "buildings": 21,
+          "apartments": 23
+        },
+        "rail": {
+          "buildings": 21,
+          "apartments": 23
+        }
+      },
+      "meanBefore": 2.4247432195414724,
+      "meanAfter": 2.4247432195414724,
+      "beforeCompleteCase": {
+        "included": 23,
+        "excluded": 4,
+        "candidateMean": 2.846437692505207
+      },
+      "afterCompleteCase": {
+        "included": 23,
+        "excluded": 4,
+        "candidateMean": 2.846437692505207
+      }
+    }
+  },
+  "investigated": {
+    "buildings": 638,
+    "apartments": 3968
+  },
+  "byDistrictAndReason": {
+    "12": {
+      "district": "Tapiola",
+      "reasons": {
+        "separate_weak_components": {
+          "buildings": 14,
+          "apartments": 503
+        }
+      }
+    },
+    "14": {
+      "district": "Haukilahti",
+      "reasons": {
+        "separate_weak_components": {
+          "buildings": 5,
+          "apartments": 42
+        }
+      }
+    },
+    "15": {
+      "district": "Niittykumpu",
+      "reasons": {
+        "separate_weak_components": {
+          "buildings": 12,
+          "apartments": 376
+        }
+      }
+    },
+    "16": {
+      "district": "Pohjois-Tapiola",
+      "reasons": {
+        "separate_weak_components": {
+          "buildings": 4,
+          "apartments": 4
+        }
+      }
+    },
+    "20": {
+      "district": "Kuurinniitty",
+      "reasons": {
+        "separate_weak_components": {
+          "buildings": 6,
+          "apartments": 7
+        }
+      }
+    },
+    "21": {
+      "district": "Henttaa",
+      "reasons": {
+        "separate_weak_components": {
+          "buildings": 4,
+          "apartments": 55
+        }
+      }
+    },
+    "22": {
+      "district": "Olari",
+      "reasons": {
+        "separate_weak_components": {
+          "buildings": 36,
+          "apartments": 146
+        }
+      }
+    },
+    "23": {
+      "district": "Matinkylä",
+      "reasons": {
+        "separate_weak_components": {
+          "buildings": 25,
+          "apartments": 304
+        },
+        "origin_attachment_failed": {
+          "buildings": 2,
+          "apartments": 2
+        }
+      }
+    },
+    "26": {
+      "district": "Mankkaa",
+      "reasons": {
+        "separate_weak_components": {
+          "buildings": 22,
+          "apartments": 53
+        }
+      }
+    },
+    "30": {
+      "district": "Nöykkiö",
+      "reasons": {
+        "separate_weak_components": {
+          "buildings": 15,
+          "apartments": 47
+        }
+      }
+    },
+    "31": {
+      "district": "Kaitaa",
+      "reasons": {
+        "separate_weak_components": {
+          "buildings": 14,
+          "apartments": 164
+        }
+      }
+    },
+    "32": {
+      "district": "Suvisaaristo",
+      "reasons": {
+        "separate_weak_components": {
+          "buildings": 20,
+          "apartments": 20
+        },
+        "origin_attachment_failed": {
+          "buildings": 2,
+          "apartments": 2
+        }
+      }
+    },
+    "33": {
+      "district": "Soukka",
+      "reasons": {
+        "separate_weak_components": {
+          "buildings": 11,
+          "apartments": 92
+        },
+        "origin_attachment_failed": {
+          "buildings": 2,
+          "apartments": 2
+        }
+      }
+    },
+    "34": {
+      "district": "Espoonlahti",
+      "reasons": {
+        "separate_weak_components": {
+          "buildings": 86,
+          "apartments": 1027
+        }
+      }
+    },
+    "40": {
+      "district": "Espoon keskus",
+      "reasons": {
+        "separate_weak_components": {
+          "buildings": 18,
+          "apartments": 142
+        }
+      }
+    },
+    "41": {
+      "district": "Kaupunginkallio",
+      "reasons": {
+        "separate_weak_components": {
+          "buildings": 76,
+          "apartments": 99
+        }
+      }
+    },
+    "42": {
+      "district": "Saunalahti",
+      "reasons": {
+        "separate_weak_components": {
+          "buildings": 17,
+          "apartments": 182
+        }
+      }
+    },
+    "44": {
+      "district": "Kauklahti",
+      "reasons": {
+        "separate_weak_components": {
+          "buildings": 2,
+          "apartments": 3
+        }
+      }
+    },
+    "45": {
+      "district": "Kurttila",
+      "reasons": {
+        "separate_weak_components": {
+          "buildings": 2,
+          "apartments": 2
+        }
+      }
+    },
+    "46": {
+      "district": "Latokaski",
+      "reasons": {
+        "separate_weak_components": {
+          "buildings": 7,
+          "apartments": 11
+        }
+      }
+    },
+    "47": {
+      "district": "Muurala",
+      "reasons": {
+        "separate_weak_components": {
+          "buildings": 18,
+          "apartments": 63
+        }
+      }
+    },
+    "50": {
+      "district": "Lintuvaara",
+      "reasons": {
+        "separate_weak_components": {
+          "buildings": 9,
+          "apartments": 41
+        }
+      }
+    },
+    "51": {
+      "district": "Leppävaara",
+      "reasons": {
+        "separate_weak_components": {
+          "buildings": 2,
+          "apartments": 30
+        }
+      }
+    },
+    "54": {
+      "district": "Kilo",
+      "reasons": {
+        "separate_weak_components": {
+          "buildings": 19,
+          "apartments": 129
+        }
+      }
+    },
+    "55": {
+      "district": "Sepänkylä",
+      "reasons": {
+        "separate_weak_components": {
+          "buildings": 2,
+          "apartments": 26
+        }
+      }
+    },
+    "57": {
+      "district": "Karakallio",
+      "reasons": {
+        "separate_weak_components": {
+          "buildings": 1,
+          "apartments": 38
+        }
+      }
+    },
+    "60": {
+      "district": "Laaksolahti",
+      "reasons": {
+        "separate_weak_components": {
+          "buildings": 47,
+          "apartments": 61
+        }
+      }
+    },
+    "62": {
+      "district": "Lippajärvi",
+      "reasons": {
+        "separate_weak_components": {
+          "buildings": 15,
+          "apartments": 40
+        }
+      }
+    },
+    "63": {
+      "district": "Järvenperä",
+      "reasons": {
+        "separate_weak_components": {
+          "buildings": 5,
+          "apartments": 28
+        }
+      }
+    },
+    "64": {
+      "district": "Karvasmäki",
+      "reasons": {
+        "separate_weak_components": {
+          "buildings": 1,
+          "apartments": 1
+        }
+      }
+    },
+    "65": {
+      "district": "Högnäs",
+      "reasons": {
+        "separate_weak_components": {
+          "buildings": 1,
+          "apartments": 1
+        }
+      }
+    },
+    "70": {
+      "district": "Espoonkartano",
+      "reasons": {
+        "separate_weak_components": {
+          "buildings": 20,
+          "apartments": 27
+        }
+      }
+    },
+    "71": {
+      "district": "Gumböle",
+      "reasons": {
+        "separate_weak_components": {
+          "buildings": 14,
+          "apartments": 43
+        }
+      }
+    },
+    "72": {
+      "district": "Karhusuo",
+      "reasons": {
+        "separate_weak_components": {
+          "buildings": 2,
+          "apartments": 2
+        }
+      }
+    },
+    "73": {
+      "district": "Kunnarla",
+      "reasons": {
+        "separate_weak_components": {
+          "buildings": 2,
+          "apartments": 2
+        }
+      }
+    },
+    "74": {
+      "district": "Nupuri",
+      "reasons": {
+        "separate_weak_components": {
+          "buildings": 22,
+          "apartments": 24
+        }
+      }
+    },
+    "75": {
+      "district": "Kolmperä",
+      "reasons": {
+        "separate_weak_components": {
+          "buildings": 3,
+          "apartments": 3
+        }
+      }
+    },
+    "76": {
+      "district": "Siikajärvi",
+      "reasons": {
+        "separate_weak_components": {
+          "buildings": 1,
+          "apartments": 1
+        }
+      }
+    },
+    "80": {
+      "district": "Vanhakartano",
+      "reasons": {
+        "separate_weak_components": {
+          "buildings": 1,
+          "apartments": 1
+        }
+      }
+    },
+    "81": {
+      "district": "Niipperi",
+      "reasons": {
+        "separate_weak_components": {
+          "buildings": 22,
+          "apartments": 93
+        }
+      }
+    },
+    "82": {
+      "district": "Perusmäki",
+      "reasons": {
+        "separate_weak_components": {
+          "buildings": 9,
+          "apartments": 9
+        }
+      }
+    },
+    "84": {
+      "district": "Röylä",
+      "reasons": {
+        "separate_weak_components": {
+          "buildings": 1,
+          "apartments": 1
+        }
+      }
+    },
+    "85": {
+      "district": "Kalajärvi",
+      "reasons": {
+        "separate_weak_components": {
+          "buildings": 1,
+          "apartments": 1
+        }
+      }
+    },
+    "87": {
+      "district": "Lahnus",
+      "reasons": {
+        "separate_weak_components": {
+          "buildings": 5,
+          "apartments": 5
+        }
+      }
+    },
+    "88": {
+      "district": "Velskola",
+      "reasons": {
+        "separate_weak_components": {
+          "buildings": 4,
+          "apartments": 4
+        }
+      }
+    },
+    "89": {
+      "district": "Lakisto",
+      "reasons": {
+        "separate_weak_components": {
+          "buildings": 9,
+          "apartments": 9
+        }
+      }
+    }
+  }
+}

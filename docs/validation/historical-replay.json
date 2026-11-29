@@ -1,0 +1,1214 @@
+{
+  "schema": "espoo-historical-district-replay/v1",
+  "code": {
+    "baseCommit": "e794733902901c4146bf10ba6d8066b5644ced12",
+    "dirtyRelevantFiles": [],
+    "sha256": {
+      "public/atlas/city-routing.js": "a01797328251e1881b08a75d735e321e468cffb45cacb0109dfdc4dbe4b3613e",
+      "public/atlas/i18n.js": "f182e04d7ef9802da07063753ad7ae50d396add4c1a92d143f4ac63741340be0",
+      "public/atlas/model.js": "acaad1cf6c03853ee17600ca493fbdfe643dd362640c07ef09b2cf22819ef4fc",
+      "public/atlas/service-catalogue.js": "bbf54b83e083587be9044fba5d09b8fb66273a4010a6ce9e636feff5c9ff7557",
+      "public/atlas/service-score.js": "a5da89b330c2fd804c272f4a7b15ddc0ae9bdb312a56937f544c835e7c669b01",
+      "public/atlas/spatial.js": "6da5a16020fbdc0591e4be9d1b197ef8bc468fbf078e90ac2d3213d4c89264e3",
+      "public/atlas/workplace-worker.js": "a8ff146d624bcde78ee47325fcb5fe696835865b7c125ce742801daec421b17d",
+      "public/atlas/workplaces.js": "5c8e793464d190ae8791e875d23672672e0a8359c3942df1592f91c433484914",
+      "public/vendor/etmerc.js": "c2c05212d8aed05a2fa8021066a80fa445468223c6cd612e26c358ea2cb29609",
+      "public/walks/access-score.js": "70f58576906941d094679c350f52e3649f13e7159056db1436f9f958f8e27673",
+      "public/walks/benchmark-replay.js": "27ef2682e6ea06de4783f75bdf3c9c1dc3a93d28e36da4bec1837b45174afa61",
+      "public/walks/boarding-evidence-data.js": "fe36562aca07c841b36a298c7ad6597f52b1aba06e3a87ee9e4e0b96864216b1",
+      "public/walks/city-data.js": "68b857e9e8ca356d33dce66ddc5572a79557837fb9435b300b781561e41357ed",
+      "public/walks/controls.js": "3d2cf3ab8df9ec23fb6498deab0faa10c24be7475053eb9e880dbcc2fd696d47",
+      "public/walks/coverage-evidence.js": "25efdaf95eaaf315880d0e9065c26c95c9dc9baf77c2fd310e355b379f3a637f",
+      "public/walks/housing-integrity.js": "00688fe94c439ee72833f04fe5d0b4629337ea861ec128f819da653eb3b66426",
+      "public/walks/recreation-vertices.js": "88e9310ba5a18d6f3cbc46211f93ebb6442e1f211580f98258a6ffc789777879",
+      "public/walks/recreation.js": "6a17919454a9db7f8cf95e1f475da2d865ef3cc463f4692a6aa8a4d8c62fcb79",
+      "public/walks/shore-access-data.js": "a00ae705e1039ff6225f0ff995a9d03766ccbddc91e3404e6595ab13ee6c8164",
+      "scripts/audit-district-access.mjs": "f4753986e023a08d0f7ef82eaae6dd8ff7409d75d9b34f5d95c74c5634e83a4f",
+      "scripts/district-validation.mjs": "ec50819d7c6e6ec2ddf4071380bfe56b51b491c06130811d4e75465b0868eea0",
+      "scripts/joint-weights.mjs": "a5a004bec6a1588c34e1dbcc676463c9e734a941c49e1f5ac473d7ed5726cf43"
+    }
+  },
+  "node": "v24.15.0",
+  "model": "exponential_half_distance_v1",
+  "benchmark": {
+    "profileId": "espoo_everyday_v1",
+    "weights": {
+      "grocery": 5,
+      "pharmacy": 3,
+      "library": 1,
+      "bus": 2,
+      "rail": 1
+    },
+    "halfDistanceM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 500,
+      "rail": 500
+    }
+  },
+  "normalizedBenchmark": [
+    {
+      "categoryId": "grocery",
+      "normalizedWeight": 0.41666666666666663,
+      "halfDistanceM": 500
+    },
+    {
+      "categoryId": "pharmacy",
+      "normalizedWeight": 0.24999999999999994,
+      "halfDistanceM": 500
+    },
+    {
+      "categoryId": "library",
+      "normalizedWeight": 0.08333333333333333,
+      "halfDistanceM": 500
+    },
+    {
+      "categoryId": "bus",
+      "normalizedWeight": 0.16666666666666666,
+      "halfDistanceM": 500
+    },
+    {
+      "categoryId": "rail",
+      "normalizedWeight": 0.08333333333333333,
+      "halfDistanceM": 500
+    }
+  ],
+  "weighting": "registered apartments",
+  "metric": "conditional recorded-route lower-bound points",
+  "coverage": "uncertified_citywide_coverage_v1",
+  "cohort": {
+    "homes": 37576,
+    "apartments": 165085,
+    "comparisonApartments": 161930,
+    "comparisonDistricts": 39,
+    "minimumDistrictApartments": 500
+  },
+  "editions": {
+    "housing": "espoo-homes-008bafd6247233f5",
+    "graph": "espoo-walk-e2bae4e941a72bb0",
+    "services": "8a69ef31fdcd9fabcedb5138c8443e171c964dac2786e2fcaad8d8337ee0700a",
+    "shore": "espoo-shore-access-v1",
+    "districts": "8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2"
+  },
+  "scenarios": {
+    "weight_grocery_0.75": {
+      "raw": {
+        "grocery": 3.75,
+        "pharmacy": 3,
+        "library": 1,
+        "bus": 2,
+        "rail": 1
+      },
+      "active": [
+        {
+          "categoryId": "grocery",
+          "normalizedWeight": 0.3488372093023256,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "pharmacy",
+          "normalizedWeight": 0.27906976744186046,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "library",
+          "normalizedWeight": 0.09302325581395349,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "bus",
+          "normalizedWeight": 0.18604651162790697,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "rail",
+          "normalizedWeight": 0.09302325581395349,
+          "halfDistanceM": 500
+        }
+      ],
+      "shiftM": 0
+    },
+    "half_grocery_0.75": {
+      "raw": {
+        "grocery": 5,
+        "pharmacy": 3,
+        "library": 1,
+        "bus": 2,
+        "rail": 1
+      },
+      "active": [
+        {
+          "categoryId": "grocery",
+          "normalizedWeight": 0.41666666666666663,
+          "halfDistanceM": 375
+        },
+        {
+          "categoryId": "pharmacy",
+          "normalizedWeight": 0.24999999999999994,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "library",
+          "normalizedWeight": 0.08333333333333333,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "bus",
+          "normalizedWeight": 0.16666666666666666,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "rail",
+          "normalizedWeight": 0.08333333333333333,
+          "halfDistanceM": 500
+        }
+      ],
+      "shiftM": 0
+    },
+    "weight_grocery_1.25": {
+      "raw": {
+        "grocery": 6.25,
+        "pharmacy": 3,
+        "library": 1,
+        "bus": 2,
+        "rail": 1
+      },
+      "active": [
+        {
+          "categoryId": "grocery",
+          "normalizedWeight": 0.4716981132075471,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "pharmacy",
+          "normalizedWeight": 0.22641509433962262,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "library",
+          "normalizedWeight": 0.07547169811320754,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "bus",
+          "normalizedWeight": 0.1509433962264151,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "rail",
+          "normalizedWeight": 0.07547169811320754,
+          "halfDistanceM": 500
+        }
+      ],
+      "shiftM": 0
+    },
+    "half_grocery_1.25": {
+      "raw": {
+        "grocery": 5,
+        "pharmacy": 3,
+        "library": 1,
+        "bus": 2,
+        "rail": 1
+      },
+      "active": [
+        {
+          "categoryId": "grocery",
+          "normalizedWeight": 0.41666666666666663,
+          "halfDistanceM": 625
+        },
+        {
+          "categoryId": "pharmacy",
+          "normalizedWeight": 0.24999999999999994,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "library",
+          "normalizedWeight": 0.08333333333333333,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "bus",
+          "normalizedWeight": 0.16666666666666666,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "rail",
+          "normalizedWeight": 0.08333333333333333,
+          "halfDistanceM": 500
+        }
+      ],
+      "shiftM": 0
+    },
+    "weight_pharmacy_0.75": {
+      "raw": {
+        "grocery": 5,
+        "pharmacy": 2.25,
+        "library": 1,
+        "bus": 2,
+        "rail": 1
+      },
+      "active": [
+        {
+          "categoryId": "grocery",
+          "normalizedWeight": 0.4444444444444444,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "pharmacy",
+          "normalizedWeight": 0.2,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "library",
+          "normalizedWeight": 0.08888888888888889,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "bus",
+          "normalizedWeight": 0.17777777777777778,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "rail",
+          "normalizedWeight": 0.08888888888888889,
+          "halfDistanceM": 500
+        }
+      ],
+      "shiftM": 0
+    },
+    "half_pharmacy_0.75": {
+      "raw": {
+        "grocery": 5,
+        "pharmacy": 3,
+        "library": 1,
+        "bus": 2,
+        "rail": 1
+      },
+      "active": [
+        {
+          "categoryId": "grocery",
+          "normalizedWeight": 0.41666666666666663,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "pharmacy",
+          "normalizedWeight": 0.24999999999999994,
+          "halfDistanceM": 375
+        },
+        {
+          "categoryId": "library",
+          "normalizedWeight": 0.08333333333333333,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "bus",
+          "normalizedWeight": 0.16666666666666666,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "rail",
+          "normalizedWeight": 0.08333333333333333,
+          "halfDistanceM": 500
+        }
+      ],
+      "shiftM": 0
+    },
+    "weight_pharmacy_1.25": {
+      "raw": {
+        "grocery": 5,
+        "pharmacy": 3.75,
+        "library": 1,
+        "bus": 2,
+        "rail": 1
+      },
+      "active": [
+        {
+          "categoryId": "grocery",
+          "normalizedWeight": 0.392156862745098,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "pharmacy",
+          "normalizedWeight": 0.2941176470588235,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "library",
+          "normalizedWeight": 0.0784313725490196,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "bus",
+          "normalizedWeight": 0.1568627450980392,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "rail",
+          "normalizedWeight": 0.0784313725490196,
+          "halfDistanceM": 500
+        }
+      ],
+      "shiftM": 0
+    },
+    "half_pharmacy_1.25": {
+      "raw": {
+        "grocery": 5,
+        "pharmacy": 3,
+        "library": 1,
+        "bus": 2,
+        "rail": 1
+      },
+      "active": [
+        {
+          "categoryId": "grocery",
+          "normalizedWeight": 0.41666666666666663,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "pharmacy",
+          "normalizedWeight": 0.24999999999999994,
+          "halfDistanceM": 625
+        },
+        {
+          "categoryId": "library",
+          "normalizedWeight": 0.08333333333333333,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "bus",
+          "normalizedWeight": 0.16666666666666666,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "rail",
+          "normalizedWeight": 0.08333333333333333,
+          "halfDistanceM": 500
+        }
+      ],
+      "shiftM": 0
+    },
+    "weight_library_0.75": {
+      "raw": {
+        "grocery": 5,
+        "pharmacy": 3,
+        "library": 0.75,
+        "bus": 2,
+        "rail": 1
+      },
+      "active": [
+        {
+          "categoryId": "grocery",
+          "normalizedWeight": 0.425531914893617,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "pharmacy",
+          "normalizedWeight": 0.2553191489361702,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "library",
+          "normalizedWeight": 0.06382978723404255,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "bus",
+          "normalizedWeight": 0.1702127659574468,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "rail",
+          "normalizedWeight": 0.0851063829787234,
+          "halfDistanceM": 500
+        }
+      ],
+      "shiftM": 0
+    },
+    "half_library_0.75": {
+      "raw": {
+        "grocery": 5,
+        "pharmacy": 3,
+        "library": 1,
+        "bus": 2,
+        "rail": 1
+      },
+      "active": [
+        {
+          "categoryId": "grocery",
+          "normalizedWeight": 0.41666666666666663,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "pharmacy",
+          "normalizedWeight": 0.24999999999999994,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "library",
+          "normalizedWeight": 0.08333333333333333,
+          "halfDistanceM": 375
+        },
+        {
+          "categoryId": "bus",
+          "normalizedWeight": 0.16666666666666666,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "rail",
+          "normalizedWeight": 0.08333333333333333,
+          "halfDistanceM": 500
+        }
+      ],
+      "shiftM": 0
+    },
+    "weight_library_1.25": {
+      "raw": {
+        "grocery": 5,
+        "pharmacy": 3,
+        "library": 1.25,
+        "bus": 2,
+        "rail": 1
+      },
+      "active": [
+        {
+          "categoryId": "grocery",
+          "normalizedWeight": 0.4081632653061224,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "pharmacy",
+          "normalizedWeight": 0.24489795918367344,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "library",
+          "normalizedWeight": 0.1020408163265306,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "bus",
+          "normalizedWeight": 0.16326530612244897,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "rail",
+          "normalizedWeight": 0.08163265306122448,
+          "halfDistanceM": 500
+        }
+      ],
+      "shiftM": 0
+    },
+    "half_library_1.25": {
+      "raw": {
+        "grocery": 5,
+        "pharmacy": 3,
+        "library": 1,
+        "bus": 2,
+        "rail": 1
+      },
+      "active": [
+        {
+          "categoryId": "grocery",
+          "normalizedWeight": 0.41666666666666663,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "pharmacy",
+          "normalizedWeight": 0.24999999999999994,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "library",
+          "normalizedWeight": 0.08333333333333333,
+          "halfDistanceM": 625
+        },
+        {
+          "categoryId": "bus",
+          "normalizedWeight": 0.16666666666666666,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "rail",
+          "normalizedWeight": 0.08333333333333333,
+          "halfDistanceM": 500
+        }
+      ],
+      "shiftM": 0
+    },
+    "weight_bus_0.75": {
+      "raw": {
+        "grocery": 5,
+        "pharmacy": 3,
+        "library": 1,
+        "bus": 1.5,
+        "rail": 1
+      },
+      "active": [
+        {
+          "categoryId": "grocery",
+          "normalizedWeight": 0.4347826086956521,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "pharmacy",
+          "normalizedWeight": 0.26086956521739124,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "library",
+          "normalizedWeight": 0.08695652173913043,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "bus",
+          "normalizedWeight": 0.13043478260869562,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "rail",
+          "normalizedWeight": 0.08695652173913043,
+          "halfDistanceM": 500
+        }
+      ],
+      "shiftM": 0
+    },
+    "half_bus_0.75": {
+      "raw": {
+        "grocery": 5,
+        "pharmacy": 3,
+        "library": 1,
+        "bus": 2,
+        "rail": 1
+      },
+      "active": [
+        {
+          "categoryId": "grocery",
+          "normalizedWeight": 0.41666666666666663,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "pharmacy",
+          "normalizedWeight": 0.24999999999999994,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "library",
+          "normalizedWeight": 0.08333333333333333,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "bus",
+          "normalizedWeight": 0.16666666666666666,
+          "halfDistanceM": 375
+        },
+        {
+          "categoryId": "rail",
+          "normalizedWeight": 0.08333333333333333,
+          "halfDistanceM": 500
+        }
+      ],
+      "shiftM": 0
+    },
+    "weight_bus_1.25": {
+      "raw": {
+        "grocery": 5,
+        "pharmacy": 3,
+        "library": 1,
+        "bus": 2.5,
+        "rail": 1
+      },
+      "active": [
+        {
+          "categoryId": "grocery",
+          "normalizedWeight": 0.4,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "pharmacy",
+          "normalizedWeight": 0.24,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "library",
+          "normalizedWeight": 0.08,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "bus",
+          "normalizedWeight": 0.2,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "rail",
+          "normalizedWeight": 0.08,
+          "halfDistanceM": 500
+        }
+      ],
+      "shiftM": 0
+    },
+    "half_bus_1.25": {
+      "raw": {
+        "grocery": 5,
+        "pharmacy": 3,
+        "library": 1,
+        "bus": 2,
+        "rail": 1
+      },
+      "active": [
+        {
+          "categoryId": "grocery",
+          "normalizedWeight": 0.41666666666666663,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "pharmacy",
+          "normalizedWeight": 0.24999999999999994,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "library",
+          "normalizedWeight": 0.08333333333333333,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "bus",
+          "normalizedWeight": 0.16666666666666666,
+          "halfDistanceM": 625
+        },
+        {
+          "categoryId": "rail",
+          "normalizedWeight": 0.08333333333333333,
+          "halfDistanceM": 500
+        }
+      ],
+      "shiftM": 0
+    },
+    "weight_rail_0.75": {
+      "raw": {
+        "grocery": 5,
+        "pharmacy": 3,
+        "library": 1,
+        "bus": 2,
+        "rail": 0.75
+      },
+      "active": [
+        {
+          "categoryId": "grocery",
+          "normalizedWeight": 0.425531914893617,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "pharmacy",
+          "normalizedWeight": 0.2553191489361702,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "library",
+          "normalizedWeight": 0.0851063829787234,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "bus",
+          "normalizedWeight": 0.1702127659574468,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "rail",
+          "normalizedWeight": 0.06382978723404255,
+          "halfDistanceM": 500
+        }
+      ],
+      "shiftM": 0
+    },
+    "half_rail_0.75": {
+      "raw": {
+        "grocery": 5,
+        "pharmacy": 3,
+        "library": 1,
+        "bus": 2,
+        "rail": 1
+      },
+      "active": [
+        {
+          "categoryId": "grocery",
+          "normalizedWeight": 0.41666666666666663,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "pharmacy",
+          "normalizedWeight": 0.24999999999999994,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "library",
+          "normalizedWeight": 0.08333333333333333,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "bus",
+          "normalizedWeight": 0.16666666666666666,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "rail",
+          "normalizedWeight": 0.08333333333333333,
+          "halfDistanceM": 375
+        }
+      ],
+      "shiftM": 0
+    },
+    "weight_rail_1.25": {
+      "raw": {
+        "grocery": 5,
+        "pharmacy": 3,
+        "library": 1,
+        "bus": 2,
+        "rail": 1.25
+      },
+      "active": [
+        {
+          "categoryId": "grocery",
+          "normalizedWeight": 0.4081632653061224,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "pharmacy",
+          "normalizedWeight": 0.24489795918367344,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "library",
+          "normalizedWeight": 0.08163265306122448,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "bus",
+          "normalizedWeight": 0.16326530612244897,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "rail",
+          "normalizedWeight": 0.1020408163265306,
+          "halfDistanceM": 500
+        }
+      ],
+      "shiftM": 0
+    },
+    "half_rail_1.25": {
+      "raw": {
+        "grocery": 5,
+        "pharmacy": 3,
+        "library": 1,
+        "bus": 2,
+        "rail": 1
+      },
+      "active": [
+        {
+          "categoryId": "grocery",
+          "normalizedWeight": 0.41666666666666663,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "pharmacy",
+          "normalizedWeight": 0.24999999999999994,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "library",
+          "normalizedWeight": 0.08333333333333333,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "bus",
+          "normalizedWeight": 0.16666666666666666,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "rail",
+          "normalizedWeight": 0.08333333333333333,
+          "halfDistanceM": 625
+        }
+      ],
+      "shiftM": 0
+    },
+    "family": {
+      "raw": {
+        "grocery": 4,
+        "pharmacy": 2,
+        "library": 2,
+        "primary": 1.6666666666666667,
+        "lowerSecondary": 1.6666666666666667,
+        "upperSecondary": 1.6666666666666667,
+        "kindergarten": 5,
+        "bus": 2,
+        "rail": 1,
+        "custom": 0
+      },
+      "active": [
+        {
+          "categoryId": "grocery",
+          "normalizedWeight": 0.19047619047619044,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "pharmacy",
+          "normalizedWeight": 0.09523809523809522,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "library",
+          "normalizedWeight": 0.09523809523809522,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "primary",
+          "normalizedWeight": 0.07936507936507936,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "lowerSecondary",
+          "normalizedWeight": 0.07936507936507936,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "upperSecondary",
+          "normalizedWeight": 0.07936507936507936,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "kindergarten",
+          "normalizedWeight": 0.23809523809523803,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "bus",
+          "normalizedWeight": 0.09523809523809522,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "rail",
+          "normalizedWeight": 0.04761904761904761,
+          "halfDistanceM": 500
+        }
+      ],
+      "shiftM": 0
+    },
+    "student": {
+      "raw": {
+        "grocery": 4,
+        "pharmacy": 1,
+        "library": 4,
+        "primary": 0,
+        "lowerSecondary": 0,
+        "upperSecondary": 0,
+        "kindergarten": 0,
+        "bus": 2,
+        "rail": 3,
+        "custom": 0
+      },
+      "active": [
+        {
+          "categoryId": "grocery",
+          "normalizedWeight": 0.2857142857142857,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "pharmacy",
+          "normalizedWeight": 0.07142857142857142,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "library",
+          "normalizedWeight": 0.2857142857142857,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "bus",
+          "normalizedWeight": 0.14285714285714285,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "rail",
+          "normalizedWeight": 0.21428571428571427,
+          "halfDistanceM": 500
+        }
+      ],
+      "shiftM": 0
+    },
+    "ageing": {
+      "raw": {
+        "grocery": 5,
+        "pharmacy": 5,
+        "library": 2,
+        "primary": 0,
+        "lowerSecondary": 0,
+        "upperSecondary": 0,
+        "kindergarten": 0,
+        "bus": 2,
+        "rail": 1,
+        "custom": 0
+      },
+      "active": [
+        {
+          "categoryId": "grocery",
+          "normalizedWeight": 0.3333333333333333,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "pharmacy",
+          "normalizedWeight": 0.3333333333333333,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "library",
+          "normalizedWeight": 0.13333333333333333,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "bus",
+          "normalizedWeight": 0.13333333333333333,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "rail",
+          "normalizedWeight": 0.06666666666666667,
+          "halfDistanceM": 500
+        }
+      ],
+      "shiftM": 0
+    },
+    "park_5": {
+      "raw": {
+        "grocery": 5,
+        "pharmacy": 3,
+        "library": 1,
+        "bus": 2,
+        "rail": 1,
+        "park": 5
+      },
+      "active": [
+        {
+          "categoryId": "grocery",
+          "normalizedWeight": 0.2941176470588235,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "pharmacy",
+          "normalizedWeight": 0.1764705882352941,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "library",
+          "normalizedWeight": 0.058823529411764705,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "bus",
+          "normalizedWeight": 0.11764705882352941,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "rail",
+          "normalizedWeight": 0.058823529411764705,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "park",
+          "normalizedWeight": 0.2941176470588235,
+          "halfDistanceM": 500
+        }
+      ],
+      "shiftM": 0
+    },
+    "sea_5": {
+      "raw": {
+        "grocery": 5,
+        "pharmacy": 3,
+        "library": 1,
+        "bus": 2,
+        "rail": 1,
+        "sea": 5
+      },
+      "active": [
+        {
+          "categoryId": "grocery",
+          "normalizedWeight": 0.2941176470588235,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "pharmacy",
+          "normalizedWeight": 0.1764705882352941,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "library",
+          "normalizedWeight": 0.058823529411764705,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "bus",
+          "normalizedWeight": 0.11764705882352941,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "rail",
+          "normalizedWeight": 0.058823529411764705,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "sea",
+          "normalizedWeight": 0.2941176470588235,
+          "halfDistanceM": 500
+        }
+      ],
+      "shiftM": 0
+    },
+    "lake_5": {
+      "raw": {
+        "grocery": 5,
+        "pharmacy": 3,
+        "library": 1,
+        "bus": 2,
+        "rail": 1,
+        "lake": 5
+      },
+      "active": [
+        {
+          "categoryId": "grocery",
+          "normalizedWeight": 0.2941176470588235,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "pharmacy",
+          "normalizedWeight": 0.1764705882352941,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "library",
+          "normalizedWeight": 0.058823529411764705,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "bus",
+          "normalizedWeight": 0.11764705882352941,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "rail",
+          "normalizedWeight": 0.058823529411764705,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "lake",
+          "normalizedWeight": 0.2941176470588235,
+          "halfDistanceM": 500
+        }
+      ],
+      "shiftM": 0
+    },
+    "route_shift_-50": {
+      "raw": {
+        "grocery": 5,
+        "pharmacy": 3,
+        "library": 1,
+        "bus": 2,
+        "rail": 1
+      },
+      "active": [
+        {
+          "categoryId": "grocery",
+          "normalizedWeight": 0.41666666666666663,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "pharmacy",
+          "normalizedWeight": 0.24999999999999994,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "library",
+          "normalizedWeight": 0.08333333333333333,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "bus",
+          "normalizedWeight": 0.16666666666666666,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "rail",
+          "normalizedWeight": 0.08333333333333333,
+          "halfDistanceM": 500
+        }
+      ],
+      "shiftM": -50
+    },
+    "route_shift_50": {
+      "raw": {
+        "grocery": 5,
+        "pharmacy": 3,
+        "library": 1,
+        "bus": 2,
+        "rail": 1
+      },
+      "active": [
+        {
+          "categoryId": "grocery",
+          "normalizedWeight": 0.41666666666666663,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "pharmacy",
+          "normalizedWeight": 0.24999999999999994,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "library",
+          "normalizedWeight": 0.08333333333333333,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "bus",
+          "normalizedWeight": 0.16666666666666666,
+          "halfDistanceM": 500
+        },
+        {
+          "categoryId": "rail",
+          "normalizedWeight": 0.08333333333333333,
+          "halfDistanceM": 500
+        }
+      ],
+      "shiftM": 50
+    }
+  },
+  "alternativeCurves": {
+    "threshold500": [
+      "threshold",
+      500
+    ],
+    "linear500": [
+      "decay",
+      500
+    ],
+    "linear1000": [
+      "decay",
+      1000
+    ]
+  },
+  "perturbation": "individual weight and half-distance endpoints at ±25%, recorded route shifts ±50 m floored at zero",
+  "tiePolicy": "historical strict comparisons of unrounded points",
+  "sampleSeed": null,
+  "inputs": {
+    "city-homes.bin.gz": "840812d9c6e99aa8aa419c87761d061cadf0ad061943862ca21bc14217e707e5",
+    "espoo-services.json": "5838b23cac0101ed0448d874ce6f5ef1fa2de5a1a3d61b3269278be1df76a9d7",
+    "districts.json": "8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2",
+    "espoo-walk.bin.gz": "a4fdd0578190e9b45ddf2088c05c9b51bad6eb15120df9e67f177c3a1b1bd794"
+  },
+  "outputs": {
+    "districts.csv": "fc22053a60aea6d469c63220a3eee9a4399c403707ccd4b28181741a9456bb80",
+    "district-pairs.csv": "38ce72116c7776286d8520ee64a9c1437eed9b67362713374df9fab1db652a7d",
+    "summary.json": "246d45648e0748c5f703cba210811471f851a9b8f45526ff7768a38ce027e26e",
+    "dirty-source.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+  }
+}

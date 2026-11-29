@@ -1,0 +1,290 @@
+[
+  {
+    "building": "101484468H",
+    "destinationId": "hsl/2411219",
+    "sampledUtc": "2026-11-29T18:52:12.401063+00:00",
+    "source": "https://routing.openstreetmap.de/routed-foot/route/v1/driving/24.651038,60.151443;24.653328,60.150907?overview=false&steps=false",
+    "httpStatus": "200",
+    "transportError": "",
+    "payload": {
+      "code": "Ok",
+      "routes": [
+        {
+          "legs": [
+            {
+              "steps": [],
+              "weight": 20.45,
+              "summary": "",
+              "duration": 163.6,
+              "distance": 204.4
+            }
+          ],
+          "weight_name": "routability",
+          "weight": 20.45,
+          "duration": 163.6,
+          "distance": 204.4
+        }
+      ],
+      "waypoints": [
+        {
+          "hint": "uBMageOufISjAQAAKQIAAB8AAAAAAAAAxa0nQgwKXUIRz0RAAAAAAE8BAAC6AQAAGQAAAAAAAAB4AAAAWiR4Af7WlQMeJXgBk9aVAwIA_wIAAAAA",
+          "location": [
+            24.650842,
+            60.15155
+          ],
+          "name": "",
+          "distance": 16.13917356
+        },
+        {
+          "hint": "FVOBl_qxJZm0AAAAEwAAAKIAAADwAAAAYM2QQXue7D_uxYFB2si_QZAAAAAQAAAAggAAAMAAAAB4AAAAbC54AabUlQMQLngBe9SVAwIA3xMAAAAA",
+          "location": [
+            24.65342,
+            60.15095
+          ],
+          "name": "",
+          "distance": 7.002019122
+        }
+      ]
+    }
+  },
+  {
+    "building": "101785511K",
+    "destinationId": "hsl/2643206",
+    "sampledUtc": "2026-11-29T18:52:14.690950+00:00",
+    "source": "https://routing.openstreetmap.de/routed-foot/route/v1/driving/24.504891,60.259155;24.505999,60.260503?overview=false&steps=false",
+    "httpStatus": "200",
+    "transportError": "",
+    "payload": {
+      "code": "Ok",
+      "routes": [
+        {
+          "legs": [
+            {
+              "steps": [],
+              "weight": 21.31,
+              "summary": "",
+              "duration": 172.4,
+              "distance": 213.1
+            }
+          ],
+          "weight_name": "routability",
+          "weight": 21.31,
+          "duration": 172.4,
+          "distance": 213.1
+        }
+      ],
+      "waypoints": [
+        {
+          "hint": "_tRxgwfVcYN9AgAAAAAAAAAAAAAAAAAABst-QgAAAAAAAAAAAAAAAP4BAAAAAAAAAAAAAAAAAAB4AAAAAet1AbZ7lwM76nUBU3uXAwAA7xAAAAAA",
+          "location": [
+            24.505089,
+            60.259254
+          ],
+          "name": "",
+          "distance": 15.54714231
+        },
+        {
+          "hint": "WtVxgzb35JECAAAAswAAACIAAAD1AgAAlM8gPhArj0GmildAAnWXQgEAAACPAAAAGwAAAF0CAAB4AAAAce51AaKAlwOP7nUBl4CXAwIAXwIAAAAA",
+          "location": [
+            24.505969,
+            60.260514
+          ],
+          "name": "",
+          "distance": 2.063480776
+        }
+      ]
+    }
+  },
+  {
+    "building": "1000781691",
+    "destinationId": "hsl/2633202",
+    "sampledUtc": "2026-11-29T18:52:15.942308+00:00",
+    "source": "https://routing.openstreetmap.de/routed-foot/route/v1/driving/24.665337,60.227324;24.666790,60.227983?overview=false&steps=false",
+    "httpStatus": "200",
+    "transportError": "",
+    "payload": {
+      "code": "Ok",
+      "routes": [
+        {
+          "legs": [
+            {
+              "steps": [],
+              "weight": 36.74,
+              "summary": "",
+              "duration": 297.9,
+              "distance": 372.2
+            }
+          ],
+          "weight_name": "routability",
+          "weight": 36.74,
+          "duration": 297.9,
+          "distance": 372.2
+        }
+      ],
+      "waypoints": [
+        {
+          "hint": "SqYWjOqnuZJUAAAANQAAAAAAAADEAAAApjEjQQz8xUAAAAAAsT68QVEAAAAyAAAAAAAAALwAAAB4AAAAe1x4AbT-lgP5XHgB_P6WAwAAbxMAAAAA",
+          "location": [
+            24.665211,
+            60.227252
+          ],
+          "name": "",
+          "distance": 10.63551497
+        },
+        {
+          "hint": "1BC4gNYQuIAdAAAAJAAAAP0BAADMBAAA9Ss6QCjaZEB1j0tCS7r1QhcAAAAdAAAAmAEAANcDAAB4AAAAvWJ4AZoBlwOmYngBjwGXAwYAzxMAAAAA",
+          "location": [
+            24.666813,
+            60.227994
+          ],
+          "name": "",
+          "distance": 1.768286332
+        }
+      ]
+    }
+  },
+  {
+    "building": "101259971N",
+    "destinationId": "hsl/2451212",
+    "sampledUtc": "2026-11-29T18:52:17.226080+00:00",
+    "source": "https://routing.openstreetmap.de/routed-foot/route/v1/driving/24.754115,60.119919;24.716950,60.121080?overview=false&steps=false",
+    "httpStatus": "200",
+    "transportError": "",
+    "payload": {
+      "code": "Ok",
+      "routes": [
+        {
+          "legs": [
+            {
+              "steps": [],
+              "weight": 235.39,
+              "summary": "",
+              "duration": 1779.8,
+              "distance": 2222.5
+            }
+          ],
+          "weight_name": "routability",
+          "weight": 235.39,
+          "duration": 1779.8,
+          "distance": 2222.5
+        }
+      ],
+      "waypoints": [
+        {
+          "hint": "kqpog_rP747zAAAAAAAAAFgGAAAAAAAAawHCQQAAAAC5eCJDAAAAAMIAAAAAAAAAFQUAAAAAAAB4AAAAG4R5AQ9ilQPDt3kBb1uVAxgAjwsAAAAA",
+          "location": [
+            24.740891,
+            60.121615
+          ],
+          "name": "",
+          "distance": 759.0110263
+        },
+        {
+          "hint": "YEEoiVlg641HAAAAMAAAAPgAAACOAAAAAMnjQHCnl0CoUMZBbIljQTkAAAAmAAAAxgAAAHIAAAB4AAAAciZ5AfFflQOWJnkB-F-VAwQAPxUAAAAA",
+          "location": [
+            24.716914,
+            60.121073
+          ],
+          "name": "",
+          "distance": 2.147816515
+        }
+      ]
+    }
+  },
+  {
+    "building": "1002119396",
+    "destinationId": "hsl/2000102/entrance/4050038154",
+    "sampledUtc": "2026-11-29T18:52:18.488736+00:00",
+    "source": "https://routing.openstreetmap.de/routed-foot/route/v1/driving/24.815869,60.181301;24.825804,60.184774?overview=false&steps=false",
+    "httpStatus": "200",
+    "transportError": "",
+    "payload": {
+      "code": "Ok",
+      "routes": [
+        {
+          "legs": [
+            {
+              "steps": [],
+              "weight": 101.53,
+              "summary": "",
+              "duration": 851.5,
+              "distance": 1064.6
+            }
+          ],
+          "weight_name": "routability",
+          "weight": 101.53,
+          "duration": 851.5,
+          "distance": 1064.6
+        }
+      ],
+      "waypoints": [
+        {
+          "hint": "1IqOgKsWR5QbAQAAAAAAAAAAAAAAAAAANLjiQQAAAAAAAAAAAAAAAOMAAAAAAAAAAAAAAAAAAAB4AAAATah6ATNLlgP9qHoBNUuWAwAAnwYAAAAA",
+          "location": [
+            24.815693,
+            60.181299
+          ],
+          "name": "",
+          "distance": 9.771427929
+        },
+        {
+          "hint": "k9tHjB7s548AAAAAGAAAAAAAAAAAAAAAAAAAAFkSOUAAAAAAAAAAAAAAAAAXAAAAAAAAAAAAAAB4AAAAzM96AcZYlgPMz3oBxliWAwAA_wAAAAAA",
+          "location": [
+            24.825804,
+            60.184774
+          ],
+          "name": "",
+          "distance": 0
+        }
+      ]
+    }
+  },
+  {
+    "building": "1002119396",
+    "destinationId": "hsl/2000102/entrance/4104851062",
+    "sampledUtc": "2026-11-29T18:52:19.758028+00:00",
+    "source": "https://routing.openstreetmap.de/routed-foot/route/v1/driving/24.815869,60.181301;24.820743,60.185208?overview=false&steps=false",
+    "httpStatus": "200",
+    "transportError": "",
+    "payload": {
+      "code": "Ok",
+      "routes": [
+        {
+          "legs": [
+            {
+              "steps": [],
+              "weight": 68.76,
+              "summary": "",
+              "duration": 591.6,
+              "distance": 739.5
+            }
+          ],
+          "weight_name": "routability",
+          "weight": 68.76,
+          "duration": 591.6,
+          "distance": 739.5
+        }
+      ],
+      "waypoints": [
+        {
+          "hint": "1IqOgKsWR5QbAQAAAAAAAAAAAAAAAAAANLjiQQAAAAAAAAAAAAAAAOMAAAAAAAAAAAAAAAAAAAB4AAAATah6ATNLlgP9qHoBNUuWAwAAnwYAAAAA",
+          "location": [
+            24.815693,
+            60.181299
+          ],
+          "name": "",
+          "distance": 9.771427929
+        },
+        {
+          "hint": "XRthjP7_v40AAAAACwAAAAAAAAAAAAAAAAAAALGPoj8AAAAAAAAAAAAAAAAKAAAAAAAAAAAAAAB4AAAACLx6AXhalgMHvHoBeFqWAwAAPwwAAAAA",
+          "location": [
+            24.820744,
+            60.185208
+          ],
+          "name": "",
+          "distance": 0.05550503899
+        }
+      ]
+    }
+  }
+]

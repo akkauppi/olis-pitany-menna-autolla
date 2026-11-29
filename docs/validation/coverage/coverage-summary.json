@@ -1,0 +1,43 @@
+{
+  "before": {
+    "status": "bounded",
+    "apartments": 165085,
+    "routeCounts": {
+      "complete": 161117,
+      "partial": 215,
+      "none": 3747,
+      "unresolved_origin": 6
+    },
+    "includedApartments": 161117,
+    "excludedApartments": 3968,
+    "lower": 36.48492703962413,
+    "upper": 100,
+    "score": null,
+    "recordedCandidateMean": 37.36268830862527
+  },
+  "after": {
+    "status": "bounded",
+    "apartments": 165085,
+    "routeCounts": {
+      "complete": 161117,
+      "partial": 215,
+      "none": 3747,
+      "unresolved_origin": 6
+    },
+    "includedApartments": 161117,
+    "excludedApartments": 3968,
+    "lower": 36.48492703962413,
+    "upper": 97.9583563769294,
+    "score": null,
+    "recordedCandidateMean": 37.36268830862527
+  },
+  "narrowedBuildings": 37569,
+  "narrowedApartments": 164962,
+  "unchangedBuildings": 7,
+  "exactNearestBuildings": 0,
+  "newExactNearestBuildings": 0,
+  "changedRecordedCandidateScores": 0,
+  "changedLowerBounds": 0,
+  "unresolvedOriginApartments": 6,
+  "unchangedApartments": 123
+}

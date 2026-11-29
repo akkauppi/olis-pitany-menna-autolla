@@ -1,0 +1,97 @@
+{
+  "schema": "espoo-coverage-audit/v1",
+  "nodeVersion": "v24.15.0",
+  "revision": "e794733902901c4146bf10ba6d8066b5644ced12",
+  "dirtyRelevantSources": [],
+  "sourceContentSha256": {
+    "package-lock.json": "9fed18760742642a4bbafc326f7e85a63cf05a3fbea0e0266c0b3480bf80d298",
+    "scripts/audit-coverage-evidence.mjs": "8e3a633aaa2603e8d5d25803f11b9b5c9d5e10b971890fb67cf613c269b604b9",
+    "scripts/prepare-boarding-evidence.mjs": "7941a2a838e6b9909799ff2efcc83ec1c281b3312e769efedc963ed842d53c20",
+    "scripts/check-boarding-source.py": "a62660ec0a392d5630342e0f7c744c1b1f2d734bce35750e3b34dd8e7d64348f",
+    "scripts/replay-access-score.mjs": "1102181d19e148ea01896bb638bc80828a9ebbb6b30079582246221d93e88c51",
+    "public/walks/access-population.js": "a6b9a95d23cb0f692fc6fb408f2f687ee84134bb178bc9c4dad98d091bacf18e",
+    "public/walks/access-score.js": "70f58576906941d094679c350f52e3649f13e7159056db1436f9f958f8e27673",
+    "public/walks/benchmark-replay.js": "27ef2682e6ea06de4783f75bdf3c9c1dc3a93d28e36da4bec1837b45174afa61",
+    "public/walks/coverage-evidence.js": "25efdaf95eaaf315880d0e9065c26c95c9dc9baf77c2fd310e355b379f3a637f",
+    "public/walks/boarding-evidence-data.js": "fe36562aca07c841b36a298c7ad6597f52b1aba06e3a87ee9e4e0b96864216b1",
+    "public/walks/city-data.js": "68b857e9e8ca356d33dce66ddc5572a79557837fb9435b300b781561e41357ed",
+    "public/walks/housing-integrity.js": "00688fe94c439ee72833f04fe5d0b4629337ea861ec128f819da653eb3b66426",
+    "public/atlas/service-score.js": "a5da89b330c2fd804c272f4a7b15ddc0ae9bdb312a56937f544c835e7c669b01",
+    "public/atlas/service-catalogue.js": "bbf54b83e083587be9044fba5d09b8fb66273a4010a6ce9e636feff5c9ff7557",
+    "public/atlas/model.js": "acaad1cf6c03853ee17600ca493fbdfe643dd362640c07ef09b2cf22819ef4fc",
+    "public/atlas/spatial.js": "6da5a16020fbdc0591e4be9d1b197ef8bc468fbf078e90ac2d3213d4c89264e3",
+    "public/vendor/etmerc.js": "c2c05212d8aed05a2fa8021066a80fa445468223c6cd612e26c358ea2cb29609"
+  },
+  "model": "exponential_half_distance_v1",
+  "profile": {
+    "profileId": "espoo_everyday_v1",
+    "weights": {
+      "grocery": 5,
+      "pharmacy": 3,
+      "library": 1,
+      "bus": 2,
+      "rail": 1
+    },
+    "halfDistanceM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 500,
+      "rail": 500
+    }
+  },
+  "normalizedWeights": {
+    "grocery": 0.41666666666666663,
+    "pharmacy": 0.24999999999999994,
+    "library": 0.08333333333333333,
+    "bus": 0.16666666666666666,
+    "rail": 0.08333333333333333
+  },
+  "cohort": "espoo-homes-008bafd6247233f5",
+  "graph": "espoo-walk-e2bae4e941a72bb0",
+  "service": "8a69ef31fdcd9fabcedb5138c8443e171c964dac2786e2fcaad8d8337ee0700a",
+  "districtSha256": "8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2",
+  "shoreEdition": "espoo-shore-access-v1 (zero benchmark weight)",
+  "inputSha256": {
+    "city-homes.bin.gz": "840812d9c6e99aa8aa419c87761d061cadf0ad061943862ca21bc14217e707e5",
+    "espoo-walk.bin.gz": "a4fdd0578190e9b45ddf2088c05c9b51bad6eb15120df9e67f177c3a1b1bd794",
+    "espoo-services.json": "5838b23cac0101ed0448d874ce6f5ef1fa2de5a1a3d61b3269278be1df76a9d7",
+    "districts.json": "8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2"
+  },
+  "coverageEdition": "hsl_bus_coordinate_exclusion_v1/ebee2cb3d40f7d4ded545d7a01a987e1675d089eb418691e444d8c4fc9f29dba",
+  "sourceBoardingRecord": {
+    "id": "hsl_bus_coordinate_exclusion_v1",
+    "categoryId": "bus",
+    "eligibilityPolicyId": "hsl_gtfs_scheduled_bus_boarding_v1",
+    "serviceVersion": "8a69ef31fdcd9fabcedb5138c8443e171c964dac2786e2fcaad8d8337ee0700a",
+    "graphVersion": "espoo-walk-e2bae4e941a72bb0",
+    "crs": "EPSG:3879",
+    "source": "https://infopalvelut.storage.hsldev.com/gtfs/hsl.zip",
+    "feedVersion": "2026-11-27 05:51:13",
+    "sourceSha256": "ebee2cb3d40f7d4ded545d7a01a987e1675d089eb418691e444d8c4fc9f29dba",
+    "checked": "2026-11-29",
+    "regionalRows": 8406,
+    "busRows": 7727,
+    "acceptedRowsChecked": 2237,
+    "method": "All regional GTFS location_type=0, vehicle_type=3 coordinates, including stops excluded by the boarding test. No clipping at the municipal or graph boundary.",
+    "assumptions": "The target is the published HSL boarding coordinate in this timetable edition. The walking-distance model measures length in EPSG:3879, with both endpoint connectors.",
+    "exclusions": "Temporary, relocated, non-HSL and unlisted physical stops, platform extent, service quality and actual permission to walk along any particular route."
+  },
+  "externalComparison": {
+    "dataset": "OpenStreetMap Uusimaa PBF; matching public stop codes and names, possible common upstream lineage",
+    "pbfSha256": "f11fba68897cad128759ba2f6fa4748f3e1d5f458fdac6a00a4a4cc1852a3dba",
+    "routeSampleSha256": "5937785c79246dd8babc60fe81dbb8e8052288bcdde0185e23d65ff4c789faf7",
+    "comparisonSha256": "4b3f6934214d3fc36c4265f83fb3db8d175c5bee8036bdca98ed05430bde736b"
+  },
+  "weighting": "registered apartments",
+  "metric": "full-stock apartment-weighted conditional evidence lower and upper; recorded-candidate mean for complete active routes",
+  "perturbation": "evidence policy only; same distances, candidates, stock, weights and curve",
+  "toleranceScorePoints": 1e-9,
+  "comparisonTiePolicy": "no rank computed",
+  "seed": null,
+  "outputSha256": {
+    "narrowed-origins.csv.gz": "5fbf444a1496b0567c3f9852e6962d0fbc9f71eab8da7e201bf8061444e8d2fc",
+    "coverage-summary.json": "02d00f17261a879f4c78d0ab1211689fbfaecdcbb45d10de1ef21ea23b2a8644",
+    "executed-source.json.gz": "73a1b438b0221511fb3dde18e019f5ab045811b2248d25d424e40980c683a9dc"
+  }
+}

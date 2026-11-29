@@ -1,0 +1,44 @@
+{
+  "id": "station/metro/Aalto-yliopisto",
+  "changedBuildingFile": "station-entrance-changes.jsonl.gz",
+  "entranceIds": [
+    "hsl/2000102/entrance/4050038154",
+    "hsl/2000102/entrance/4104851062"
+  ],
+  "baseline": "legacy marker-only grouped access, equivalent to first entrance",
+  "corrected": "least route across all mapped entrances",
+  "singleStationPreference": {
+    "weight": 1,
+    "normalizedWeight": 1,
+    "halfDistanceM": 500
+  },
+  "metric": "full-stock mean lower bound of recorded walk to this particular station",
+  "city": {
+    "buildings": 37576,
+    "apartments": 165085,
+    "changedBuildings": 36865,
+    "changedApartments": 157908,
+    "gainedRouteApartments": 0,
+    "baselineWithin750m": 421,
+    "correctedWithin750m": 500,
+    "baselineMeanFloor": 1.0419691076469786,
+    "correctedMeanFloor": 1.2350322629083625
+  },
+  "espoonlahti": {
+    "buildings": 936,
+    "apartments": 10108,
+    "changedBuildings": 850,
+    "changedApartments": 9081,
+    "gainedRouteApartments": 0,
+    "baselineWithin750m": 0,
+    "correctedWithin750m": 0,
+    "baselineMeanFloor": 0.000007065157672069362,
+    "correctedMeanFloor": 0.000010251973555929367
+  },
+  "benchmarkMatrixEffect": {
+    "buildings": 0,
+    "apartments": 0,
+    "scoreChange": 0,
+    "reason": "Archived benchmark routes already include both individual entrance records."
+  }
+}

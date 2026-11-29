@@ -1,0 +1,62 @@
+[
+  {
+    "stratum": "Espoonlahti missing cluster, same bus in both editions",
+    "building": "101484468H",
+    "destinationId": "hsl/2411219",
+    "publishedRef": "E4085",
+    "publishedName": "Espoonlahti (M)",
+    "sameRefOsmPoints": [
+      {
+        "osmNode": "10595931757",
+        "osmName": "Espoonlahti (M)",
+        "metresToPublishedPoint": 10.16
+      }
+    ],
+    "outcome": "matched_reference"
+  },
+  {
+    "stratum": "Westernmost origin with a bus route",
+    "building": "101785511K",
+    "destinationId": "hsl/2643206",
+    "publishedRef": "E6991",
+    "publishedName": "Kivilammentie",
+    "sameRefOsmPoints": [
+      {
+        "osmNode": "5840210588",
+        "osmName": "Kivilammentie",
+        "metresToPublishedPoint": 1.52
+      }
+    ],
+    "outcome": "matched_reference"
+  },
+  {
+    "stratum": "Longest total first leg among origins with a bus route",
+    "building": "1000781691",
+    "destinationId": "hsl/2633202",
+    "publishedRef": "E6843",
+    "publishedName": "Vesirattaanmäki",
+    "sameRefOsmPoints": [
+      {
+        "osmNode": "3950624479",
+        "osmName": "Vesirattaanmäki",
+        "metresToPublishedPoint": 3.37
+      }
+    ],
+    "outcome": "matched_reference"
+  },
+  {
+    "stratum": "Archipelago water/barrier audit: largest snapped no-bus origin; nearest attached bus in straight-line space only selects the endpoint",
+    "building": "101259971N",
+    "destinationId": "hsl/2451212",
+    "publishedRef": "E4510",
+    "publishedName": "Bosund",
+    "sameRefOsmPoints": [
+      {
+        "osmNode": "1432013910",
+        "osmName": "Bosund",
+        "metresToPublishedPoint": 7.51
+      }
+    ],
+    "outcome": "matched_reference"
+  }
+]

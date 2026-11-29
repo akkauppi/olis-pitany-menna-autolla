@@ -1,0 +1,120 @@
+{
+  "schema": "espoo-route-audit/v1",
+  "baseRevision": "e794733902901c4146bf10ba6d8066b5644ced12",
+  "relevantWorktree": [],
+  "executedSourceHashes": {
+    "public/atlas/city-routing.js": "a01797328251e1881b08a75d735e321e468cffb45cacb0109dfdc4dbe4b3613e",
+    "public/atlas/model.js": "acaad1cf6c03853ee17600ca493fbdfe643dd362640c07ef09b2cf22819ef4fc",
+    "public/atlas/service-catalogue.js": "bbf54b83e083587be9044fba5d09b8fb66273a4010a6ce9e636feff5c9ff7557",
+    "public/atlas/service-score.js": "a5da89b330c2fd804c272f4a7b15ddc0ae9bdb312a56937f544c835e7c669b01",
+    "public/atlas/spatial.js": "6da5a16020fbdc0591e4be9d1b197ef8bc468fbf078e90ac2d3213d4c89264e3",
+    "public/atlas/workplace-worker.js": "a8ff146d624bcde78ee47325fcb5fe696835865b7c125ce742801daec421b17d",
+    "public/vendor/etmerc.js": "c2c05212d8aed05a2fa8021066a80fa445468223c6cd612e26c358ea2cb29609",
+    "public/walks/access-score.js": "70f58576906941d094679c350f52e3649f13e7159056db1436f9f958f8e27673",
+    "public/walks/benchmark-replay.js": "27ef2682e6ea06de4783f75bdf3c9c1dc3a93d28e36da4bec1837b45174afa61",
+    "public/walks/boarding-evidence-data.js": "fe36562aca07c841b36a298c7ad6597f52b1aba06e3a87ee9e4e0b96864216b1",
+    "public/walks/city-data.js": "68b857e9e8ca356d33dce66ddc5572a79557837fb9435b300b781561e41357ed",
+    "public/walks/coverage-evidence.js": "25efdaf95eaaf315880d0e9065c26c95c9dc9baf77c2fd310e355b379f3a637f",
+    "public/walks/housing-integrity.js": "00688fe94c439ee72833f04fe5d0b4629337ea861ec128f819da653eb3b66426",
+    "scripts/audit-missing-routes.mjs": "391040bb7272b2a14938e36c503b492c01e7088819bb14278614d72f071ff953",
+    "scripts/compare-station-entrances.mjs": "e2ba80bba655659c925b00be7e91fa3aecdb64759bcb6fea0882628fd6fea069",
+    "scripts/directed-connectivity.mjs": "0ad69b791c1c582be74611c97dab7479d0fd395a4bdfbebddc37046f6fe78e59",
+    "scripts/prepare-city-homes.mjs": "e9383b261cccc950b4493fceb3f0dcd2d54fb9d7b6740479ea926f82c797afa4",
+    "scripts/prepare-home-access.py": "f74783314b03c047f70980e87cee07b107b441819705fb2959e187d04836c7da",
+    "scripts/prepare-workplaces.py": "d38e2278bebb22f09255e24128a408a69ebb59460492b7cea83d651c8ba23628"
+  },
+  "sourceStateSha256": "c27f6305454c895fe5fb72afa97a9532bcc4206849e7705efb4944f1ea096442",
+  "inputHashes": {
+    "docs/validation/routes/external-router-responses.json": "916a7cd61e18d9b02f291903c3f9e93ae16e2b453b2ddc30ca5e0c1434942bc4",
+    "docs/validation/routes/resident-egress-access.json.gz": "8c85aea4c656bcc0545fa72637295db9871f3e8b0237cf37d64526fcb1c44b69",
+    "public/atlas/city-homes.bin.gz": "840812d9c6e99aa8aa419c87761d061cadf0ad061943862ca21bc14217e707e5",
+    "public/atlas/districts.json": "8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2",
+    "public/atlas/espoo-services.json": "5838b23cac0101ed0448d874ce6f5ef1fa2de5a1a3d61b3269278be1df76a9d7",
+    "public/atlas/espoo-walk.bin.gz": "a4fdd0578190e9b45ddf2088c05c9b51bad6eb15120df9e67f177c3a1b1bd794",
+    "public/atlas/home-access.json": "a521433ec6016e3a22730735f006f37d0b4754c25659ec32aaf8a0ffcf3d1e82"
+  },
+  "graph": "espoo-walk-e2bae4e941a72bb0",
+  "graphSourcePbfSha256": "f11fba68897cad128759ba2f6fa4748f3e1d5f458fdac6a00a4a4cc1852a3dba",
+  "origins": "espoo-homes-008bafd6247233f5",
+  "baselineMatrix": "d8876e5a3d624b1e904b3d76247c182076ffd101238300d1b1df77025dad389d",
+  "scenarioMatrix": "7a41566df2c24e433a115ad4cc2f552bfbed2720b87e8e847e11440fbd1c029e",
+  "scenarioOrigins": "espoo-homes-4722acf6479521d2",
+  "destination": "8a69ef31fdcd9fabcedb5138c8443e171c964dac2786e2fcaad8d8337ee0700a",
+  "crs": "EPSG:3879",
+  "shore": "inactive",
+  "profile": {
+    "profileId": "espoo_everyday_v1",
+    "weights": {
+      "grocery": 5,
+      "pharmacy": 3,
+      "library": 1,
+      "bus": 2,
+      "rail": 1
+    },
+    "halfDistanceM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 500,
+      "rail": 500
+    }
+  },
+  "normalizedWeights": {
+    "grocery": 0.41666666666666663,
+    "pharmacy": 0.24999999999999994,
+    "library": 0.08333333333333333,
+    "bus": 0.16666666666666666,
+    "rail": 0.08333333333333333
+  },
+  "model": "exponential_half_distance_v1",
+  "cohort": {
+    "population": "all registered residential units in the pinned Espoo housing archive",
+    "buildings": 37576,
+    "apartments": 165085
+  },
+  "metrics": "apartment-weighted full-stock lower bounds. Unresolved origins contribute 0 to the lower sum and 100 to the upper.",
+  "graphComparison": "same directed public edges, weights, distances, destination set, housing universe and origins; scenario adds mapped destination-only road eligibility to resident egress",
+  "search": {
+    "direction": "origin to destination",
+    "algorithm": "reverse multi-source Dijkstra, exhaustive on accepted graph",
+    "originAndDestinationSnapLimitM": 250,
+    "residentFirstLegLimitM": 250,
+    "truncation": null,
+    "timeout": null
+  },
+  "categories": {
+    "grocery": {
+      "accepted": 88,
+      "attached": 88
+    },
+    "pharmacy": {
+      "accepted": 21,
+      "attached": 21
+    },
+    "library": {
+      "accepted": 16,
+      "attached": 16
+    },
+    "bus": {
+      "accepted": 2237,
+      "attached": 2237
+    },
+    "rail": {
+      "accepted": 68,
+      "attached": 68
+    }
+  },
+  "tiePolicy": "exact integer millimetres; equal-distance candidates ordered by stable destination ID",
+  "scoreTolerancePoints": 1e-9,
+  "sampling": "deterministic strata in route-sample.json",
+  "seed": null,
+  "outputs": {
+    "missing-buildings.jsonl.gz": "cafe8cfa5b10151c987a6576614a518b21d807ecf588b6792dda3b324dda9401",
+    "scenario-changes.jsonl.gz": "5d245cb145533fc432e32813d063202726276a08603c0b3c8bd05006b1977b98",
+    "route-summary.json": "844ab61c79ee9aaff50e4a2184b3da99c45afe964f5a94906b15ffa62181aa04",
+    "route-sample.json": "5937785c79246dd8babc60fe81dbb8e8052288bcdde0185e23d65ff4c789faf7",
+    "external-comparison.json": "5177d1be830254a33af8daa693dc08e18d4d8509c3c958251ca6d7c62f99edf7",
+    "station-entrance-repair.json": "ebf370b332790eacbe74998f11f31a0722ff542b5381a23f5ca30f9cf92c2989",
+    "station-entrance-changes.jsonl.gz": "3582c6958ee2a862fd717a7ff6494279e322ac28adfc991677debff9314f7f96"
+  }
+}

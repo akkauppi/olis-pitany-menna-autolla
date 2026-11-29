@@ -1,0 +1,108 @@
+{
+  "schema": "espoo-district-sensitivity/v1",
+  "code": {
+    "baseCommit": "e794733902901c4146bf10ba6d8066b5644ced12",
+    "dirtyRelevantFiles": [],
+    "sha256": {
+      "public/atlas/city-routing.js": "a01797328251e1881b08a75d735e321e468cffb45cacb0109dfdc4dbe4b3613e",
+      "public/atlas/i18n.js": "f182e04d7ef9802da07063753ad7ae50d396add4c1a92d143f4ac63741340be0",
+      "public/atlas/model.js": "acaad1cf6c03853ee17600ca493fbdfe643dd362640c07ef09b2cf22819ef4fc",
+      "public/atlas/service-catalogue.js": "bbf54b83e083587be9044fba5d09b8fb66273a4010a6ce9e636feff5c9ff7557",
+      "public/atlas/service-score.js": "a5da89b330c2fd804c272f4a7b15ddc0ae9bdb312a56937f544c835e7c669b01",
+      "public/atlas/spatial.js": "6da5a16020fbdc0591e4be9d1b197ef8bc468fbf078e90ac2d3213d4c89264e3",
+      "public/atlas/workplace-worker.js": "a8ff146d624bcde78ee47325fcb5fe696835865b7c125ce742801daec421b17d",
+      "public/atlas/workplaces.js": "5c8e793464d190ae8791e875d23672672e0a8359c3942df1592f91c433484914",
+      "public/vendor/etmerc.js": "c2c05212d8aed05a2fa8021066a80fa445468223c6cd612e26c358ea2cb29609",
+      "public/walks/access-score.js": "70f58576906941d094679c350f52e3649f13e7159056db1436f9f958f8e27673",
+      "public/walks/benchmark-replay.js": "27ef2682e6ea06de4783f75bdf3c9c1dc3a93d28e36da4bec1837b45174afa61",
+      "public/walks/boarding-evidence-data.js": "fe36562aca07c841b36a298c7ad6597f52b1aba06e3a87ee9e4e0b96864216b1",
+      "public/walks/city-data.js": "68b857e9e8ca356d33dce66ddc5572a79557837fb9435b300b781561e41357ed",
+      "public/walks/controls.js": "3d2cf3ab8df9ec23fb6498deab0faa10c24be7475053eb9e880dbcc2fd696d47",
+      "public/walks/coverage-evidence.js": "25efdaf95eaaf315880d0e9065c26c95c9dc9baf77c2fd310e355b379f3a637f",
+      "public/walks/housing-integrity.js": "00688fe94c439ee72833f04fe5d0b4629337ea861ec128f819da653eb3b66426",
+      "public/walks/recreation-vertices.js": "88e9310ba5a18d6f3cbc46211f93ebb6442e1f211580f98258a6ffc789777879",
+      "public/walks/recreation.js": "6a17919454a9db7f8cf95e1f475da2d865ef3cc463f4692a6aa8a4d8c62fcb79",
+      "public/walks/shore-access-data.js": "a00ae705e1039ff6225f0ff995a9d03766ccbddc91e3404e6595ab13ee6c8164",
+      "scripts/audit-district-access.mjs": "f4753986e023a08d0f7ef82eaae6dd8ff7409d75d9b34f5d95c74c5634e83a4f",
+      "scripts/district-validation.mjs": "ec50819d7c6e6ec2ddf4071380bfe56b51b491c06130811d4e75465b0868eea0",
+      "scripts/joint-weights.mjs": "a5a004bec6a1588c34e1dbcc676463c9e734a941c49e1f5ac473d7ed5726cf43"
+    }
+  },
+  "node": "v24.15.0",
+  "command": "node scripts/audit-district-access.mjs <output-directory> --validation",
+  "data": {
+    "housing": "espoo-homes-008bafd6247233f5",
+    "graph": "espoo-walk-e2bae4e941a72bb0",
+    "services": "8a69ef31fdcd9fabcedb5138c8443e171c964dac2786e2fcaad8d8337ee0700a",
+    "shore": "espoo-shore-access-v1",
+    "publicAtlasSha256": {
+      "city-homes.bin.gz": "840812d9c6e99aa8aa419c87761d061cadf0ad061943862ca21bc14217e707e5",
+      "espoo-services.json": "5838b23cac0101ed0448d874ce6f5ef1fa2de5a1a3d61b3269278be1df76a9d7",
+      "districts.json": "8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2",
+      "espoo-walk.bin.gz": "a4fdd0578190e9b45ddf2088c05c9b51bad6eb15120df9e67f177c3a1b1bd794"
+    }
+  },
+  "model": "exponential_half_distance_v1",
+  "benchmark": {
+    "profileId": "espoo_everyday_v1",
+    "weights": {
+      "grocery": 5,
+      "pharmacy": 3,
+      "library": 1,
+      "bus": 2,
+      "rail": 1
+    },
+    "halfDistanceM": {
+      "grocery": 500,
+      "pharmacy": 500,
+      "library": 500,
+      "bus": 500,
+      "rail": 500
+    }
+  },
+  "categoryOrder": [
+    "grocery",
+    "pharmacy",
+    "library",
+    "bus",
+    "rail"
+  ],
+  "normalizedBenchmarkWeights": [
+    0.41666666666666663,
+    0.24999999999999994,
+    0.08333333333333333,
+    0.16666666666666666,
+    0.08333333333333333
+  ],
+  "cohort": "espoo-homes-008bafd6247233f5/8cb0a2a9617b025c1c1dfa43c632f47f287918d06ffb9ff4268bae1aa010a5c2/districts_min_500_apartments",
+  "fullPopulation": {
+    "buildings": 37576,
+    "apartments": 165085
+  },
+  "comparisonPopulation": {
+    "districts": 39,
+    "apartments": 161930
+  },
+  "measurementPolicy": "uncertified_citywide_coverage_v1",
+  "scenarioDefinitions": "scenario-coverage.json",
+  "weighting": "registered_apartments",
+  "metric": "apartment_weighted_mean_recorded_evidence_lower_bound",
+  "perturbations": {
+    "weights": "Cartesian product of independent [0.75*w,1.25*w] bounds on five positive raw weights",
+    "halfDistance": "One-at-a-time endpoint evaluations only",
+    "route": "±50 m on recorded routes; lower distance clipped at zero"
+  },
+  "gapOrientation": "A minus B, A has smaller numeric municipal district ID",
+  "toleranceScorePoints": 1e-9,
+  "attainingVectorPolicy": "first numerical extremizer in deterministic lower-first category order",
+  "sampleSeed": null,
+  "sha256": {
+    "district-pairs-joint.csv": "e73fad1f344ff3a80e5ff51d6df1e63f688b26e1de5e587f92c0bd428956bc9f",
+    "district-corners.csv": "2587268580fed6c422c53522cb3f4e953bec96b0261b36c6a31642c7958c5c84",
+    "districts.csv": "b745bfd1d4d7f7208156645ea5525eb87d60d9940851988efd05199fa36ece35",
+    "scenario-coverage.json": "783c763fe846c451ab23c8c5cc808f93457d8ee4d33d4730acc921f9e7c438da",
+    "joint-summary.json": "6e2c301c37f0f5853be26bce760f415e0b6de0a1d02cf2ac2f18f6e6d0f7cb51",
+    "dirty-source.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "building-comparison.json": "dd7a23af0dd9c1ec3383f4466e7c3996fa5d944e0d6c124a3fc0397a1547073e"
+  }
+}

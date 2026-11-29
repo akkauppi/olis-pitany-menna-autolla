@@ -1,0 +1,142 @@
+[
+  {
+    "reason": "Espoonlahti missing cluster, same bus in both editions",
+    "building": "101484468H",
+    "apartments": 88,
+    "originLonLat": [
+      24.651037713365046,
+      60.15144341705918
+    ],
+    "originConnectorMm": 8432,
+    "destinationId": "hsl/2411219",
+    "name": "Espoonlahti (M)",
+    "category": "bus",
+    "pointSource": "boarding-point",
+    "source": "hsl",
+    "destinationLonLat": [
+      24.653328,
+      60.150907
+    ],
+    "baselineDirectForwardMm": null,
+    "scenarioDirectForwardMm": 190083,
+    "comparisonUrl": "https://routing.openstreetmap.de/routed-foot/route/v1/driving/24.651038,60.151443;24.653328,60.150907?overview=false&steps=false"
+  },
+  {
+    "reason": "Westernmost origin with a bus route",
+    "building": "101785511K",
+    "apartments": 1,
+    "originLonLat": [
+      24.504891421884494,
+      60.25915543613703
+    ],
+    "originConnectorMm": 15476,
+    "destinationId": "hsl/2643206",
+    "name": "Kivilammentie",
+    "category": "bus",
+    "pointSource": "boarding-point",
+    "source": "hsl",
+    "destinationLonLat": [
+      24.505999,
+      60.260503
+    ],
+    "baselineDirectForwardMm": 226093,
+    "scenarioDirectForwardMm": 226093,
+    "comparisonUrl": "https://routing.openstreetmap.de/routed-foot/route/v1/driving/24.504891,60.259155;24.505999,60.260503?overview=false&steps=false"
+  },
+  {
+    "reason": "Longest total first leg among origins with a bus route",
+    "building": "1000781691",
+    "apartments": 18,
+    "originLonLat": [
+      24.6653369079343,
+      60.22732354690677
+    ],
+    "originConnectorMm": 243289,
+    "destinationId": "hsl/2633202",
+    "name": "Vesirattaanmäki",
+    "category": "bus",
+    "pointSource": "boarding-point",
+    "source": "hsl",
+    "destinationLonLat": [
+      24.66679,
+      60.227983
+    ],
+    "baselineDirectForwardMm": 378878,
+    "scenarioDirectForwardMm": 378878,
+    "comparisonUrl": "https://routing.openstreetmap.de/routed-foot/route/v1/driving/24.665337,60.227324;24.666790,60.227983?overview=false&steps=false"
+  },
+  {
+    "reason": "Archipelago water/barrier audit: largest snapped no-bus origin; nearest attached bus in straight-line space only selects the endpoint",
+    "building": "101259971N",
+    "apartments": 1,
+    "originLonLat": [
+      24.75411473272704,
+      60.119918818629465
+    ],
+    "originConnectorMm": 53304,
+    "destinationId": "hsl/2451212",
+    "name": "Bosund",
+    "category": "bus",
+    "pointSource": "boarding-point",
+    "source": "hsl",
+    "destinationLonLat": [
+      24.71695,
+      60.12108
+    ],
+    "baselineDirectForwardMm": null,
+    "scenarioDirectForwardMm": null,
+    "comparisonUrl": "https://routing.openstreetmap.de/routed-foot/route/v1/driving/24.754115,60.119919;24.716950,60.121080?overview=false&steps=false"
+  },
+  {
+    "reason": "Same registered origin to each Aalto-yliopisto metro entrance",
+    "building": "1002119396",
+    "apartments": 5,
+    "originLonLat": [
+      24.815868967993012,
+      60.181300606988785
+    ],
+    "originConnectorMm": 14848,
+    "destinationId": "hsl/2000102/entrance/4050038154",
+    "name": "Aalto-yliopisto",
+    "category": "rail",
+    "pointSource": "entrance",
+    "source": "hsl-osm",
+    "evidence": [
+      "https://www.lansimetro.fi/asemat/aalto-yliopisto/",
+      "https://www.aalto.fi/en/locations/a-bloc"
+    ],
+    "destinationLonLat": [
+      24.8258036,
+      60.1847743
+    ],
+    "baselineDirectForwardMm": 1057034,
+    "scenarioDirectForwardMm": 1057034,
+    "comparisonUrl": "https://routing.openstreetmap.de/routed-foot/route/v1/driving/24.815869,60.181301;24.825804,60.184774?overview=false&steps=false"
+  },
+  {
+    "reason": "Same registered origin to each Aalto-yliopisto metro entrance",
+    "building": "1002119396",
+    "apartments": 5,
+    "originLonLat": [
+      24.815868967993012,
+      60.181300606988785
+    ],
+    "originConnectorMm": 14848,
+    "destinationId": "hsl/2000102/entrance/4104851062",
+    "name": "Aalto-yliopisto",
+    "category": "rail",
+    "pointSource": "entrance",
+    "source": "hsl-osm",
+    "evidence": [
+      "https://www.lansimetro.fi/asemat/aalto-yliopisto/",
+      "https://www.aalto.fi/en/locations/a-bloc"
+    ],
+    "destinationLonLat": [
+      24.8207435,
+      60.1852084
+    ],
+    "baselineDirectForwardMm": 794982,
+    "scenarioDirectForwardMm": 794982,
+    "comparisonUrl": "https://routing.openstreetmap.de/routed-foot/route/v1/driving/24.815869,60.181301;24.820743,60.185208?overview=false&steps=false"
+  }
+]
