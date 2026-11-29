@@ -17,7 +17,7 @@ const out = process.argv[2];
 if (!out || process.argv.length > 4 || (process.argv[3] && process.argv[3] !== '--validation'))
   throw Error('Usage: node scripts/audit-district-access.mjs OUTPUT_DIRECTORY [--validation]');
 const validation = process.argv[3] === '--validation';
-const codeAtStart = validation ? auditSources() : null;
+const codeAtStart = auditSources();
 const patterns = new Map(), largest = new Map(), squaredUnits = new Map();
 const asset = name => readFileSync(new URL('../public/atlas/' + name, import.meta.url));
 function unpack(name) {
@@ -285,6 +285,27 @@ const summary = { housing: metadata.version, graph: metadata.graphVersion, servi
 if (validation) {
   writeValidation({out,variants,curves,patterns,rows,eligible,pairs,districts,summary,metadata,largest,squaredUnits,codeAtStart,homes,services:catalogue.services});
 } else {
-  writeFileSync(join(out,'summary.json'), JSON.stringify(summary,null,2) + '\n');
+  const writeJson = (file, value) => writeFileSync(join(out,file),JSON.stringify(value,null,2)+'\n');
+  writeJson('summary.json', summary);
+  assert.deepEqual(auditSources().source.sha256, codeAtStart.source.sha256, 'Audit source changed during replay');
+  writeJson('dirty-source.json',codeAtStart.changes);
+  const digest = bytes => createHash('sha256').update(bytes).digest('hex');
+  const inputs = ['city-homes.bin.gz','espoo-services.json','districts.json','espoo-walk.bin.gz'];
+  const products = ['districts.csv','district-pairs.csv','summary.json','dirty-source.json'];
+  writeJson('manifest.json',{
+    schema:'espoo-historical-district-replay/v1', code:codeAtStart.source, node:process.version,
+    model:prepareProfile(EVERYDAY_BENCHMARK).modelVersion, benchmark:EVERYDAY_BENCHMARK,
+    normalizedBenchmark:prepareProfile(EVERYDAY_BENCHMARK).categories, weighting:'registered apartments',
+    metric:'conditional recorded-route lower-bound points', coverage:'uncertified_citywide_coverage_v1',
+    cohort:{homes:homes.length,apartments:metadata.units,comparisonApartments:summary.eligibleApartments,
+      comparisonDistricts:eligible.length,minimumDistrictApartments:500},
+    editions:{housing:metadata.version, graph:metadata.graphVersion, services:metadata.serviceVersion,
+      shore:shoreModel.edition, districts:summary.districtSha256},
+    scenarios:Object.fromEntries([...variants].map(([id,v])=>[id,{raw:v.raw,active:v.profile.categories,shiftM:v.shift}])),
+    alternativeCurves:curves, perturbation:'individual weight and half-distance endpoints at ±25%, recorded route shifts ±50 m floored at zero',
+    tiePolicy:'historical strict comparisons of unrounded points', sampleSeed:null,
+    inputs:Object.fromEntries(inputs.map(f=>[f,digest(asset(f))])),
+    outputs:Object.fromEntries(products.map(f=>[f,digest(readFileSync(join(out,f)))]))
+  });
 }
 console.log('Wrote district comparisons to ' + out);

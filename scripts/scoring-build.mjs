@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 export function scoringBuild(directory) {
-  const files = ['index.html', ...['walks','atlas'].flatMap(folder => readdirSync(join(directory,folder))
+  const files = ['index.html', ...['walks','atlas','vendor'].flatMap(folder => readdirSync(join(directory,folder))
     .filter(name => /\.(js|css)$/.test(name)).map(name => folder+'/'+name)),
     ...['city-homes.bin.gz','espoo-services.json','espoo-walk.bin.gz','districts.json','home-access.json'].map(name=>'atlas/'+name)].sort();
   const sha256 = Object.fromEntries(files.map(f => [f, hash(readFileSync(join(directory,f)))]));

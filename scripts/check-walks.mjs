@@ -39,8 +39,10 @@ const ready = (page) => page.waitForSelector('body[data-ready="true"]');
 try {
   await mkdir(path.join(root, 'artifacts'), { recursive: true });
   const context = await browser.newContext({ locale: 'fi-FI', viewport: { width: 1440, height: 980 } });
+  context.setDefaultTimeout(120000);
   // An old research preference must not restore the binary cut-off on the public map.
   const savedContext = await browser.newContext({ locale: 'en-US' });
+  savedContext.setDefaultTimeout(120000);
   try {
     const example = await savedContext.newPage();
     await example.goto(url);

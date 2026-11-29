@@ -366,7 +366,12 @@ const summary = {
   byDistrictAndReason: Object.fromEntries(grouped),
 };
 put('route-summary.json', summary);
-put('station-entrance-repair.json', compareStationEntrances(graph, base.homes, districtFor, services));
+const stationRepair = compareStationEntrances(graph, base.homes, districtFor, services);
+put('station-entrance-repair.json', stationRepair.summary);
+outputs.set(
+  stationRepair.summary.changedBuildingFile,
+  gzipSync(stationRepair.changed.map((r) => JSON.stringify(r)).join('\n') + '\n', { level: 9 }),
+);
 outputs.set(
   'missing-buildings.jsonl.gz',
   gzipSync(cases.map((r) => JSON.stringify(r)).join('\n') + '\n', { level: 9 }),
@@ -544,6 +549,7 @@ put('route-manifest.json', {
       'route-sample.json',
       'external-comparison.json',
       'station-entrance-repair.json',
+      stationRepair.summary.changedBuildingFile,
     ].map((f) => [f, sha(outputs.get(f))]),
   ),
 });

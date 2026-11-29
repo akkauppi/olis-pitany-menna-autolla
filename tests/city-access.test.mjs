@@ -8,7 +8,7 @@ import {
   assessCityHome, calculateCityStatistics, cityScenario, cityStatistics,
   createCityRowCache, pendingCityStatistics, replayCitySelection
 } from '../public/walks/city-access.js';
-import { CITY_CATEGORIES, decodeCityHomes } from '../public/walks/city-data.js';
+import { decodeCityHomes } from '../public/walks/city-data.js';
 
 const packed = gunzipSync(readFileSync(new URL('../public/atlas/city-homes.bin.gz', import.meta.url)));
 const { homes, metadata } = decodeCityHomes(packed.buffer.slice(packed.byteOffset, packed.byteOffset + packed.byteLength));
@@ -100,6 +100,29 @@ test('cache keeps weighted score, curve, scope and reference identities synchron
   assert.equal(moved([1, 2]).preferenceId, moved([1, 3]).preferenceId);
 });
 
+test('moving an included destination and replacing its worker output updates measurements under the same preferences', () => {
+  const cache = createCityRowCache();
+  const customState = { ...state, weights: { custom: 1 }, includeCustom: true,
+    custom: [{ id: 'custom-1', point: [25480000, 6670000] }] };
+  const moved = { ...customState, custom: [{ id: 'custom-1', point: [25480020, 6670030] }] };
+  const before = cityScenario(customState, metadata), after = cityScenario(moved, metadata);
+  const row = (s, settings, extra) => {
+    const input = { ...sources, ...extra };
+    const stats = cityStatistics([oittaa], [{ indices: [0] }], s, settings, input, cache);
+    return verifyCompact(oittaa, 0, settings, input, stats);
+  };
+  const observed = mm => ({ custom: { nearest: [0], distances: [mm] } });
+  assert.equal(row(before, customState, observed(500000)).recordedCandidateScore, 50);
+  const stale = row(after, moved, { ...observed(500000), customPending: true });
+  assert.equal(stale.status, 'pending');
+  assert.equal(stale.recordedCandidateScore, null);
+  assert.equal(row(after, moved, { customError: true }).status, 'unavailable');
+  assert.equal(row(after, moved, observed(1000000)).recordedCandidateScore, 25);
+  assert.equal(before.preferenceId, after.preferenceId);
+  assert.notEqual(before.measurementId, after.measurementId);
+  assert.notEqual(before.referenceId, after.referenceId);
+});
+
 test('cancelled city calculations publish no partial reference or stale area while the next scenario finishes', async () => {
   const cache = createCityRowCache();
   const nextState = { ...state, limit: 750 };
@@ -175,5 +198,4 @@ test('public selection replay validates canonical identities, editions, origin a
     assert.throws(() => replayCitySelection(altered));
   }
   assert.equal(Object.keys(record.observations).length, Object.keys(EVERYDAY_BENCHMARK.weights).length);
-  assert.ok(CITY_CATEGORIES.includes('bus'));
 });

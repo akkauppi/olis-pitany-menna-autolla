@@ -31,8 +31,23 @@ export function compareStationEntrances(graph, homes, districtFor, stations) {
           500,
         ).lower;
   const table = {};
+  const changed = [];
   for (const [i, h] of homes.entries()) {
     assert.ok(single[i] < 0 || (grouped[i] >= 0 && grouped[i] <= single[i]));
+    const baselineFloor = floor(single[i]);
+    const correctedFloor = floor(grouped[i]);
+    if (grouped[i] !== single[i]) {
+      changed.push({
+        buildingId: h.id,
+        districtId: districtFor[i].id,
+        apartments: h.units,
+        baselineMm: single[i] < 0 ? null : single[i],
+        correctedMm: grouped[i] < 0 ? null : grouped[i],
+        baselineFloor,
+        correctedFloor,
+        deltaPoints: correctedFloor - baselineFloor,
+      });
+    }
     for (const area of ['Espoo', districtFor[i].name]) {
       const r = (table[area] ??= {
         buildings: 0,
@@ -54,8 +69,8 @@ export function compareStationEntrances(graph, homes, districtFor, stations) {
       if (grouped[i] >= 0 && single[i] < 0) r.gainedRouteApartments += h.units;
       if (single[i] >= 0 && single[i] <= 750000) r.baselineWithin750m += h.units;
       if (grouped[i] >= 0 && grouped[i] <= 750000) r.correctedWithin750m += h.units;
-      r.baselineSum += h.units * floor(single[i]);
-      r.correctedSum += h.units * floor(grouped[i]);
+      r.baselineSum += h.units * baselineFloor;
+      r.correctedSum += h.units * correctedFloor;
     }
   }
   for (const r of Object.values(table)) {
@@ -64,6 +79,13 @@ export function compareStationEntrances(graph, homes, districtFor, stations) {
     delete r.baselineSum;
     delete r.correctedSum;
   }
+  assert.equal(changed.length, table.Espoo.changedBuildings);
+  assert.equal(
+    changed.reduce((sum, r) => sum + r.apartments, 0),
+    table.Espoo.changedApartments,
+  );
+  const meanDelta = changed.reduce((sum, r) => sum + r.apartments * r.deltaPoints, 0) / table.Espoo.apartments;
+  assert.ok(Math.abs(meanDelta - (table.Espoo.correctedMeanFloor - table.Espoo.baselineMeanFloor)) <= 1e-9);
   const affected = homes.map((h, i) => i).filter((i) => single[i] !== grouped[i]);
   // Forward vs reverse on a deterministic sample of changed and unchanged records.
   for (const i of [0, ...affected.slice(0, 4)]) {
@@ -80,8 +102,9 @@ export function compareStationEntrances(graph, homes, districtFor, stations) {
     if (route.distanceMm !== null)
       assert.ok(doors.some((d) => d.point.every((v, j) => v === route.points.at(-1)[j])));
   }
-  return {
+  const summary = {
     id,
+    changedBuildingFile: 'station-entrance-changes.jsonl.gz',
     entranceIds: doors.map((d) => d.id),
     baseline: 'legacy marker-only grouped access, equivalent to first entrance',
     corrected: 'least route across all mapped entrances',
@@ -96,4 +119,5 @@ export function compareStationEntrances(graph, homes, districtFor, stations) {
       reason: 'Archived benchmark routes already include both individual entrance records.',
     },
   };
+  return { summary, changed };
 }
