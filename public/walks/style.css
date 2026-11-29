@@ -385,9 +385,39 @@ dialog h2 {
   margin: 0;
   min-height: 25px;
 }
-.school-stages, .recreation-priorities { margin: 0 0 6px 12px; padding-inline-start: 8px; border-inline-start: 2px solid var(--rule); }
-.school-stages summary, .recreation-priorities summary { cursor: pointer; }
-.school-stages p { margin-block: 6px; }
+.school-toggle {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 0;
+  min-height: 24px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+.school-toggle::after {
+  content: '';
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  width: 5px;
+  height: 5px;
+  transform: rotate(-45deg);
+}
+.school-toggle[aria-expanded='true']::after { transform: rotate(45deg); }
+.school-stages { padding: 0 0 6px 10px; }
+.school-stages p, .recreation-priorities small { color: var(--muted); font-size: 12px; }
+.recreation-priorities { margin-top: 5px; border-top: 1px solid var(--rule); }
+.recreation-priorities summary { padding: 6px 0; cursor: pointer; }
+.recreation-priorities small { float: right; }
+.recreation-priorities > label:not(.weight) { margin-top: 6px; }
+#score-method details { border-top: 1px solid var(--rule); }
+#score-method summary { padding: 10px 0; cursor: pointer; font-weight: 650; }
+#legend-details { font-size: 12px; }
+#legend-details summary { cursor: pointer; }
+#legend-note { max-width: 52ch; }
+#site-search-box #category-label { font: inherit; font-size: 13px; font-weight: 650; text-transform: none; }
 .weight output {
   font: 12px var(--mono);
   color: var(--blue);
@@ -506,12 +536,12 @@ dialog h2 {
 #score-settings {
   margin: 12px 0;
 }
-#score-settings summary {
+#score-settings > summary {
   font-size: 14px;
   font-weight: 650;
   cursor: pointer;
 }
-#score-settings[open] summary {
+#score-settings[open] > summary {
   margin-bottom: 10px;
 }
 .analysis {

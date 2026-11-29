@@ -49,7 +49,8 @@ export function routeOverlay(paint, frame) {
       );
       button.onclick = () => {
         filter = filter === route.key ? null : route.key;
-        buttons();
+        for (const choice of choices.children)
+          choice.setAttribute('aria-pressed', String(filter !== null && choice === button));
         paint();
       };
       choices.append(button);

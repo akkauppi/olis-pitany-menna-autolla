@@ -28,7 +28,7 @@ export function showCalculation(items, state, score, scale) {
     decay: t('Distance points fall linearly from 100 to zero at the limit.', 'Etäisyyspisteet laskevat tasaisesti sadasta nollaan matkarajalla.'),
     threshold: t('A walk within the limit earns 100 distance points. A longer walk earns zero.', 'Matkarajan sisällä saa 100 etäisyyspistettä. Pidempi matka antaa nolla pistettä.')
   };
-  $('calc-rule').textContent = ruleText[state.rule] + ' ' + t('Services', 'Palvelut') + ' ' + state.limit + ' m' +
+  $('calc-rule').textContent = ruleText[state.rule] + ' ' + t('Local destinations', 'Lähikohteet') + ' ' + state.limit + ' m' +
     (state.jobs.length ? ' · ' + t('workplaces', 'työpaikat') + ' ' + state.workLimit + ' m' : '') + '. ' +
     t('Points added = distance points × importance ÷ total importance.', 'Osuus tuloksesta = etäisyyspisteet × tärkeys ÷ tärkeyslukujen summa.');
   tableHeader('calc-head', [t('Destination', 'Kohde'), t('Walk', 'Matka'), t('Distance points', 'Etäisyyspisteet'), t('Importance', 'Tärkeys'), t('Points added', 'Osuus pisteinä')]);
@@ -41,7 +41,7 @@ export function showCalculation(items, state, score, scale) {
       number(item.pending ? NaN : points), number(item.weight), number(Number.isFinite(score) ? points * item.weight / total : NaN)]);
   }
   $('calc-total').textContent = t('Total importance', 'Tärkeyslukujen summa') + ' ' + number(total) + ' · ' +
-    t('Service access', 'Saavutettavuus') + ' ' + number(score) + '/100. ' +
+    t('Walking access', 'Saavutettavuus') + ' ' + number(score) + '/100. ' +
     (total === 0 ? t('Give at least one destination a positive importance.', 'Valitse ainakin yhdelle kohteelle tärkeys 1–5.')
       : !Number.isFinite(score) ? t('A score is unavailable for this selection.', 'Tälle valinnalle ei ole pistearviota.')
       : t('The total uses unrounded values.', 'Summa lasketaan pyöristämättömistä arvoista.')) + comparisonText(score, scale);
@@ -51,7 +51,7 @@ export function showCellCalculation(cell, homes, statistics, scale) {
   $('cell-calculation').hidden = !cell;
   if (!cell) return;
   let units = 0;
-  tableHeader('cell-head', [t('Building ID', 'Rakennustunnus'), t('Apartments', 'Asuntoja'), t('Service access', 'Saavutettavuus')]);
+  tableHeader('cell-head', [t('Building ID', 'Rakennustunnus'), t('Apartments', 'Asuntoja'), t('Walking access', 'Saavutettavuus')]);
   const body = $('cell-rows');
   body.replaceChildren();
   for (const i of cell.indices) {

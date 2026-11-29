@@ -1,4 +1,4 @@
-import { recreationLabels } from './recreation.js';
+import { coverageNote, recreationLabels, shoreActivities, shoreActivityLabel } from './recreation.js';
 import { t } from '../atlas/i18n.js';
 import { serviceGroups, groupStations } from '../atlas/service-catalogue.js';
 import { makeColourScale } from './colour-scale.js';
@@ -6,7 +6,7 @@ import { cityCatchments } from '../atlas/workplaces.js';
 import { $, fmt, labels, options, tableHeader, rowInto, destinationName, readingLink } from './controls.js';
 
 // Catchments share the worker's compact origin index. A newer request supersedes an old result.
-export function citySites(homes, osm, state, save, changed, focus) {
+export function citySites(homes, osm, state, save, changed, focus, changeShoreActivity) {
   const selection = new Set(state.portfolio);
   let sites = [],
     byId = new Map(),
@@ -26,11 +26,19 @@ export function citySites(homes, osm, state, save, changed, focus) {
   const searchLabel = document.createElement('label');
   searchLabel.htmlFor = search.id;
   searchLabel.textContent = t('Find a location', 'Hae kohdetta');
-  $('site-search-box').append(searchLabel, search);
+  const activityLabel = document.createElement('label'), activity = document.createElement('select');
+  activity.id = 'site-shore-activity';
+  activityLabel.append(shoreActivityLabel, activity);
+  options(activity, shoreActivities, state.shoreActivity);
+  activity.onchange = () => changeShoreActivity(activity.value);
+  const note = document.createElement('p');
+  note.className = 'explain';
+  note.textContent = coverageNote;
+  $('site-search-box').append(searchLabel, search, $('category-label'), $('business-category'), activityLabel, note);
   options(
     $('business-category'),
     [
-      ['all', t('All mapped and placed locations', 'Kaikki kartoitetut ja lisätyt kohteet')],
+      ['all', t('All destinations', 'Kaikki kohteet')],
       ...Object.entries({ ...labels, ...recreationLabels })
     ],
     state.filter
@@ -46,13 +54,18 @@ export function citySites(homes, osm, state, save, changed, focus) {
     save();
   }
   rebuild();
+  const isShore = () => state.filter === 'sea' || state.filter === 'lake';
+  function matchesCategory(site) {
+    return (state.filter === 'all' || serviceGroups(site).includes(state.filter)) &&
+      (!isShore() || state.shoreActivity === 'any' || site.shoreActivity === state.shoreActivity);
+  }
   function ranked() {
     const term = search.value.trim().toLocaleLowerCase();
     return sites
       .map((s, i) => ({ s, i }))
       .filter(
         ({ s }) =>
-          (state.filter === 'all' || serviceGroups(s).includes(state.filter)) &&
+          matchesCategory(s) &&
           (!term || name(s).toLocaleLowerCase().includes(term))
       )
       .sort(
@@ -153,6 +166,9 @@ export function citySites(homes, osm, state, save, changed, focus) {
     const i = byId.get(chosen),
       selected = sites[i];
     $('business-category').value = state.filter;
+    activityLabel.hidden = !isShore();
+    activity.value = state.shoreActivity;
+    note.hidden = !Object.hasOwn(recreationLabels, state.filter);
     const first = rows.slice(0, 120);
     if (selected && !first.some((v) => v.i === i)) first.push({ s: selected, i });
     options(
@@ -243,10 +259,9 @@ export function citySites(homes, osm, state, save, changed, focus) {
       $('portfolio').append(document.createElement('br'), label);
     }
     $('rank-meta').textContent = fmt(rows.length) + ' ' + t('locations', 'kohdetta');
-    $('rank-description').textContent = t(
-      'Top 120 matches by apartment reach. Search by name or choose a category to narrow the ranking.',
-      'Enintään 120 parasta hakutulosta saavutettavien asuntojen mukaan. Rajaa hakua nimellä tai palvelulajilla.'
-    );
+    $('rank-description').textContent = rows.length > 120
+      ? t('Showing the first 120 results. Narrow the list by name or type.', 'Listassa näkyy 120 ensimmäistä kohdetta. Rajaa tuloksia nimellä tai kohdetyypillä.')
+      : rows.length ? '' : t('No matching places. Change the search or filters.', 'Kohteita ei löytynyt. Vaihda hakusanaa tai rajausta.');
     tableHeader('rank-head', [
       t('Location', 'Kohde'),
       t('Type', 'Tyyppi'),
@@ -266,11 +281,12 @@ export function citySites(homes, osm, state, save, changed, focus) {
       ]);
     }
     // Searching a place name must preserve its colour within the selected category.
-    if (!colourScale || scaleCounts !== answer?.counts || scaleFilter !== state.filter) {
+    const categoryKey = isShore() ? state.filter + '/' + state.shoreActivity : state.filter;
+    if (!colourScale || scaleCounts !== answer?.counts || scaleFilter !== categoryKey) {
       scaleCounts = answer?.counts;
-      scaleFilter = state.filter;
+      scaleFilter = categoryKey;
       const counts = sites.flatMap((site, i) =>
-        scaleFilter === 'all' || serviceGroups(site).includes(scaleFilter) ? [scaleCounts?.[i] ?? null] : []);
+        matchesCategory(site) ? [scaleCounts?.[i] ?? null] : []);
       colourScale = makeColourScale(counts, 'relative', 'count');
     }
     $('map-hint').textContent = placing
@@ -278,7 +294,7 @@ export function citySites(homes, osm, state, save, changed, focus) {
       : '';
     return {
       colourScale,
-      locations: rows.flatMap(({ s, i }) => (s.accessPoints ?? [s.point]).map((point) => ({
+      locations: rows.flatMap(({ s, i }) => (s.recreationCategories ? [s.point] : s.accessPoints ?? [s.point]).map((point) => ({
         id: s.id, point, coverage: answer?.counts[i] ?? null, focused: s.id === chosen
       }))),
       selectedPoint: selected?.point,

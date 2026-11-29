@@ -223,9 +223,22 @@ export function profileControls(state, save, render, schedule, extraLabels = {},
   $('calc-category').onchange = syncImportance;
   importance.onchange = () => setImportance($('calc-category').value, importance.value);
   function slider(key, name, parent) {
-    const label = document.createElement('label');
+    const school = key === 'schools';
+    const label = document.createElement(school ? 'div' : 'label');
     label.className = 'weight';
-    const caption = document.createElement('span');
+    const caption = document.createElement(school ? 'button' : 'span');
+    if (school) {
+      caption.type = 'button';
+      caption.className = 'school-toggle';
+      caption.setAttribute('aria-label', t('Schools, adjust stages', 'Koulut, muuta kouluasteiden osuuksia'));
+      caption.setAttribute('aria-expanded', 'false');
+      caption.setAttribute('aria-controls', 'school-stages');
+      caption.onclick = () => {
+        const stages = $('school-stages');
+        stages.hidden = !stages.hidden;
+        caption.setAttribute('aria-expanded', String(!stages.hidden));
+      };
+    }
     caption.textContent = name;
     const input = document.createElement('input');
     input.type = 'range';
@@ -243,12 +256,14 @@ export function profileControls(state, save, render, schedule, extraLabels = {},
     };
   }
   const extra = document.createElement('details');
+  const extraStatus = document.createElement('small');
   if (Object.keys(extraLabels).length) {
     const title = document.createElement('summary');
-    title.textContent = t('Shores and parks · reviewed examples', 'Rannat ja puistot · tarkistetut kohteet');
+    title.textContent = t('Shores and parks', 'Rannat ja puistot');
+    title.append(extraStatus);
     extra.className = 'recreation-priorities';
     extra.append(title);
-    if (extraControl) extra.append(extraControl);
+
   }
   for (const key of main) {
     if (Object.hasOwn(extraLabels, key)) {
@@ -258,15 +273,17 @@ export function profileControls(state, save, render, schedule, extraLabels = {},
     }
     slider(key, key === 'schools' ? schoolLabel : titles[key], $('weights'));
     if (key !== 'schools') continue;
-    const details = document.createElement('details'), summary = document.createElement('summary'), note = document.createElement('p');
+    const details = document.createElement('div'), note = document.createElement('p');
+    details.id = 'school-stages';
     details.className = 'school-stages';
-    summary.textContent = t('Adjust school stages', 'Säädä kouluasteiden osuuksia');
-    note.textContent = t('The three shares divide the importance given to schools. Equal shares give each stage one third.',
-      'Koulujen tärkeys jaetaan kouluasteille näiden lukujen suhteessa. Yhtä suurilla osuuksilla jokainen saa kolmasosan.');
-    details.append(summary, note);
+    details.hidden = true;
+    note.textContent = t('These shares divide the school importance. Equal shares give each stage one third.',
+      'Koulujen tärkeys jaetaan näiden osuuksien mukaan. Yhtä suurilla osuuksilla jokainen kouluaste saa kolmasosan.');
+    details.append(note);
     for (const stage of SCHOOL_STAGES) slider(stage, labels[stage], details);
     $('weights').append(details);
   }
+  if (extraControl) extra.append(extraControl);
   $('rule').hidden = $('rule-label').hidden = !proMode;
   options(
     $('rule'),
@@ -294,6 +311,8 @@ export function profileControls(state, save, render, schedule, extraLabels = {},
       : t('Workplace walking limit', 'Työmatkan kävelyraja');
     $('profile').value = state.profile;
     syncImportance();
+    const active = Object.keys(extraLabels).filter(key => valueFor(key) > 0).length;
+    extraStatus.textContent = active ? active + '/' + Object.keys(extraLabels).length + t(' in score', ' pisteissä') : t('Off', 'Ei pisteissä');
     const profileName = $('profile').selectedOptions[0]?.textContent;
     $('options-current').textContent = [state.mode === 'homes' && profileName, fmt(state.limit) + ' m']
       .filter(Boolean).join(' · ');

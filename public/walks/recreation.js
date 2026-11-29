@@ -50,7 +50,7 @@ function arrivalName(place, endpoint) {
 export const recreationPois = recreationPlaces.map(place => {
   const access = arrivals.filter(s => s.place === place.id);
   return { id: 'recreation/' + place.id, name: place.name, category: place.categories[0],
-    recreationCategories: place.categories, evidence: [place.source], point: access[0].point,
+    recreationCategories: place.categories, shoreActivity: place.activity, evidence: [place.source], point: access[0].point,
     accessPoints: access.map(s => s.point), accessPointIds: access.map(s => s.id) };
 });
 
@@ -117,31 +117,34 @@ export function reviewedDestinations(places, category, activity) {
 }
 
 const noWalk = t('No mapped walk to a reviewed destination.', 'Kävelyreittiä tarkistettuun kohteeseen ei löytynyt kartta-aineistosta.');
-export function recreationReading(mm) {
-  if (!Number.isFinite(mm)) return noWalk;
-  const rounded = mm >= 10000 ? Math.round(mm / 10000) * 10000 : mm;
-  return t('about ', 'noin ') + reading(rounded);
-}
+export const shoreActivityLabel = t('Shore activity', 'Mitä haluat tehdä rannalla?');
+export const shoreActivities = [
+  ['any', t('Walk or swim', 'Kävellä tai uida')],
+  ['path', t('Walk along the shore', 'Kävellä rantaa pitkin')],
+  ['bathing', t('Visit a public swimming beach or pier', 'Käydä uimarannalla tai uimalaiturilla')]
+];
+export const coverageNote = t('Only reviewed shores and parks are shown. Other places may be closer.',
+  'Mukana ovat tarkistetut rannat ja puistot. Lähempänä voi olla muita kohteita.');
 
-function resultGroup(label, matches, onRoute, open) {
+function resultGroup(key, label, matches, onRoute, open) {
   const details = document.createElement('details'), summary = document.createElement('summary');
   const first = matches[0];
   details.open = open;
   summary.textContent = label + ' · ' + (first?.endpoint
-    ? first.name + ' · ' + recreationReading(first.distanceMm)
+    ? first.name + ' · ' + reading(first.distanceMm)
     : matches.length ? noWalk : t('No reviewed destinations yet.', 'Ei vielä tarkistettuja kohteita.'));
   const list = document.createElement('ul');
   for (const place of matches) {
     const item = document.createElement('li'), link = document.createElement('a');
     link.href = place.source;
     link.textContent = place.name;
-    item.append(link, ' · ' + (place.endpoint ? recreationReading(place.distanceMm) : noWalk));
+    item.append(link, ' · ' + (place.endpoint ? reading(place.distanceMm) : noWalk));
     if (place.endpoint) {
       const button = document.createElement('button');
       button.type = 'button';
       button.textContent = t('Show route', 'Näytä reitti');
       button.setAttribute('aria-label', button.textContent + ' · ' + place.name);
-      button.onclick = () => onRoute(place);
+      button.onclick = () => onRoute(place, key);
       item.append(' ', button);
     }
     list.append(item);
@@ -152,27 +155,19 @@ function resultGroup(label, matches, onRoute, open) {
 
 export function recreationPanel(graphVersion, onRoute, initialActivity, onActivity) {
   const panel = $('recreation'), results = $('recreation-results'), activity = $('shore-activity');
-  $('recreation-title').textContent = t('Walks to public shores and parks · pilot', 'Kävelymatkat yleisille rannoille ja puistoihin · kokeilu');
-  $('recreation-note').textContent = t(
-    'The nearest reviewed destination is shown first. Other places may be closer. Set their importance to include these walks in the map score.',
-    'Lähin tarkistettu kohde näkyy ensin. Lähempänä voi olla muita kohteita. Voit ottaa matkat mukaan kartan pisteisiin säätämällä niiden tärkeyttä.');
-  $('shore-activity-label').textContent = t('What would you like to do by the water?', 'Mitä haluat tehdä rannalla?');
-  options(activity, [
-    ['any', t('Either activity', 'Kumpi tahansa')],
-    ['path', t('Walk along the shore', 'Kävellä rantaa pitkin')],
-    ['bathing', t('Visit a public beach or bathing pier', 'Käydä uimarannalla tai uimalaiturilla')]
-  ], initialActivity);
+  $('recreation-title').textContent = t('Explore shore and park routes', 'Katso rantojen ja puistojen reitit');
+  $('recreation-note').textContent = t('Choose a place to see the walk to its access point.', 'Valitse kohde, niin näet kävelyreitin sen kulkupisteeseen.');
+  $('shore-activity-label').textContent = shoreActivityLabel;
+  options(activity, shoreActivities, initialActivity);
   const groups = Object.entries(nearestRecreationLabels);
   let current = null, requested = null;
   function display() {
     const expanded = Array.from(results.children, item => item.open);
     results.replaceChildren(...groups.map(([key, label], i) =>
-      resultGroup(label, reviewedDestinations(current.places, key, activity.value), onRoute, expanded[i])));
+      resultGroup(key, label, reviewedDestinations(current.places, key, activity.value), onRoute, expanded[i])));
   }
   activity.onchange = () => {
-    onRoute(null);
     onActivity(activity.value);
-    if (current?.places) display();
   };
   async function show() {
     if (!current || !panel.open || requested === current) return;
@@ -195,12 +190,16 @@ export function recreationPanel(graphVersion, onRoute, initialActivity, onActivi
     }
   }
   panel.ontoggle = () => panel.open ? show() : onRoute(null);
-  return (h, pin) => {
+  return (h, pin, selectedActivity) => {
+    const activityChanged = activity.value !== selectedActivity || current?.activity !== selectedActivity;
+    activity.value = selectedActivity;
     panel.hidden = !h;
     if ((current?.h ?? null) !== h) {
       current = h ? { h, pin } : null;
       results.replaceChildren();
     }
+    if (current) current.activity = selectedActivity;
+    if (activityChanged && current?.places) display();
     show();
   };
 }

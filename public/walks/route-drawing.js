@@ -54,12 +54,13 @@ export function drawRoutes(context, routes, toScreen, width, height) {
   g.textAlign = 'left';
   g.textBaseline = 'middle';
   for (const line of lines) {
-    if (!line.label) continue;
+    const label = line.mapLabel ?? line.label;
+    if (!label) continue;
     // When a route ends outside the viewport, keep its label on the visible section.
     const anchor = line.screen.findLast(visible);
     if (!anchor) continue;
     const [x, y] = anchor;
-    const w = Math.min(width - margin * 2, Math.ceil(g.measureText(line.label).width) + 13),
+    const w = Math.min(width - margin * 2, Math.ceil(g.measureText(label).width) + 13),
       h = 18;
     const slots = [];
     for (let tier = 0; tier <= boxes.length + 1; tier++) {
@@ -90,7 +91,7 @@ export function drawRoutes(context, routes, toScreen, width, height) {
     g.fillRect(left, top, w, h);
     g.strokeRect(left + 0.5, top + 0.5, w - 1, h - 1);
     g.fillStyle = '#29392f';
-    g.fillText(line.label, left + 6, top + h / 2 + 0.5, w - 11);
+    g.fillText(label, left + 6, top + h / 2 + 0.5, w - 11);
   }
   g.restore();
   return boxes;

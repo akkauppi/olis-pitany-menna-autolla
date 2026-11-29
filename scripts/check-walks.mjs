@@ -71,9 +71,9 @@ try {
     assert.match(await example.locator('#home-description').innerText(), /Estimated first leg/);
     await example.waitForFunction(() => document.querySelectorAll('.route-choice').length === 12);
     assert.match(await example.locator('#home-dist').innerText(), /465 m/);
-    assert.equal(await example.locator('.school-stages').evaluate(el => el.open), false);
+    assert.equal(await example.locator('.school-stages').isHidden(), true);
     assert.equal(await example.getByRole('slider', { name: 'Schools', exact: true }).inputValue(), '5');
-    await example.locator('.school-stages summary').click();
+    await example.locator('.school-toggle').click();
     for (const [name, weight] of [['Primary school (grades 1–6)', '2'], ['Lower secondary school (grades 7–9)', '2'], ['General upper secondary school', '1']]) {
       const slider = example.getByRole('slider', { name, exact: true });
       assert(await slider.isVisible());
@@ -165,14 +165,20 @@ try {
     await example.goto(url + '?building=101843289C&lang=fi');
     await ready(example);
     await example.locator('#recreation-title').click();
+    const parkRoute = example.locator('#route-choices button').filter({ hasText: 'Lähin tarkistettu puisto' });
+    await parkRoute.click();
+    assert.equal(await parkRoute.getAttribute('aria-pressed'), 'true');
+    assert.match(await parkRoute.innerText(), /571 m/);
+    await parkRoute.press('Space');
+    assert.equal(await parkRoute.getAttribute('aria-pressed'), 'false');
     const park = example.locator('#recreation-results summary').filter({ hasText: 'Lähin tarkistettu puisto' });
     await park.waitFor();
-    assert.match(await park.innerText(), /Oittaan Angry Birds -puisto.*noin 570 m/s);
+    assert.match(await park.innerText(), /Oittaan Angry Birds -puisto.*571 m/s);
     const lake = example.locator('#recreation-results details').nth(1);
     await lake.locator('summary').click();
     for (const [activity, name, walk] of [
-      ['path', 'Oittaan rantapolku', 'noin 510 m'],
-      ['bathing', 'Oittaan uimaranta', 'noin 550 m']
+      ['path', 'Oittaan rantapolku', '512 m'],
+      ['bathing', 'Oittaan uimaranta', '549 m']
     ]) {
       await example.selectOption('#shore-activity', activity);
       assert((await lake.locator('summary').innerText()).includes(name));
@@ -196,7 +202,22 @@ try {
     assert.match(await lakeRow.innerText(), /Oittaan uimaranta/);
     assert.equal(await lakeRow.locator('td').last().innerText(), '5');
     await example.click('#sites-mode');
+    await example.selectOption('#business-category', 'lake');
+    assert.equal(await example.inputValue('#site-shore-activity'), 'bathing');
+    await example.waitForFunction(() => document.querySelectorAll('#rank-rows tr').length === 2);
+    await example.selectOption('#site-shore-activity', 'path');
+    await example.waitForFunction(() => document.querySelectorAll('#rank-rows tr').length === 1);
+    assert.match(await example.locator('#rank-rows').innerText(), /Oittaan rantapolku/);
+    await example.selectOption('#business-category', 'park');
+    await example.waitForFunction(() => document.querySelectorAll('#rank-rows tr').length === 4);
+    assert(await example.locator('#site-shore-activity').isHidden());
+    await example.click('#homes-mode');
+    await example.locator('#recreation-title').waitFor();
+    assert.equal(await example.inputValue('#shore-activity'), 'path');
+    assert.equal(await example.inputValue('#priority-shore-activity'), 'path');
+    await example.click('#sites-mode');
     await example.selectOption('#business-category', 'sea');
+    await example.selectOption('#site-shore-activity', 'bathing');
     await example.fill('#site-search', 'Matinkylän uimaranta');
     const beach = example.locator('#rank-rows button').filter({ hasText: 'Matinkylän uimaranta' });
     await beach.click();
@@ -249,7 +270,7 @@ try {
   assert.equal(await p.locator('#headline').textContent(), 'Olis pitäny mennä autolla?');
   assert.equal(
     await p.locator('#subtitle').textContent(),
-    'Espoolainen hypoteesi, testattuna rakennus kerrallaan'
+    'Katso, mihin kodista pääsee kävellen Espoossa.'
   );
   assert.equal(await p.inputValue('#rule'), 'smooth');
   assert.equal(await p.inputValue('#colour-mode'), 'relative');
@@ -444,7 +465,7 @@ try {
   assert.match(await p.locator('#home-dist').innerText(), /9.9 km/);
   assert.match(await p.locator('#home-dist').innerText(), /17 km/);
   await p.selectOption('#rule', 'decay');
-  assert.equal(await p.locator('#home-score').innerText(), 'Service access · 1 / 100');
+  assert.equal(await p.locator('#home-score').innerText(), 'Walking access · 1 / 100');
   await p.click('#drop-home');
   await p.locator('#score-map canvas').press('Enter');
   assert.equal(await p.inputValue('#home-list'), 'point');

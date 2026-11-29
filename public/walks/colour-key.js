@@ -7,7 +7,7 @@ export const displayScore = (value) =>
 
 export function scoreReading(scale, raw, city) {
   const relativeLabel = city ? t('Espoo comparison', 'Espoo-vertailu') : t('Area comparison', 'Aluevertailu');
-  const absoluteLabel = t('Service access', 'Saavutettavuus');
+  const absoluteLabel = t('Walking access', 'Saavutettavuus');
   const absolute = displayScore(raw) + ' / 100';
   const relative = displayScore(scale.comparison(raw)) + ' / 100';
   const normalized = scale.mode === 'relative';
@@ -55,7 +55,7 @@ export function colourKey(state, save, render, city) {
         'relative',
         city ? t('Relative to Espoo', 'Suhteessa Espooseen') : t('Relative to study', 'Suhteessa alueeseen')
       ],
-      ['fixed', t('Service access', 'Saavutettavuus')]
+      ['fixed', t('Walking access', 'Saavutettavuus')]
     ],
     state.colourMode
   );
@@ -95,6 +95,8 @@ export function colourKey(state, save, render, city) {
         ? t('Apartment catchment colour key', 'Asuntomäärien väriselite')
         : t('Walkability score colour key', 'Kävelypisteiden väriselite')
     );
+    $('legend-details').hidden = sites;
+    $('legend-title').textContent = t('How to read the scale', 'Miten asteikkoa luetaan?');
     if (sites) {
       $('map-legend').textContent = t(
         'Marker colours compare apartment counts across the selected category. Rust marks homes within reach of the selected site.',
@@ -105,13 +107,13 @@ export function colourKey(state, save, render, city) {
       if (!relative) {
         basis = t(
           'Fixed bands show the same access ranges across profiles and areas.',
-          'Kiinteässä asteikossa saavutettavuusluokat ovat samat eri profiileilla ja alueilla.'
+          'Mitä tummempi väri, sitä lähempänä tärkeät kohteet ovat kävellen. Asteikko on sama koko kartalla.'
         );
       } else if (scale.rule === 'smooth') {
         basis = city
           ? t(
               'Darker colours mean better walking access compared with other homes in Espoo.',
-              'Mitä tummempi väri, sitä paremmin palvelut ovat kävellen saavutettavissa muihin espoolaiskoteihin verrattuna.'
+              'Tummempi väri kertoo paremmista kävelyetäisyyksistä sinulle tärkeisiin kohteisiin suhteessa muihin Espoon koteihin.'
             )
           : t(
               'Scores compare walks with typical access in this study.',
@@ -128,20 +130,17 @@ export function colourKey(state, save, render, city) {
               'Värit näyttävät sijoituksen tutkimusalueen pistejakaumassa.'
             );
       }
+      $('map-legend').textContent = basis;
+      const explanation = [];
       if (scale.rule === 'smooth') {
-        basis +=
-          ' ' +
-          t('A walk at your target distance earns half credit.', 'Tavoitematkalla saa puolet pisteistä.');
+        explanation.push(t('A walk at your target distance earns half credit.', 'Tavoitematkalla saa puolet pisteistä.'));
+        if (relative) explanation.push(t('50 marks the comparison midpoint, based on the median scored building.',
+          '50 on vertailuasteikon keskikohta, joka perustuu pisteytettyjen rakennusten mediaaniin.'));
       }
-      $('map-legend').textContent =
-        basis +
-        (city
-          ? ' ' +
-            t(
-              '250 m cells use the apartment-weighted mean access score.',
-              '250 metrin ruudun väri perustuu asuntojen määrällä painotettuun saavutettavuuden keskiarvoon.'
-            )
-          : '');
+      if (city) explanation.push(t('Each grid cell shows the average access score weighted by apartment count.',
+        'Ruudun väri kertoo rakennusten keskimääräisen saavutettavuuden asuntomäärillä painotettuna.'));
+      $('legend-note').textContent = explanation.join(' ');
+      $('legend-details').hidden = !explanation.length;
     }
   };
 }

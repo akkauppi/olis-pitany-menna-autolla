@@ -4,7 +4,7 @@ import { serviceGroups } from '../atlas/service-catalogue.js';
 import { cityPointAccess, cityCustomDistances, cityRoutes } from '../atlas/workplaces.js';
 import { loadCityHomes, CITY_CATEGORIES } from './city-data.js';
 import { aggregate, evaluateHome, groupHomes } from './city-scores.js';
-import { recreationPanel, recreationReading, watersideSection, recreationLabels, nearestRecreationLabels, recreationCategories, recreationPois, recreationSites,
+import { recreationPanel, coverageNote, shoreActivities, shoreActivityLabel, watersideSection, recreationLabels, nearestRecreationLabels, recreationCategories, recreationPlaces, recreationPois, recreationSites,
   indexRecreationHomes, pinRecreation, recreationDistances } from './recreation.js';
 import { buildingInspector } from './building-inspector.js';
 import { residentialScale } from './colour-scale.js';
@@ -204,10 +204,10 @@ export async function startCity(picker) {
   }
   const overlay = routeOverlay(schedule, frameRoutes);
   let recreationRoute = null;
-  function selectRecreationRoute(place) {
+  function selectRecreationRoute(place, category) {
     if (place) {
-      if (recreationRoute?.place === place) frameRoutes(overlay.visible().filter(r => r.key === 'recreation').flatMap(r => r.points));
-      recreationRoute = { home: pin || homes[homeIndex], place };
+      if (recreationRoute?.place === place) frameRoutes(overlay.visible().filter(r => r.key === category).flatMap(r => r.points));
+      recreationRoute = { home: pin || homes[homeIndex], place, category };
       $('score-map').querySelector('canvas').focus();
     } else {
       if (!recreationRoute) return;
@@ -221,13 +221,15 @@ export async function startCity(picker) {
     scoreKey = '';
     schedule();
   }
-  const showRecreation = recreationPanel(metadata.graphVersion, selectRecreationRoute, state.shoreActivity, activity => {
+  function changeShoreActivity(activity) {
+    selectRecreationRoute(null);
     state.shoreActivity = activity;
-    $('priority-shore-activity').value = activity;
+    activitySelect.value = activity;
     save();
     applyRecreation();
-  });
-  $('service-routes').textContent = t('Back to service routes', 'Palaa palvelureitteihin');
+  }
+  const showRecreation = recreationPanel(metadata.graphVersion, selectRecreationRoute, state.shoreActivity, changeShoreActivity);
+  $('service-routes').textContent = t('Show all routes', 'Näytä kaikki reitit');
   $('service-routes').onclick = () => {
     selectRecreationRoute(null);
     $('score-map').querySelector('canvas').focus();
@@ -235,7 +237,7 @@ export async function startCity(picker) {
   const sites = citySites(homes, [...osm, ...recreationPois], state, save, schedule, (p, z) => {
     anchor = p;
     map.focus(p, z);
-  });
+  }, changeShoreActivity);
   const jobs = setupJobs(jobData, state, {
     save,
     point: () => state.homePoint ?? null,
@@ -248,18 +250,19 @@ export async function startCity(picker) {
   const showKey = colourKey(state, save, schedule, true);
   let referenceScores, homeScale;
   const activityControl = document.createElement('label');
-  activityControl.append($('shore-activity-label').textContent);
-  const activitySelect = $('shore-activity').cloneNode(true);
+  activityControl.append(shoreActivityLabel);
+  const activitySelect = document.createElement('select');
   activitySelect.id = 'priority-shore-activity';
-  activitySelect.value = state.shoreActivity;
-  activitySelect.onchange = () => {
-    $('shore-activity').value = activitySelect.value;
-    $('shore-activity').dispatchEvent(new Event('change'));
-  };
+  options(activitySelect, shoreActivities, state.shoreActivity);
+  activitySelect.onchange = () => changeShoreActivity(activitySelect.value);
   activityControl.append(activitySelect);
-  const syncProfile = profileControls(state, save, schedule, schedule, recreationLabels, activityControl);
-  $('recreation-coverage').textContent = t('Shore and park distances use the reviewed pilot sites. Other places may be closer.',
-    'Rantojen ja puistojen matkat perustuvat kokeilussa tarkistettuihin kohteisiin. Lähempänä voi olla muita kohteita.');
+  const shoreControls = document.createDocumentFragment();
+  const reviewNote = document.createElement('p');
+  reviewNote.className = 'explain';
+  reviewNote.textContent = coverageNote;
+  shoreControls.append(activityControl, reviewNote);
+  const syncProfile = profileControls(state, save, schedule, schedule, recreationLabels, shoreControls);
+  $('recreation-coverage').textContent = coverageNote;
   function nearby(p) {
     const candidates = [];
     for (const cell of cells) if (separation(p, cell.point) <= 2200 ** 2) candidates.push(...cell.indices);
@@ -448,7 +451,7 @@ export async function startCity(picker) {
     const h = pin || (homeIndex !== null ? homes[homeIndex] : null),
       selected = h?.point || state.homePoint || (inspectedId ? anchor : null);
     inspector.show(inspectedId, homeIndex == null ? null : homes[homeIndex]);
-    showRecreation(h, Boolean(pin));
+    showRecreation(h, Boolean(pin), state.shoreActivity);
     const items = h ? destinations(h) : [];
     $('recreation-coverage').hidden = !h;
     $('home-head').closest('table').hidden = !items.length;
@@ -457,18 +460,12 @@ export async function startCity(picker) {
     if (recreationRoute?.home !== h) recreationRoute = null;
     const recreation = recreationRoute?.place;
     $('service-routes').hidden = !recreation;
-    const section = watersideSection(recreation);
-    $('shore-map-key').hidden = !recreation;
-    if (recreation) $('shore-map-key').textContent = section.length
-      ? t('The solid line shows your walk, the ring marks arrival, and the dashes follow the reviewed waterside path.',
-          'Yhtenäinen viiva näyttää kävelyreitin ja rengas saapumiskohdan. Katkoviiva näyttää tarkistetun rantapolun.')
-      : t('The ring marks where the measured walk ends.', 'Rengas osoittaa, mihin mitattu kävelyreitti päättyy.');
     const paths = recreation
-      ? [{ key: 'recreation', title: recreation.name, site: recreation.endpoint, distance: recreation.distanceMm }]
+      ? [{ key: recreationRoute.category, title: recreation.name, site: recreation.endpoint, distance: recreation.distanceMm }]
       : items.filter(d => d.site && d.distance != null && d.distance >= 0);
     const useEntry = h && !pin;
     overlay.set(
-      h ? JSON.stringify([h.point, h.node, paths.map(d => [d.key, d.site.point, d.distance])]) : null,
+      h ? JSON.stringify([h.point, h.node, recreation?.id, paths.map(d => [d.key, d.site.point, d.distance])]) : null,
       async () => {
         const entry = useEntry ? {
           graphVersion: metadata.graphVersion, node: h.node, connectorMm: h.connectorMm,
@@ -478,12 +475,21 @@ export async function startCity(picker) {
           entry, recreation ? metadata.graphVersion : null);
         return traced.map((r, i) => {
           const style = routeStyle(r.id, paths[i].title, r.distanceMm);
-          if (recreation) style.label = recreation.name + ' · ' + recreationReading(r.distanceMm);
+          if (!recreation && recreationLabels[r.id]) style.mapLabel = recreationLabels[r.id] + ' · ' + reading(r.distanceMm);
           return { ...r, ...style };
         });
       },
       Boolean(recreation)
     );
+    const visibleRoutes = overlay.visible();
+    const isolated = visibleRoutes.length === 1 ? visibleRoutes[0] : null;
+    const endpoint = isolated && h?.recreation?.[recreationCategories.indexOf(isolated.key)]?.site;
+    const place = recreation || (endpoint && recreationPlaces.find(p => p.id === endpoint.place));
+    const section = place ? watersideSection(recreation || { ...place, endpoint }) : [];
+    $('shore-map-key').hidden = !place;
+    if (place) $('shore-map-key').textContent = section.length
+      ? t('The ring marks arrival. Dashes show the waterside path.', 'Rengas näyttää saapumiskohdan. Katkoviiva näyttää rantapolun.')
+      : t('The ring marks where the walk ends.', 'Rengas näyttää, mihin kävelyreitti päättyy.');
     const score = h ? (pin ? pinAccessScore() : statistics.scores[homeIndex]) : null;
     showCalculation(items, state, score, homeScale);
     showCellCalculation(homeIndex === null ? null : cells[homes[homeIndex].cell], homes, statistics, homeScale);
@@ -509,7 +515,7 @@ export async function startCity(picker) {
       $('area-mean').textContent = cellRating.secondary;
     }
     $('area-denominator').textContent =
-      t('Average service access', 'Saavutettavuuden keskiarvo') +
+      t('Average walking access', 'Saavutettavuuden keskiarvo') +
       ' · ' +
       displayScore(statistics.mean) +
       t(' / 100, weighted across ', ' / 100, painotettu asuntomäärillä. Mukana ') +
@@ -568,7 +574,7 @@ export async function startCity(picker) {
     $('home-list').disabled = menu.length === 1;
     options($('home-list'), menu, pin || pinPending ? 'point' : h?.id || '');
     tableHeader('home-head', [
-      t('Category', 'Palvelu'),
+      t('Type of place', 'Kohdetyyppi'),
       t('Nearest destination', 'Lähin kohde'),
       t('Walk', 'Kävelymatka'),
       t('Importance', 'Tärkeys')
@@ -595,7 +601,7 @@ export async function startCity(picker) {
       selectedHomeId: inspectedId,
       drop: placingHome,
       watersideSection: section,
-      routes: overlay.visible()
+      routes: visibleRoutes
     };
   }
   function render() {

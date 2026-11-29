@@ -141,6 +141,7 @@
               </div>
               <div class="map-foot">
                 <span id="map-legend"></span>
+                <details id="legend-details"><summary id="legend-title"></summary><p id="legend-note"></p></details>
               </div>
               <p id="area-denominator" class="explain"></p>
               <p id="map-hint" class="explain"></p>
@@ -231,7 +232,7 @@
         </footer>
       </div>
     </main>
-    <dialog id="score-method">
+    <dialog id="score-method" aria-labelledby="method-heading">
       <div class="dialog-head">
         <span class="kicker">ESPOO / ESBO</span><button id="method-close">✕</button>
       </div>
