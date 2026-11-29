@@ -164,8 +164,17 @@ try {
     await ready(example);
     assert.equal(await example.inputValue('#rule'), 'threshold');
     assert.equal(await example.locator('#summary-score').textContent(), 'Espoo comparison · 36 / 100');
+    await example.goto(url + '?pro=1&building=101843289C&lang=fi');
+    await ready(example);
+    await example.locator('#calc-title').click();
+    const fixedBenchmark = await example.locator('#benchmark-preview').innerText();
+    assert.match(fixedBenchmark, /espoo_everyday_v1.*15–100/);
+    await example.selectOption('#profile', 'everyday');
+    assert.equal(await example.locator('#benchmark-preview').innerText(), fixedBenchmark);
+    assert.match(await example.locator('#calc-rows tr').first().innerText(), /41,7\s*%/);
     await example.goto(url + '?building=101843289C&lang=fi');
     await ready(example);
+    assert.equal(await example.locator('#benchmark-preview').isHidden(), true);
     await example.locator('#recreation-title').click();
     const parkRoute = example.locator('#route-choices button').filter({ hasText: 'Lähin tarkistettu puisto' });
     await parkRoute.click();

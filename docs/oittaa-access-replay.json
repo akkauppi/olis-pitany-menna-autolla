@@ -1,0 +1,249 @@
+{
+  "schema": "espoo-access-replay/v1",
+  "buildingId": "101843289C",
+  "originResolved": true,
+  "housingVersion": "espoo-homes-008bafd6247233f5",
+  "graphVersion": "espoo-walk-e2bae4e941a72bb0",
+  "serviceVersion": "8a69ef31fdcd9fabcedb5138c8443e171c964dac2786e2fcaad8d8337ee0700a",
+  "parkEdition": "espoo_park_pilot/a0345e9b300894f4e113156e77d9d3d60c04ec43d384acf6d0e412240f44800a",
+  "eligibilityPolicy": "accepted_catalogue_entries_v1",
+  "coveragePolicy": "uncertified_citywide_coverage_v1",
+  "observations": {
+    "grocery": {
+      "routeStatus": "routed",
+      "candidateDistanceM": 3322.524,
+      "destinationId": "way/1029289040",
+      "entranceId": null,
+      "inventoryCoverage": "unknown",
+      "graphCoverage": "unknown",
+      "eligibilityVerified": true,
+      "evidenceId": "espoo-homes-008bafd6247233f5/101843289C/grocery"
+    },
+    "pharmacy": {
+      "routeStatus": "routed",
+      "candidateDistanceM": 4041.769,
+      "destinationId": "node/10187940420",
+      "entranceId": null,
+      "inventoryCoverage": "unknown",
+      "graphCoverage": "unknown",
+      "eligibilityVerified": true,
+      "evidenceId": "espoo-homes-008bafd6247233f5/101843289C/pharmacy"
+    },
+    "library": {
+      "routeStatus": "routed",
+      "candidateDistanceM": 3717.981,
+      "destinationId": "servicemap/15422",
+      "entranceId": null,
+      "inventoryCoverage": "unknown",
+      "graphCoverage": "unknown",
+      "eligibilityVerified": true,
+      "evidenceId": "espoo-homes-008bafd6247233f5/101843289C/library"
+    },
+    "bus": {
+      "routeStatus": "routed",
+      "candidateDistanceM": 101.963,
+      "destinationId": "hsl/2634263",
+      "entranceId": null,
+      "inventoryCoverage": "unknown",
+      "graphCoverage": "unknown",
+      "eligibilityVerified": true,
+      "evidenceId": "espoo-homes-008bafd6247233f5/101843289C/bus"
+    },
+    "rail": {
+      "routeStatus": "routed",
+      "candidateDistanceM": 5474.415,
+      "destinationId": "hsl/2611502",
+      "entranceId": null,
+      "inventoryCoverage": "unknown",
+      "graphCoverage": "unknown",
+      "eligibilityVerified": true,
+      "evidenceId": "espoo-homes-008bafd6247233f5/101843289C/rail"
+    },
+    "park": {
+      "routeStatus": "routed",
+      "candidateDistanceM": 570.943,
+      "destinationId": "oittaaPark",
+      "entranceId": "2999936739",
+      "eligibilityVerified": true,
+      "inventoryCoverage": "partial",
+      "graphCoverage": "unknown",
+      "evidenceId": "espoo_park_pilot/a0345e9b300894f4e113156e77d9d3d60c04ec43d384acf6d0e412240f44800a/oittaaPark"
+    }
+  },
+  "benchmark": {
+    "profile": {
+      "profileId": "espoo_everyday_v1",
+      "weights": {
+        "grocery": 5,
+        "pharmacy": 3,
+        "library": 1,
+        "bus": 2,
+        "rail": 1
+      },
+      "halfDistanceM": {
+        "grocery": 500,
+        "pharmacy": 500,
+        "library": 500,
+        "bus": 500,
+        "rail": 500
+      }
+    },
+    "result": {
+      "modelVersion": "exponential_half_distance_v1",
+      "measurementId": "espoo-homes-008bafd6247233f5/espoo-walk-e2bae4e941a72bb0/8a69ef31fdcd9fabcedb5138c8443e171c964dac2786e2fcaad8d8337ee0700a/uncertified_citywide_coverage_v1",
+      "preferenceId": "espoo_everyday_v1",
+      "score": null,
+      "lower": 15.030571686401712,
+      "upper": 100,
+      "scoreIntervalWidth": 84.96942831359829,
+      "knownWeightShare": 0,
+      "categoryContributions": [
+        {
+          "categoryId": "grocery",
+          "normalizedWeight": 0.41666666666666663,
+          "utilityLower": 0.009991742412291667,
+          "utilityUpper": 1,
+          "contributionLower": 0.4163226005121528,
+          "contributionUpper": 41.666666666666664,
+          "reason": "candidate_with_incomplete_coverage",
+          "evidenceId": "espoo-homes-008bafd6247233f5/101843289C/grocery"
+        },
+        {
+          "categoryId": "pharmacy",
+          "normalizedWeight": 0.24999999999999994,
+          "utilityLower": 0.0036864860167095115,
+          "utilityUpper": 1,
+          "contributionLower": 0.09216215041773776,
+          "contributionUpper": 24.999999999999993,
+          "reason": "candidate_with_incomplete_coverage",
+          "evidenceId": "espoo-homes-008bafd6247233f5/101843289C/pharmacy"
+        },
+        {
+          "categoryId": "library",
+          "normalizedWeight": 0.08333333333333333,
+          "utilityLower": 0.005775005356450045,
+          "utilityUpper": 1,
+          "contributionLower": 0.048125044637083704,
+          "contributionUpper": 8.333333333333332,
+          "reason": "candidate_with_incomplete_coverage",
+          "evidenceId": "espoo-homes-008bafd6247233f5/101843289C/library"
+        },
+        {
+          "categoryId": "bus",
+          "normalizedWeight": 0.16666666666666666,
+          "utilityLower": 0.8681847581654646,
+          "utilityUpper": 1,
+          "contributionLower": 14.469745969424407,
+          "contributionUpper": 16.666666666666664,
+          "reason": "candidate_with_incomplete_coverage",
+          "evidenceId": "espoo-homes-008bafd6247233f5/101843289C/bus"
+        },
+        {
+          "categoryId": "rail",
+          "normalizedWeight": 0.08333333333333333,
+          "utilityLower": 0.0005059105692397675,
+          "utilityUpper": 1,
+          "contributionLower": 0.004215921410331395,
+          "contributionUpper": 8.333333333333332,
+          "reason": "candidate_with_incomplete_coverage",
+          "evidenceId": "espoo-homes-008bafd6247233f5/101843289C/rail"
+        }
+      ],
+      "status": "bounded"
+    }
+  },
+  "personal": {
+    "profile": {
+      "profileId": "everyday_plus_park_5_v1",
+      "weights": {
+        "grocery": 5,
+        "pharmacy": 3,
+        "library": 1,
+        "bus": 2,
+        "rail": 1,
+        "park": 5
+      },
+      "halfDistanceM": {
+        "grocery": 500,
+        "pharmacy": 500,
+        "library": 500,
+        "bus": 500,
+        "rail": 500,
+        "park": 500
+      }
+    },
+    "result": {
+      "modelVersion": "exponential_half_distance_v1",
+      "measurementId": "espoo-homes-008bafd6247233f5/espoo-walk-e2bae4e941a72bb0/8a69ef31fdcd9fabcedb5138c8443e171c964dac2786e2fcaad8d8337ee0700a/uncertified_citywide_coverage_v1/espoo_park_pilot/a0345e9b300894f4e113156e77d9d3d60c04ec43d384acf6d0e412240f44800a",
+      "preferenceId": "everyday_plus_park_5_v1",
+      "score": null,
+      "lower": 23.9382499081686,
+      "upper": 100,
+      "scoreIntervalWidth": 76.0617500918314,
+      "knownWeightShare": 0,
+      "categoryContributions": [
+        {
+          "categoryId": "grocery",
+          "normalizedWeight": 0.2941176470588235,
+          "utilityLower": 0.009991742412291667,
+          "utilityUpper": 1,
+          "contributionLower": 0.29387477683210783,
+          "contributionUpper": 29.411764705882348,
+          "reason": "candidate_with_incomplete_coverage",
+          "evidenceId": "espoo-homes-008bafd6247233f5/101843289C/grocery"
+        },
+        {
+          "categoryId": "pharmacy",
+          "normalizedWeight": 0.1764705882352941,
+          "utilityLower": 0.0036864860167095115,
+          "utilityUpper": 1,
+          "contributionLower": 0.06505563558899137,
+          "contributionUpper": 17.64705882352941,
+          "reason": "candidate_with_incomplete_coverage",
+          "evidenceId": "espoo-homes-008bafd6247233f5/101843289C/pharmacy"
+        },
+        {
+          "categoryId": "library",
+          "normalizedWeight": 0.058823529411764705,
+          "utilityLower": 0.005775005356450045,
+          "utilityUpper": 1,
+          "contributionLower": 0.033970619743823795,
+          "contributionUpper": 5.88235294117647,
+          "reason": "candidate_with_incomplete_coverage",
+          "evidenceId": "espoo-homes-008bafd6247233f5/101843289C/library"
+        },
+        {
+          "categoryId": "bus",
+          "normalizedWeight": 0.11764705882352941,
+          "utilityLower": 0.8681847581654646,
+          "utilityUpper": 1,
+          "contributionLower": 10.213938331358406,
+          "contributionUpper": 11.76470588235294,
+          "reason": "candidate_with_incomplete_coverage",
+          "evidenceId": "espoo-homes-008bafd6247233f5/101843289C/bus"
+        },
+        {
+          "categoryId": "rail",
+          "normalizedWeight": 0.058823529411764705,
+          "utilityLower": 0.0005059105692397675,
+          "utilityUpper": 1,
+          "contributionLower": 0.002975944524939808,
+          "contributionUpper": 5.88235294117647,
+          "reason": "candidate_with_incomplete_coverage",
+          "evidenceId": "espoo-homes-008bafd6247233f5/101843289C/rail"
+        },
+        {
+          "categoryId": "park",
+          "normalizedWeight": 0.2941176470588235,
+          "utilityLower": 0.4531667764040914,
+          "utilityUpper": 1,
+          "contributionLower": 13.328434600120334,
+          "contributionUpper": 29.411764705882348,
+          "reason": "candidate_with_incomplete_coverage",
+          "evidenceId": "espoo_park_pilot/a0345e9b300894f4e113156e77d9d3d60c04ec43d384acf6d0e412240f44800a/oittaaPark"
+        }
+      ],
+      "status": "bounded"
+    }
+  }
+}

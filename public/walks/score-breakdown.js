@@ -1,4 +1,5 @@
 import { locale, t } from '../atlas/i18n.js';
+import { normalizedShares } from './access-score.js';
 import { walkCredit } from '../atlas/service-score.js';
 import { $, reading, rowInto, tableHeader } from './controls.js';
 
@@ -23,6 +24,8 @@ export function showCalculation(items, state, score, scale) {
   $('calculation').hidden = !items.length;
   if (!items.length) return;
   const total = items.reduce((sum, item) => sum + item.weight, 0);
+  const shares = normalizedShares(items.map(item => item.weight));
+  const percent = new Intl.NumberFormat(locale, { style: 'percent', maximumFractionDigits: 1 });
   const ruleText = {
     smooth: t('Each target distance walked halves the distance points.', 'Etäisyyspisteet puolittuvat jokaista kuljettua tavoitematkaa kohti.'),
     decay: t('Distance points fall linearly from 100 to zero at the limit.', 'Etäisyyspisteet laskevat tasaisesti sadasta nollaan matkarajalla.'),
@@ -31,14 +34,14 @@ export function showCalculation(items, state, score, scale) {
   $('calc-rule').textContent = ruleText[state.rule] + ' ' + t('Local destinations', 'Lähikohteet') + ' ' + state.limit + ' m' +
     (state.jobs.length ? ' · ' + t('workplaces', 'työpaikat') + ' ' + state.workLimit + ' m' : '') + '. ' +
     t('Points added = distance points × importance ÷ total importance.', 'Osuus tuloksesta = etäisyyspisteet × tärkeys ÷ tärkeyslukujen summa.');
-  tableHeader('calc-head', [t('Destination', 'Kohde'), t('Walk', 'Matka'), t('Distance points', 'Etäisyyspisteet'), t('Importance', 'Tärkeys'), t('Points added', 'Osuus pisteinä')]);
+  tableHeader('calc-head', [t('Destination', 'Kohde'), t('Walk', 'Matka'), t('Distance points', 'Etäisyyspisteet'), t('Share of total', 'Osuus painotuksesta'), t('Importance', 'Tärkeys'), t('Points added', 'Osuus pisteinä')]);
   const body = $('calc-rows');
   body.replaceChildren();
-  for (const item of items) {
+  for (const [i, item] of items.entries()) {
     const limit = item.workplace ? state.workLimit : state.limit;
     const points = 100 * walkCredit(item.distance, limit * 1000, state.rule);
     rowInto(body, [item.title, item.pending ? t('Calculating…', 'Lasketaan…') : reading(item.distance >= 0 ? item.distance : null),
-      number(item.pending ? NaN : points), number(item.weight), number(Number.isFinite(score) ? points * item.weight / total : NaN)]);
+      number(item.pending ? NaN : points), shares ? percent.format(shares[i]) : '—', number(item.weight), number(Number.isFinite(score) && shares ? points * shares[i] : NaN)]);
   }
   $('calc-total').textContent = t('Total importance', 'Tärkeyslukujen summa') + ' ' + number(total) + ' · ' +
     t('Walking access', 'Saavutettavuus') + ' ' + number(score) + '/100. ' +

@@ -1,0 +1,56 @@
+// Run from any directory. Output is self-contained JSON for the selected home.
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+import { decodeCityHomes } from '../public/walks/city-data.js';
+import { benchmarkInputs, evaluateBenchmark } from '../public/walks/benchmark-replay.js';
+import { EVERYDAY_BENCHMARK, prepareProfile, scoreBuilding } from '../public/walks/access-score.js';
+import { openWorkplaceGraph } from '../public/atlas/workplace-worker.js';
+import { packCitySites } from '../public/atlas/city-routing.js';
+import { recreationDistances, recreationPois, recreationSites, reviewedDestinations, shoreModel } from '../public/walks/recreation.js';
+
+function readAsset(file) {
+  return readFileSync(new URL('../public/atlas/' + file, import.meta.url));
+}
+function unpack(file) {
+  const data = gunzipSync(readAsset(file));
+  return data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength);
+}
+const buildingId = process.argv[2] ?? '101843289C';
+const { homes, metadata } = decodeCityHomes(unpack('city-homes.bin.gz'));
+const home = homes.find(h => h.id === buildingId);
+if (!home) throw Error('Building absent from the housing snapshot: ' + buildingId);
+const catalogue = JSON.parse(readAsset('espoo-services.json'));
+const graph = openWorkplaceGraph(unpack('espoo-walk.bin.gz'));
+if (shoreModel.graph !== metadata.graphVersion || graph.metadata.version !== metadata.graphVersion || catalogue.version !== metadata.serviceVersion ||
+    catalogue.graphVersion !== metadata.graphVersion) throw Error('Snapshot version mismatch');
+const parks = recreationPois.filter(p => p.recreationCategories.includes('park'));
+const parkGeometry = parks.map(p => [p.id, p.accessPointIds, p.accessPoints]);
+const parkDigest = createHash('sha256').update(JSON.stringify(parkGeometry)).digest('hex');
+const parkEdition = 'espoo_park_pilot/' + parkDigest;
+const inputs = benchmarkInputs(home, metadata, catalogue.services);
+const personal = {
+  profileId: 'everyday_plus_park_5_v1',
+  weights: { ...EVERYDAY_BENCHMARK.weights, park: 5 },
+  halfDistanceM: { ...EVERYDAY_BENCHMARK.halfDistanceM, park: 500 }
+};
+const candidates = inputs.originResolved
+  ? recreationDistances(graph.city.access(home.point, packCitySites(recreationSites), false, home)) : [];
+const nearest = reviewedDestinations(candidates, 'park', 'any').find(place =>
+  Number.isFinite(place.distanceMm) && place.distanceMm >= 0);
+const observations = { ...inputs.observations, park: {
+  routeStatus: nearest ? 'routed' : 'destination_unresolved',
+  candidateDistanceM: nearest ? nearest.distanceMm / 1000 : null,
+  destinationId: nearest?.id ?? null, entranceId: nearest?.endpoint?.id ?? null,
+  eligibilityVerified: Boolean(nearest), inventoryCoverage: 'partial', graphCoverage: 'unknown',
+  evidenceId: parkEdition + '/' + (nearest?.id ?? 'unresolved')
+} };
+console.log(JSON.stringify({
+  schema: 'espoo-access-replay/v1', buildingId, originResolved: inputs.originResolved,
+  housingVersion: metadata.version, graphVersion: metadata.graphVersion, serviceVersion: metadata.serviceVersion,
+  parkEdition, eligibilityPolicy: 'accepted_catalogue_entries_v1',
+  coveragePolicy: 'uncertified_citywide_coverage_v1', observations,
+  benchmark: { profile: EVERYDAY_BENCHMARK, result: evaluateBenchmark(inputs) },
+  personal: { profile: personal, result: scoreBuilding(prepareProfile(personal), observations,
+    { ...inputs, measurementId: inputs.measurementId + '/' + parkEdition }) }
+}, null, 2));

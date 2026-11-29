@@ -129,6 +129,11 @@ test('citywide 500 m union agrees with the housing archive for every service cat
   const sites = packCitySites(
     services.map((s) => ({ id: s.id, point: project([s.lon, s.lat], 'EPSG:3879') }))
   );
+  const metro = packCitySites(services.filter(s => s.stationId === 'station/metro/Aalto-yliopisto')
+    .map(s => ({ id: s.id, point: project([s.lon, s.lat]) })));
+  const station = graph.city.catchments(houses, metro, 750, metro.ids);
+  assert.deepEqual(station.counts, [421, 98]);
+  assert.equal(station.union, 500);
   for (const [g, category] of CITY_CATEGORIES.entries()) {
     const subset = services.filter(
       (s) =>

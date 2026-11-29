@@ -2,6 +2,8 @@
 
 The [research memo on scoring](espoo-scoring-research-memo.md) explains both map scales with worked examples from Oittaa, Luonnottarenpolku, a housing grid cell and Aalto-yliopisto metro.
 
+The [scoring migration decision](access-score-migration.md) documents the fixed Everyday benchmark in the research preview, its evidence bounds and how to reproduce a building-level result.
+
 ## Residential locations
 
 For each residential building or map pin, the browser finds the nearest mapped destination in each service category by directed walking distance. Both endpoint connectors contribute to the length. Public scoring halves credit at each multiple of the chosen walking distance. At a 500 m target, a 500 m walk earns 50% and a 1 km walk earns 25%. Services use a common 250–1,000 m target. The two optional workplaces share a separate 1–10 km target. Pro mode can also reproduce the strict cutoff and the earlier linear decrease to zero at the limit.

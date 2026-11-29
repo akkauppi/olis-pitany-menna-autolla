@@ -3,6 +3,7 @@ import { project, extent } from '../atlas/spatial.js';
 import { serviceGroups } from '../atlas/service-catalogue.js';
 import { cityPointAccess, cityCustomDistances, cityRoutes } from '../atlas/workplaces.js';
 import { loadCityHomes, CITY_CATEGORIES } from './city-data.js';
+import { benchmarkInputs, evaluateBenchmark } from './benchmark-replay.js';
 import { aggregate, evaluateHome, groupHomes } from './city-scores.js';
 import { recreationPanel, shoreModel, coverageNote, shoreActivities, shoreActivityLabel, watersideSection, recreationLabels, nearestRecreationLabels, recreationCategories, recreationPlaces, recreationPois, recreationSites,
   indexRecreationHomes, pinRecreation, recreationDistances } from './recreation.js';
@@ -21,6 +22,7 @@ import {
   options,
   reading,
   settings,
+  proMode,
   profileControls,
   readingLink,
   tableHeader,
@@ -492,6 +494,18 @@ export async function startCity(picker) {
       : t('The ring marks where the walk ends.', 'Rengas näyttää, mihin kävelyreitti päättyy.');
     const score = h ? (pin ? pinAccessScore() : statistics.scores[homeIndex]) : null;
     showCalculation(items, state, score, homeScale);
+    const preview = $('benchmark-preview');
+    preview.hidden = !(proMode && h && !pin);
+    if (!preview.hidden) {
+      const benchmark = evaluateBenchmark(benchmarkInputs(h, metadata, source.services));
+      const format = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
+      preview.textContent = t('Everyday benchmark (research preview)', 'Arjen asioinnin vertailutaso (tutkimusesikatselu)') +
+        ' · espoo_everyday_v1 · ' + (benchmark.lower == null
+          ? t('The building has no resolved walking-network origin.', 'Rakennuksen lähtöpistettä kävelyverkossa ei tunneta.')
+          : format.format(benchmark.lower) + '–' + format.format(benchmark.upper) + '/100. ' +
+            t('Mapped walks give the lower limit. Closer eligible destinations may be missing. This benchmark always uses the same weights and a 500 m half-credit distance.',
+              'Kartoitetut kävelymatkat antavat alarajan. Lähempiä sopivia kohteita saattaa puuttua. Vertailutasossa käytetään aina samoja painotuksia ja 500 metrin puoliintumismatkaa.'));
+    }
     showCellCalculation(homeIndex === null ? null : cells[homes[homeIndex].cell], homes, statistics, homeScale);
     const rating = scoreReading(homeScale, score, true);
     const selectedCell = gridSelected && homeIndex !== null ? cells[homes[homeIndex].cell] : null;

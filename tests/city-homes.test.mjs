@@ -6,6 +6,8 @@ import { gunzipSync } from 'node:zlib';
 import { MinHeap } from '../public/atlas/model.js';
 import { project } from '../public/atlas/spatial.js';
 import { openWorkplaceGraph } from '../public/atlas/workplace-worker.js';
+import { HOME_PROFILES } from '../public/atlas/service-score.js';
+import { evaluateHome, aggregate, groupHomes } from '../public/walks/city-scores.js';
 import { CITY_CATEGORIES, decodeCityHomes } from '../public/walks/city-data.js';
 
 const base = new URL('../public/atlas/', import.meta.url);
@@ -129,4 +131,24 @@ test('ordinary forward shortest paths from sampled homes independently identify 
       assert.deepEqual([h.distances[k], h.nearest[k]], [best?.distance ?? null, best?.index ?? -1]);
     }
   }
+});
+
+test('published residential examples retain their legacy scores at the recorded settings', () => {
+  const evaluate = (id, rule) => evaluateHome({
+    weights: HOME_PROFILES.find(p => p.id === id).weights, limit: 500, workLimit: 3000, jobs: [], rule
+  }, null, false);
+  const [six, eight] = ['101591243V', '101591241T'].map(id => homes.find(h => h.id === id));
+  for (const [rule, a, b] of [['smooth', 45.38100, 44.55454], ['threshold', 33.33333, 9.52381]]) {
+    const family = evaluate('family', rule);
+    assert.ok(Math.abs(family(six) - a) < .00001);
+    assert.ok(Math.abs(family(eight) - b) < .00001);
+  }
+  const cells = groupHomes(homes);
+  const cell = homes.find(h => h.id === '103376566X').cell;
+  assert.deepEqual(cells[cell].indices.map(i => [homes[i].id, homes[i].units]).sort(),
+    [['101474776V', 1], ['103376566X', 67]]);
+  const everyday = evaluate('everyday', 'smooth');
+  const result = aggregate(homes, cells, everyday);
+  assert.ok(Math.abs(result.cellScores[cell] - 50.90408) < .00001);
+  assert.ok(Math.abs(everyday(homes.find(h => h.id === '101843289C')) - 15.03057) < .00001);
 });
