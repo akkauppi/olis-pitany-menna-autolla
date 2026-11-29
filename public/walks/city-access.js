@@ -2,9 +2,11 @@
 import { prepareProfile, prepareComponentEvidence, scoreBuilding } from './access-score.js';
 import { ordinaryObservation, coverageEdition } from './benchmark-replay.js';
 import { aggregatePopulation, buildWeightedReference } from './access-population.js';
+import { SCHOOL_STAGES, schoolWeights } from '../atlas/service-score.js';
 import { CITY_CATEGORIES } from './city-data.js';
 import { recreationCategories, shoreModel } from './recreation.js';
 
+const eligibilityPolicy = 'accepted_espoo_destinations_v1';
 export const REFERENCE_POLICY = 'registered_apartments_complete_recorded_routes_midrank_v1';
 
 function canonical(value) {
@@ -16,13 +18,23 @@ export function identity(kind, specification) {
   return kind + '/' + JSON.stringify(canonical(specification));
 }
 
+function validSchoolGroup(group, weights) {
+  if (!group || !Number.isFinite(group.budget) || group.budget < 0 ||
+      !Array.isArray(group.shares) || group.shares.length !== SCHOOL_STAGES.length ||
+      !group.shares.every(n => Number.isFinite(n) && n >= 0)) return false;
+  if (group.budget > 0 && !group.shares.some(n => n > 0)) return false;
+  const expected = schoolWeights(group.budget, group.shares);
+  return SCHOOL_STAGES.every(key => Math.abs(expected[key] - (weights[key] ?? 0)) <=
+    8 * Number.EPSILON * Math.max(1, group.budget));
+}
+
 export function cityScenario(state, metadata) {
   const jobs = state.jobs.map(({id, lon, lat}) => ({id, lon, lat})).sort((a,b) => a.id.localeCompare(b.id));
   const custom = state.includeCustom ? state.custom.map(({id, point}) => ({id, point})).sort((a,b) => a.id.localeCompare(b.id)) : [];
   const measurement = {
     graph: metadata.graphVersion, housing: metadata.version, housingPayload: metadata.payloadSha256,
     service: metadata.serviceVersion, serviceFile: metadata.servicesSha256,
-    coverage: coverageEdition, shore: shoreModel.edition, park: 'espoo_four_reviewed_parks_2026_11',
+    eligibility: eligibilityPolicy, coverage: coverageEdition, shore: shoreModel.edition, park: 'espoo_four_reviewed_parks_2026_11',
     shoreActivity: state.shoreActivity, includeCustom: state.includeCustom, destinations: custom, workplaces: jobs
   };
   const weights = { ...state.weights, ...state.recreationWeights, ...Object.fromEntries(state.jobs.map(j=>[j.id,j.weight])) };
@@ -32,13 +44,15 @@ export function cityScenario(state, metadata) {
     personalDestinationCounts: { custom: custom.length, ...Object.fromEntries(jobs.map(j => [j.id, 1])) } };
   let profile = prepareProfile(specification);
   const normalizedWeights = Object.fromEntries((profile.categories ?? []).map(c => [c.categoryId, c.normalizedWeight]));
+  const stageWeights = SCHOOL_STAGES.map(key => weights[key] ?? 0);
+  const schoolGroup = { budget: stageWeights.reduce((sum,n) => sum+n, 0), shares: state.schoolShares ?? stageWeights };
   const preference = { model: profile.modelVersion ?? null, rule: state.rule, weights, normalizedWeights,
-    halfDistanceM, eligibility: 'accepted_espoo_destinations_v1' };
+    halfDistanceM, schoolGroup };
   const measurementId = identity('measurement', measurement);
   const preferenceId = identity('preference', preference);
   specification.profileId = preferenceId;
   profile.profileId = preferenceId;
-  if (state.schoolShares?.every(v=>v===0) && ['primary','lowerSecondary','upperSecondary'].some(k => weights[k]>0))
+  if (profile.status === 'valid' && !validSchoolGroup(schoolGroup, weights))
     profile = { status: 'invalid', profileId: preferenceId, reason: 'invalid_group_weights' };
   const referenceId = identity('reference', [metadata.version, measurementId, preferenceId, REFERENCE_POLICY]);
   return { measurement, preference, measurementId, preferenceId, referenceId, specification, profile };
@@ -151,6 +165,8 @@ export function replayCitySelection(record) {
   if (s.referenceId !== identity('reference', [s.measurement.housing, s.measurementId, s.preferenceId, REFERENCE_POLICY]) || s.measurement.coverage !== coverageEdition ||
       record.context.graphVersion !== s.measurement.graph || record.context.serviceVersion !== s.measurement.service)
     throw Error('Unsupported or incompatible scoring edition.');
+  if (s.measurement.eligibility !== eligibilityPolicy) throw Error('Unsupported destination eligibility policy.');
+  if (!validSchoolGroup(s.preference.schoolGroup,s.preference.weights)) throw Error('Invalid replay school subdivision.');
   if (record.context.originId !== (record.buildingId ?? 'pin/'+record.point.join(',')) ||
       JSON.stringify(record.context.originPoint) !== JSON.stringify(record.point)) throw Error('Origin mismatch.');
   for (const obs of Object.values(record.observations)) {

@@ -5,7 +5,7 @@ import { gunzipSync } from 'node:zlib';
 import { EVERYDAY_BENCHMARK } from '../public/walks/access-score.js';
 import { benchmarkInputs, evaluateBenchmark } from '../public/walks/benchmark-replay.js';
 import {
-  assessCityHome, calculateCityStatistics, cityScenario, cityStatistics,
+  assessCityHome, calculateCityStatistics, cityScenario, cityStatistics, identity, REFERENCE_POLICY,
   createCityRowCache, pendingCityStatistics, replayCitySelection
 } from '../public/walks/city-access.js';
 import { decodeCityHomes } from '../public/walks/city-data.js';
@@ -198,4 +198,19 @@ test('public selection replay validates canonical identities, editions, origin a
     assert.throws(() => replayCitySelection(altered));
   }
   assert.equal(Object.keys(record.observations).length, Object.keys(EVERYDAY_BENCHMARK.weights).length);
+});
+
+test('eligibility belongs to measurements and replay rejects a positive school budget with no shares', () => {
+  const family = { ...state, weights: {primary:2,lowerSecondary:1,upperSecondary:1}, schoolShares:[2,1,1] };
+  const s = cityScenario(family,metadata);
+  assert.equal(s.profile.status,'valid');
+  assert.equal(s.measurementId,scenario.measurementId);
+  assert.ok(s.measurement.eligibility);
+  const record = { buildingId:oittaa.id, point:oittaa.point, scenario:s, ...assessCityHome(oittaa,0,s,family,sources) };
+  assert.deepEqual(replayCitySelection(record),record.result);
+  const bad = structuredClone(record);
+  bad.scenario.preference.schoolGroup.shares.fill(0);
+  bad.scenario.preferenceId = identity('preference',bad.scenario.preference);
+  bad.scenario.referenceId = identity('reference',[metadata.version,s.measurementId,bad.scenario.preferenceId,REFERENCE_POLICY]);
+  assert.throws(() => replayCitySelection(bad), /school subdivision/);
 });

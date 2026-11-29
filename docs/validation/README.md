@@ -11,6 +11,14 @@ The public Espoo city map and the research preview now use one residential score
 | Which upper bounds can we improve? | Regional HSL boarding coordinates and a conservative geometric lower bound narrow 164,962 apartments across 37,569 buildings. No new exact nearest route is certified. | [Coverage records, comparison and reproducible geometric bound](coverage/README.md) |
 | What does a building comparison explain? | Similar totals can conceal different contributions. Espoon keskus minus Karakallio ranges from −4.07 to +4.11 points across the weight box. Individual homes in each area also differ. | [District distribution and concentration](sensitivity/districts.csv) · [Worked building pair](sensitivity/building-comparison.json) |
 
+## Implications for the research diary
+
+Espoonlahti contains 6.12% of the registered apartments and 27.36% of apartments with no measured Everyday routes. Excluding buildings with incomplete routes therefore changes which places a comparison represents. The residential-egress trial isolates one modelling choice from the housing count and destination list. Its large local effect identifies where checking access rights would have the most value.
+
+The bus evidence illustrates a second kind of curation finding. A regional list of boarding points can rule out some extremely short walks while leaving the actual nearest walk uncertain. For shore or park access, the equivalent evidence needs an explicit definition of a usable destination, its accessible extent or entrances and a geographically bounded search for omissions. A collection of attractive, verified examples can support a provisional score while leaving that last question open.
+
+Of 48 pairs with a baseline gap below one point, 47 can reverse under simultaneous weight changes. Reading the component contributions and the spread among buildings is especially important for those pairs. The one-point band is a descriptive choice. [Preference results by initial gap](sensitivity/joint-summary.json)
+
 ## Reading and reproducing a public result
 
 The default value is access to recorded destinations when every active walk is measured. The separate interval describes supported nearest access. Unknown active categories keep their weights. Area intervals keep the full registered apartment denominator, including unresolved origins. Building, grid, district, legend, tooltip and exported values use that interpretation. Fixed raw bands and an ochre interval style distinguish map values. The optional city comparison uses apartment-weighted midranks for complete recorded-candidate scores under the selected profile. The legend names the conditional cohort and its full-stock denominator. Zero-apartment test pins can be compared with this distribution.
@@ -33,7 +41,7 @@ npm run test:e2e
 node scripts/check-city-evidence.mjs /tmp/espoo-visual
 ```
 
-The historical district tables retain their original coverage and can be byte-compared against the original report. The sensitivity table holds suitabilities and housing fixed while changing preferences. The coverage run changes only the evidence about attainable upper bounds. The egress trial changes only permitted residential first legs. The three audit directories retain separate source and data manifests. [Original district audit](../district-access/README.md) · [Public Oittaa replay](public/oittaa.json) · [Public browser checks](public/visual/checks.json)
+The historical district tables retain their original coverage and can be byte-compared against the original report. The sensitivity table holds suitabilities and housing fixed while changing preferences. The coverage run changes only the evidence about attainable upper bounds. The egress trial changes only permitted residential first legs. The three audit directories retain separate source and data manifests. [Original district audit](../district-access/README.md) · [Historical replay source and checksums](historical-replay.json) · [Public Oittaa replay](public/oittaa.json) · [Public browser checks](public/visual/checks.json)
 
 ## Evidence still needed
 
