@@ -1,3 +1,4 @@
+import { loadCityWater } from './city-water.js';
 import { lang, t } from './i18n.js';
 import { readSource } from './source-requests.js';
 import { readBuildings } from './building-query.js';
@@ -59,7 +60,7 @@ export function installAreaPicker(trigger, { scoring = false } = {}) {
   <h2>${t('Choose a neighbourhood', 'Valitse tutkimusalue')}</h2><p>${t('Choose a district, then click the map to position your study square.', 'Valitse kaupunginosa ja sijoita tutkimusruutu napsauttamalla karttaa.')}</p>
   <div class="area-fields"><label>${t('Go to district', 'Siirry kaupunginosaan')}<select id="area-district"></select></label><label>${t('Square width', 'Ruudun leveys')}<select id="area-size"><option>500</option><option>750</option><option selected>1000</option><option>1500</option></select> m</label></div>
   <div class="locator"><canvas id="area-map" aria-label="${t('District locator. The coordinates below can also position the square.', 'Kaupunginosakartta. Voit sijoittaa ruudun myös alla olevilla koordinaateilla.')}"></canvas><div class="locator-zoom"><button type="button" id="area-minus" aria-label="${t('Zoom out', 'Loitonna')}">−</button><button type="button" id="area-plus" aria-label="${t('Zoom in', 'Lähennä')}">+</button></div></div>
-  <div class="map-credits">Espoo · HSY · ${t('Statistics Finland', 'Tilastokeskus')} · <a href="./data-sources.html?lang=${lang}">${t('Data and licences', 'Aineistot ja lisenssit')}</a></div>
+  <div class="map-credits">Espoo · HSY · <span id="locator-water-credit"></span> <a href="./data-sources.html?lang=${lang}">${t('Data and licences', 'Aineistot ja lisenssit')}</a></div>
   <div class="area-fields"><label>${t('Latitude', 'Leveysaste')}<input id="area-lat" type="number" step="any" min="59.75" max="60.50" required></label><label>${t('Longitude', 'Pituusaste')}<input id="area-lon" type="number" step="any" min="24.15" max="25.10" required></label></div>
   <label class="network-choice">${t('Walking network', 'Kävelyverkko')} <select id="area-network"><option value="snapshot">${t('Espoo snapshot · fast', 'Tallennettu Espoon verkko · nopea')}</option><option value="live">${t('Fetch current OpenStreetMap', 'Hae ajantasainen OpenStreetMap')}</option></select></label>
   <fieldset><legend>${t('Apartment weights', 'Asuntomäärät')}</legend><p>${t('Use recorded unit counts, including recorded zeros.', 'Käytä rekisterin huoneistomääriä, myös kirjattuja nollia.')}</p><label><input type="checkbox" id="area-estimate"> ${t('Estimate missing counts in residential buildings', 'Arvioi asuinrakennusten puuttuvat huoneistomäärät')}</label>
@@ -76,7 +77,7 @@ export function installAreaPicker(trigger, { scoring = false } = {}) {
     span = 7500,
     active,
     job;
-  let pathCache = [];
+  let pathCache = [], water;
   function ringPath(rings) {
     const p = new Path2D();
     for (const r of rings) {
@@ -95,19 +96,26 @@ export function installAreaPicker(trigger, { scoring = false } = {}) {
     canvas.width = w * dpr;
     canvas.height = h * dpr;
     g.scale(dpr, dpr);
-    g.fillStyle = '#c5dcd8';
+    g.fillStyle = water ? '#ecece2' : '#c5dcd8';
     g.fillRect(0, 0, w, h);
     const scale = Math.min(w, h) / span;
     g.save();
     g.translate(w / 2, h / 2);
     g.scale(scale, scale);
     g.translate(-camera[0], camera[1]);
-    for (const [d, p] of pathCache) {
+    for (const [d, land, boundary] of pathCache) {
+      const p = water ? boundary : land;
       g.fillStyle = d.id === active ? '#dedfc4' : '#f1efe2';
       g.fill(p, 'evenodd');
       g.lineWidth = 0.8 / scale;
       g.strokeStyle = '#9aa99b';
       g.stroke(p);
+    }
+    if (water) {
+      g.save();
+      g.scale(1,-1);
+      water.draw(g,[camera[0]-w/(2*scale),camera[1]-h/(2*scale),camera[0]+w/(2*scale),camera[1]+h/(2*scale)]);
+      g.restore();
     }
     const b = studyBox(point, Number(el('area-size').value));
     g.fillStyle = 'rgba(190,82,43,.23)';
@@ -149,6 +157,8 @@ export function installAreaPicker(trigger, { scoring = false } = {}) {
     try {
       if (!locator) {
         locator = globalThis.ATLAS_DISTRICTS || (await fetch('./atlas/districts.json').then((r) => r.json()));
+        water = await loadCityWater().catch(() => null);
+        el('locator-water-credit').textContent = water ? 'Syke · MML ·' : t('Generalised shoreline ·','Yleistetty rantaviiva ·');
         pathCache = locator.districts.map((d) => [d, ringPath(d.landRings), ringPath(d.rings)]);
         el('area-district').replaceChildren(
           new Option('—', ''),

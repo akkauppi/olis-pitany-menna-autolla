@@ -1,0 +1,1587 @@
+{
+  "geometrySha256": "6e3c653b23bed9a7bd45e31bf1afe66a7e56908ef030fe2fd49b79977344249c",
+  "housing": "espoo-homes-008bafd6247233f5",
+  "graph": "espoo-walk-e2bae4e941a72bb0",
+  "universe": "Points inside Espoo district polygons. Water polygon interiors only.",
+  "homes": {
+    "Espoo": {
+      "population": 37576,
+      "oldWater": 522,
+      "newWater": 1,
+      "waterToLand": 522,
+      "landToWater": 1
+    },
+    "Bodom": {
+      "population": 104,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Espoon keskus": {
+      "population": 1321,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Espoonkartano": {
+      "population": 270,
+      "oldWater": 5,
+      "newWater": 0,
+      "waterToLand": 5,
+      "landToWater": 0
+    },
+    "Espoonlahti": {
+      "population": 936,
+      "oldWater": 1,
+      "newWater": 0,
+      "waterToLand": 1,
+      "landToWater": 0
+    },
+    "Gumböle": {
+      "population": 257,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Haukilahti": {
+      "population": 503,
+      "oldWater": 3,
+      "newWater": 0,
+      "waterToLand": 3,
+      "landToWater": 0
+    },
+    "Henttaa": {
+      "population": 393,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Högnäs": {
+      "population": 88,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Järvenperä": {
+      "population": 923,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Kaitaa": {
+      "population": 1099,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Kalajärvi": {
+      "population": 745,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Karakallio": {
+      "population": 323,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Karhusuo": {
+      "population": 532,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Karvasmäki": {
+      "population": 118,
+      "oldWater": 8,
+      "newWater": 0,
+      "waterToLand": 8,
+      "landToWater": 0
+    },
+    "Kauklahti": {
+      "population": 690,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Kaupunginkallio": {
+      "population": 485,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Kilo": {
+      "population": 1288,
+      "oldWater": 60,
+      "newWater": 0,
+      "waterToLand": 60,
+      "landToWater": 0
+    },
+    "Kolmperä": {
+      "population": 92,
+      "oldWater": 1,
+      "newWater": 0,
+      "waterToLand": 1,
+      "landToWater": 0
+    },
+    "Kunnarla": {
+      "population": 99,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Kurttila": {
+      "population": 1027,
+      "oldWater": 1,
+      "newWater": 0,
+      "waterToLand": 1,
+      "landToWater": 0
+    },
+    "Kuurinniitty": {
+      "population": 447,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Laajalahti": {
+      "population": 636,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Laaksolahti": {
+      "population": 2828,
+      "oldWater": 1,
+      "newWater": 0,
+      "waterToLand": 1,
+      "landToWater": 0
+    },
+    "Lahnus": {
+      "population": 358,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Lakisto": {
+      "population": 40,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Latokaski": {
+      "population": 1413,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Leppävaara": {
+      "population": 1003,
+      "oldWater": 23,
+      "newWater": 0,
+      "waterToLand": 23,
+      "landToWater": 0
+    },
+    "Lintuvaara": {
+      "population": 1997,
+      "oldWater": 4,
+      "newWater": 0,
+      "waterToLand": 4,
+      "landToWater": 0
+    },
+    "Lippajärvi": {
+      "population": 678,
+      "oldWater": 38,
+      "newWater": 0,
+      "waterToLand": 38,
+      "landToWater": 0
+    },
+    "Luukki": {
+      "population": 47,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Mankkaa": {
+      "population": 1826,
+      "oldWater": 4,
+      "newWater": 0,
+      "waterToLand": 4,
+      "landToWater": 0
+    },
+    "Matinkylä": {
+      "population": 1455,
+      "oldWater": 5,
+      "newWater": 1,
+      "waterToLand": 5,
+      "landToWater": 1
+    },
+    "Muurala": {
+      "population": 603,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Niipperi": {
+      "population": 705,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Niittykumpu": {
+      "population": 394,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Nupuri": {
+      "population": 293,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Nuuksio": {
+      "population": 51,
+      "oldWater": 1,
+      "newWater": 0,
+      "waterToLand": 1,
+      "landToWater": 0
+    },
+    "Nöykkiö": {
+      "population": 1992,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Olari": {
+      "population": 1654,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Otaniemi": {
+      "population": 57,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Perusmäki": {
+      "population": 833,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Pohjois-Tapiola": {
+      "population": 867,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Röylä": {
+      "population": 130,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Saunalahti": {
+      "population": 1772,
+      "oldWater": 8,
+      "newWater": 0,
+      "waterToLand": 8,
+      "landToWater": 0
+    },
+    "Sepänkylä": {
+      "population": 377,
+      "oldWater": 137,
+      "newWater": 0,
+      "waterToLand": 137,
+      "landToWater": 0
+    },
+    "Siikajärvi": {
+      "population": 309,
+      "oldWater": 11,
+      "newWater": 0,
+      "waterToLand": 11,
+      "landToWater": 0
+    },
+    "Soukka": {
+      "population": 683,
+      "oldWater": 19,
+      "newWater": 0,
+      "waterToLand": 19,
+      "landToWater": 0
+    },
+    "Suvisaaristo": {
+      "population": 295,
+      "oldWater": 43,
+      "newWater": 0,
+      "waterToLand": 43,
+      "landToWater": 0
+    },
+    "Tapiola": {
+      "population": 506,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Vanha-Nuuksio": {
+      "population": 81,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Vanhakartano": {
+      "population": 252,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Vanttila": {
+      "population": 422,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Velskola": {
+      "population": 25,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Viherlaakso": {
+      "population": 618,
+      "oldWater": 134,
+      "newWater": 0,
+      "waterToLand": 134,
+      "landToWater": 0
+    },
+    "Westend": {
+      "population": 636,
+      "oldWater": 15,
+      "newWater": 0,
+      "waterToLand": 15,
+      "landToWater": 0
+    },
+    "Ämmässuo": {
+      "population": 0,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    }
+  },
+  "homesInsideNewWater": [
+    {
+      "id": "103441072S",
+      "apartments": 2,
+      "point": [
+        25486971.268,
+        6671493.944
+      ],
+      "waterKind": "lake",
+      "inwardMetres": 0.45
+    }
+  ],
+  "apartments": {
+    "Espoo": {
+      "population": 165085,
+      "oldWater": 1415,
+      "newWater": 2,
+      "waterToLand": 1415,
+      "landToWater": 2
+    },
+    "Bodom": {
+      "population": 108,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Espoon keskus": {
+      "population": 11062,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Espoonkartano": {
+      "population": 356,
+      "oldWater": 6,
+      "newWater": 0,
+      "waterToLand": 6,
+      "landToWater": 0
+    },
+    "Espoonlahti": {
+      "population": 10108,
+      "oldWater": 34,
+      "newWater": 0,
+      "waterToLand": 34,
+      "landToWater": 0
+    },
+    "Gumböle": {
+      "population": 515,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Haukilahti": {
+      "population": 3112,
+      "oldWater": 3,
+      "newWater": 0,
+      "waterToLand": 3,
+      "landToWater": 0
+    },
+    "Henttaa": {
+      "population": 4846,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Högnäs": {
+      "population": 95,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Järvenperä": {
+      "population": 2447,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Kaitaa": {
+      "population": 5173,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Kalajärvi": {
+      "population": 1104,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Karakallio": {
+      "population": 3323,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Karhusuo": {
+      "population": 1307,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Karvasmäki": {
+      "population": 368,
+      "oldWater": 20,
+      "newWater": 0,
+      "waterToLand": 20,
+      "landToWater": 0
+    },
+    "Kauklahti": {
+      "population": 2903,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Kaupunginkallio": {
+      "population": 667,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Kilo": {
+      "population": 6133,
+      "oldWater": 98,
+      "newWater": 0,
+      "waterToLand": 98,
+      "landToWater": 0
+    },
+    "Kolmperä": {
+      "population": 99,
+      "oldWater": 1,
+      "newWater": 0,
+      "waterToLand": 1,
+      "landToWater": 0
+    },
+    "Kunnarla": {
+      "population": 102,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Kurttila": {
+      "population": 1686,
+      "oldWater": 1,
+      "newWater": 0,
+      "waterToLand": 1,
+      "landToWater": 0
+    },
+    "Kuurinniitty": {
+      "population": 631,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Laajalahti": {
+      "population": 1451,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Laaksolahti": {
+      "population": 4755,
+      "oldWater": 1,
+      "newWater": 0,
+      "waterToLand": 1,
+      "landToWater": 0
+    },
+    "Lahnus": {
+      "population": 379,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Lakisto": {
+      "population": 224,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Latokaski": {
+      "population": 2938,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Leppävaara": {
+      "population": 18183,
+      "oldWater": 62,
+      "newWater": 0,
+      "waterToLand": 62,
+      "landToWater": 0
+    },
+    "Lintuvaara": {
+      "population": 3929,
+      "oldWater": 5,
+      "newWater": 0,
+      "waterToLand": 5,
+      "landToWater": 0
+    },
+    "Lippajärvi": {
+      "population": 2187,
+      "oldWater": 142,
+      "newWater": 0,
+      "waterToLand": 142,
+      "landToWater": 0
+    },
+    "Luukki": {
+      "population": 56,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Mankkaa": {
+      "population": 3702,
+      "oldWater": 5,
+      "newWater": 0,
+      "waterToLand": 5,
+      "landToWater": 0
+    },
+    "Matinkylä": {
+      "population": 12314,
+      "oldWater": 5,
+      "newWater": 2,
+      "waterToLand": 5,
+      "landToWater": 2
+    },
+    "Muurala": {
+      "population": 1357,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Niipperi": {
+      "population": 1275,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Niittykumpu": {
+      "population": 6814,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Nupuri": {
+      "population": 436,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Nuuksio": {
+      "population": 53,
+      "oldWater": 1,
+      "newWater": 0,
+      "waterToLand": 1,
+      "landToWater": 0
+    },
+    "Nöykkiö": {
+      "population": 3690,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Olari": {
+      "population": 9847,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Otaniemi": {
+      "population": 2785,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Perusmäki": {
+      "population": 1123,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Pohjois-Tapiola": {
+      "population": 3288,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Röylä": {
+      "population": 141,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Saunalahti": {
+      "population": 5673,
+      "oldWater": 8,
+      "newWater": 0,
+      "waterToLand": 8,
+      "landToWater": 0
+    },
+    "Sepänkylä": {
+      "population": 2080,
+      "oldWater": 750,
+      "newWater": 0,
+      "waterToLand": 750,
+      "landToWater": 0
+    },
+    "Siikajärvi": {
+      "population": 324,
+      "oldWater": 12,
+      "newWater": 0,
+      "waterToLand": 12,
+      "landToWater": 0
+    },
+    "Soukka": {
+      "population": 4311,
+      "oldWater": 19,
+      "newWater": 0,
+      "waterToLand": 19,
+      "landToWater": 0
+    },
+    "Suvisaaristo": {
+      "population": 306,
+      "oldWater": 44,
+      "newWater": 0,
+      "waterToLand": 44,
+      "landToWater": 0
+    },
+    "Tapiola": {
+      "population": 9235,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Vanha-Nuuksio": {
+      "population": 81,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Vanhakartano": {
+      "population": 609,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Vanttila": {
+      "population": 958,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Velskola": {
+      "population": 27,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Viherlaakso": {
+      "population": 2859,
+      "oldWater": 183,
+      "newWater": 0,
+      "waterToLand": 183,
+      "landToWater": 0
+    },
+    "Westend": {
+      "population": 1550,
+      "oldWater": 15,
+      "newWater": 0,
+      "waterToLand": 15,
+      "landToWater": 0
+    },
+    "Ämmässuo": {
+      "population": 0,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    }
+  },
+  "networkVertices": {
+    "Espoo": {
+      "population": 321198,
+      "oldWater": 5571,
+      "newWater": 490,
+      "waterToLand": 5282,
+      "landToWater": 201
+    },
+    "Bodom": {
+      "population": 1556,
+      "oldWater": 9,
+      "newWater": 3,
+      "waterToLand": 8,
+      "landToWater": 2
+    },
+    "Espoon keskus": {
+      "population": 15887,
+      "oldWater": 41,
+      "newWater": 1,
+      "waterToLand": 41,
+      "landToWater": 1
+    },
+    "Espoonkartano": {
+      "population": 6242,
+      "oldWater": 540,
+      "newWater": 18,
+      "waterToLand": 540,
+      "landToWater": 18
+    },
+    "Espoonlahti": {
+      "population": 10514,
+      "oldWater": 107,
+      "newWater": 21,
+      "waterToLand": 90,
+      "landToWater": 4
+    },
+    "Gumböle": {
+      "population": 3041,
+      "oldWater": 9,
+      "newWater": 4,
+      "waterToLand": 8,
+      "landToWater": 3
+    },
+    "Haukilahti": {
+      "population": 4592,
+      "oldWater": 257,
+      "newWater": 10,
+      "waterToLand": 248,
+      "landToWater": 1
+    },
+    "Henttaa": {
+      "population": 5659,
+      "oldWater": 32,
+      "newWater": 0,
+      "waterToLand": 32,
+      "landToWater": 0
+    },
+    "Högnäs": {
+      "population": 3350,
+      "oldWater": 7,
+      "newWater": 7,
+      "waterToLand": 3,
+      "landToWater": 3
+    },
+    "Järvenperä": {
+      "population": 4889,
+      "oldWater": 25,
+      "newWater": 2,
+      "waterToLand": 25,
+      "landToWater": 2
+    },
+    "Kaitaa": {
+      "population": 7156,
+      "oldWater": 58,
+      "newWater": 18,
+      "waterToLand": 51,
+      "landToWater": 11
+    },
+    "Kalajärvi": {
+      "population": 4689,
+      "oldWater": 7,
+      "newWater": 1,
+      "waterToLand": 7,
+      "landToWater": 1
+    },
+    "Karakallio": {
+      "population": 5625,
+      "oldWater": 37,
+      "newWater": 0,
+      "waterToLand": 37,
+      "landToWater": 0
+    },
+    "Karhusuo": {
+      "population": 6164,
+      "oldWater": 7,
+      "newWater": 6,
+      "waterToLand": 6,
+      "landToWater": 5
+    },
+    "Karvasmäki": {
+      "population": 2071,
+      "oldWater": 53,
+      "newWater": 0,
+      "waterToLand": 53,
+      "landToWater": 0
+    },
+    "Kauklahti": {
+      "population": 6648,
+      "oldWater": 6,
+      "newWater": 0,
+      "waterToLand": 6,
+      "landToWater": 0
+    },
+    "Kaupunginkallio": {
+      "population": 3582,
+      "oldWater": 2,
+      "newWater": 0,
+      "waterToLand": 2,
+      "landToWater": 0
+    },
+    "Kilo": {
+      "population": 11962,
+      "oldWater": 266,
+      "newWater": 0,
+      "waterToLand": 266,
+      "landToWater": 0
+    },
+    "Kolmperä": {
+      "population": 3634,
+      "oldWater": 17,
+      "newWater": 11,
+      "waterToLand": 16,
+      "landToWater": 10
+    },
+    "Kunnarla": {
+      "population": 1982,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Kurttila": {
+      "population": 4077,
+      "oldWater": 52,
+      "newWater": 10,
+      "waterToLand": 51,
+      "landToWater": 9
+    },
+    "Kuurinniitty": {
+      "population": 2952,
+      "oldWater": 2,
+      "newWater": 0,
+      "waterToLand": 2,
+      "landToWater": 0
+    },
+    "Laajalahti": {
+      "population": 5669,
+      "oldWater": 167,
+      "newWater": 14,
+      "waterToLand": 153,
+      "landToWater": 0
+    },
+    "Laaksolahti": {
+      "population": 8864,
+      "oldWater": 13,
+      "newWater": 3,
+      "waterToLand": 11,
+      "landToWater": 1
+    },
+    "Lahnus": {
+      "population": 6750,
+      "oldWater": 31,
+      "newWater": 50,
+      "waterToLand": 29,
+      "landToWater": 48
+    },
+    "Lakisto": {
+      "population": 5095,
+      "oldWater": 28,
+      "newWater": 0,
+      "waterToLand": 28,
+      "landToWater": 0
+    },
+    "Latokaski": {
+      "population": 7415,
+      "oldWater": 9,
+      "newWater": 0,
+      "waterToLand": 9,
+      "landToWater": 0
+    },
+    "Leppävaara": {
+      "population": 16802,
+      "oldWater": 279,
+      "newWater": 2,
+      "waterToLand": 279,
+      "landToWater": 2
+    },
+    "Lintuvaara": {
+      "population": 9900,
+      "oldWater": 6,
+      "newWater": 0,
+      "waterToLand": 6,
+      "landToWater": 0
+    },
+    "Lippajärvi": {
+      "population": 3450,
+      "oldWater": 200,
+      "newWater": 2,
+      "waterToLand": 200,
+      "landToWater": 2
+    },
+    "Luukki": {
+      "population": 3227,
+      "oldWater": 21,
+      "newWater": 3,
+      "waterToLand": 20,
+      "landToWater": 2
+    },
+    "Mankkaa": {
+      "population": 7114,
+      "oldWater": 24,
+      "newWater": 0,
+      "waterToLand": 24,
+      "landToWater": 0
+    },
+    "Matinkylä": {
+      "population": 9888,
+      "oldWater": 226,
+      "newWater": 87,
+      "waterToLand": 145,
+      "landToWater": 6
+    },
+    "Muurala": {
+      "population": 4800,
+      "oldWater": 8,
+      "newWater": 1,
+      "waterToLand": 8,
+      "landToWater": 1
+    },
+    "Niipperi": {
+      "population": 4029,
+      "oldWater": 10,
+      "newWater": 0,
+      "waterToLand": 10,
+      "landToWater": 0
+    },
+    "Niittykumpu": {
+      "population": 4829,
+      "oldWater": 37,
+      "newWater": 1,
+      "waterToLand": 37,
+      "landToWater": 1
+    },
+    "Nupuri": {
+      "population": 2206,
+      "oldWater": 5,
+      "newWater": 1,
+      "waterToLand": 4,
+      "landToWater": 0
+    },
+    "Nuuksio": {
+      "population": 9260,
+      "oldWater": 39,
+      "newWater": 12,
+      "waterToLand": 37,
+      "landToWater": 10
+    },
+    "Nöykkiö": {
+      "population": 8287,
+      "oldWater": 11,
+      "newWater": 0,
+      "waterToLand": 11,
+      "landToWater": 0
+    },
+    "Olari": {
+      "population": 11284,
+      "oldWater": 49,
+      "newWater": 0,
+      "waterToLand": 49,
+      "landToWater": 0
+    },
+    "Otaniemi": {
+      "population": 8373,
+      "oldWater": 159,
+      "newWater": 47,
+      "waterToLand": 123,
+      "landToWater": 11
+    },
+    "Perusmäki": {
+      "population": 4107,
+      "oldWater": 0,
+      "newWater": 0,
+      "waterToLand": 0,
+      "landToWater": 0
+    },
+    "Pohjois-Tapiola": {
+      "population": 3802,
+      "oldWater": 14,
+      "newWater": 0,
+      "waterToLand": 14,
+      "landToWater": 0
+    },
+    "Röylä": {
+      "population": 3299,
+      "oldWater": 6,
+      "newWater": 2,
+      "waterToLand": 5,
+      "landToWater": 1
+    },
+    "Saunalahti": {
+      "population": 10475,
+      "oldWater": 53,
+      "newWater": 6,
+      "waterToLand": 50,
+      "landToWater": 3
+    },
+    "Sepänkylä": {
+      "population": 2730,
+      "oldWater": 1072,
+      "newWater": 0,
+      "waterToLand": 1072,
+      "landToWater": 0
+    },
+    "Siikajärvi": {
+      "population": 4730,
+      "oldWater": 95,
+      "newWater": 1,
+      "waterToLand": 94,
+      "landToWater": 0
+    },
+    "Soukka": {
+      "population": 6197,
+      "oldWater": 304,
+      "newWater": 23,
+      "waterToLand": 288,
+      "landToWater": 7
+    },
+    "Suvisaaristo": {
+      "population": 3753,
+      "oldWater": 451,
+      "newWater": 73,
+      "waterToLand": 393,
+      "landToWater": 15
+    },
+    "Tapiola": {
+      "population": 8348,
+      "oldWater": 36,
+      "newWater": 4,
+      "waterToLand": 36,
+      "landToWater": 4
+    },
+    "Vanha-Nuuksio": {
+      "population": 2915,
+      "oldWater": 14,
+      "newWater": 2,
+      "waterToLand": 14,
+      "landToWater": 2
+    },
+    "Vanhakartano": {
+      "population": 1587,
+      "oldWater": 5,
+      "newWater": 2,
+      "waterToLand": 4,
+      "landToWater": 1
+    },
+    "Vanttila": {
+      "population": 4699,
+      "oldWater": 5,
+      "newWater": 2,
+      "waterToLand": 5,
+      "landToWater": 2
+    },
+    "Velskola": {
+      "population": 3524,
+      "oldWater": 104,
+      "newWater": 9,
+      "waterToLand": 98,
+      "landToWater": 3
+    },
+    "Viherlaakso": {
+      "population": 3921,
+      "oldWater": 336,
+      "newWater": 0,
+      "waterToLand": 336,
+      "landToWater": 0
+    },
+    "Westend": {
+      "population": 2809,
+      "oldWater": 222,
+      "newWater": 31,
+      "waterToLand": 199,
+      "landToWater": 8
+    },
+    "Ämmässuo": {
+      "population": 846,
+      "oldWater": 1,
+      "newWater": 1,
+      "waterToLand": 1,
+      "landToWater": 1
+    }
+  },
+  "structureCheck": {
+    "verticesOnTaggedWays": 137,
+    "byTag": {
+      "bridge": 50,
+      "tunnel": 1,
+      "pier": 91,
+      "ford": 0
+    },
+    "withoutTheseTags": 353,
+    "osmNodeIdsWithoutTheseTags": [
+      25181021,
+      60574592,
+      271737132,
+      289292199,
+      296647291,
+      299769824,
+      299769825,
+      299769838,
+      303076180,
+      303076181,
+      303076183,
+      303077657,
+      303077662,
+      327445200,
+      327445206,
+      327445212,
+      336212357,
+      338559697,
+      338559698,
+      338559700,
+      418375044,
+      418847712,
+      418847714,
+      488588814,
+      560916927,
+      654556895,
+      815481971,
+      815482056,
+      876209804,
+      946786545,
+      970985186,
+      972505461,
+      972529528,
+      972529557,
+      981132572,
+      981132576,
+      981132579,
+      981132651,
+      981132666,
+      1104420193,
+      1104420196,
+      1104420198,
+      1104420227,
+      1104420234,
+      1104420236,
+      1139720922,
+      1139721539,
+      1259623229,
+      1358065935,
+      1376275244,
+      1415574748,
+      1430316752,
+      1600576555,
+      1803932575,
+      2039942500,
+      2039942519,
+      2039942536,
+      2039942574,
+      2039977913,
+      2039977959,
+      2039977986,
+      2039978020,
+      2039978086,
+      2450847257,
+      2499285039,
+      2554058123,
+      2631684375,
+      2631684380,
+      2632524514,
+      2798725698,
+      2898565617,
+      3413978092,
+      3688280025,
+      3688409419,
+      3868873894,
+      3868873895,
+      3924519864,
+      4102504261,
+      4102504265,
+      4102504272,
+      4140760296,
+      4148442073,
+      4148442076,
+      4148442081,
+      4244397437,
+      4280207127,
+      4280223376,
+      4280223378,
+      4280223379,
+      4280223381,
+      4280225600,
+      4280225601,
+      4280225602,
+      4280226892,
+      4280232476,
+      4280232479,
+      4280232486,
+      4280232689,
+      4280232698,
+      4280232699,
+      4280232706,
+      4280232707,
+      4280232716,
+      4280232718,
+      4280232723,
+      4280232733,
+      4280232741,
+      4280232744,
+      4280232752,
+      4280232760,
+      4280232764,
+      4280232772,
+      4280249223,
+      4280249279,
+      4280250208,
+      4326534345,
+      4362058460,
+      4495437904,
+      4741727474,
+      4741761309,
+      4784310421,
+      4784310422,
+      4784310424,
+      4784310425,
+      4784310426,
+      4792113807,
+      4792113808,
+      4792113809,
+      4792113810,
+      5034785513,
+      5051633749,
+      5051633750,
+      5229798871,
+      5234507183,
+      5286071795,
+      5536798755,
+      5651495422,
+      5651495423,
+      5651495424,
+      5765584387,
+      5765584390,
+      5765584391,
+      6021796088,
+      6021796089,
+      6021796091,
+      6021796101,
+      6021796102,
+      6021796103,
+      6423490162,
+      6423490163,
+      6423494400,
+      6423494481,
+      6485551625,
+      6485551683,
+      6485551684,
+      6485551788,
+      6512726719,
+      6512726720,
+      6512726721,
+      6512726722,
+      6512726723,
+      6512726724,
+      6512726725,
+      6512726726,
+      6512726727,
+      6512726729,
+      6512726739,
+      6512726740,
+      6512726741,
+      6512726742,
+      6600142470,
+      6600142474,
+      6744515840,
+      6744515842,
+      6744515844,
+      6744515845,
+      6744515846,
+      6744515847,
+      6854959853,
+      6931131472,
+      7289547709,
+      7397863147,
+      7416121445,
+      7476911370,
+      7575339159,
+      7575339162,
+      7575367077,
+      7575367078,
+      7575367079,
+      7745184201,
+      7793751487,
+      8062318966,
+      8062318967,
+      8062318968,
+      8063257079,
+      8094702458,
+      8170513647,
+      8170513648,
+      8306788269,
+      8306788271,
+      8339455475,
+      8691635259,
+      8913377265,
+      8913377269,
+      8913377312,
+      8951046076,
+      8951046077,
+      8995780819,
+      8995780820,
+      9081786598,
+      9310348659,
+      9312451300,
+      9312487929,
+      9504349742,
+      9504349743,
+      9504349744,
+      9794675537,
+      9794675538,
+      9794675541,
+      9794675551,
+      9794675580,
+      9794675581,
+      9846548578,
+      9846548580,
+      9927870677,
+      10245660161,
+      10245660162,
+      10245660163,
+      10713036336,
+      10713036337,
+      10713036338,
+      10744951691,
+      10869019213,
+      10869019214,
+      10869019215,
+      10869019216,
+      11117516399,
+      11117516400,
+      11117560018,
+      11117560019,
+      11117560020,
+      11117560021,
+      11244284161,
+      11244284162,
+      11244284163,
+      11244284164,
+      11244284172,
+      11244284174,
+      11244284176,
+      11244284177,
+      11244284178,
+      11244284179,
+      11244284180,
+      11244284210,
+      11244284211,
+      11244284212,
+      11244284213,
+      11244284214,
+      11244284215,
+      11244284216,
+      11244284217,
+      11244284224,
+      11244284225,
+      11244284226,
+      11244284227,
+      11244284228,
+      11398665511,
+      11398725507,
+      11483267867,
+      11607489599,
+      11607489600,
+      11640738392,
+      11818637063,
+      11822616879,
+      11824962330,
+      12022955744,
+      12022955745,
+      12257942773,
+      12299398730,
+      12330465636,
+      12390333219,
+      12390333220,
+      12390333221,
+      12603505004,
+      12754634254,
+      12833020518,
+      12833020519,
+      12833020520,
+      12833020521,
+      12833020522,
+      12833020841,
+      12833251442,
+      12833251443,
+      12833251444,
+      12833251446,
+      12833251447,
+      12833251451,
+      12833251454,
+      12833251455,
+      12833251474,
+      12999063938,
+      12999063939,
+      13027970391,
+      13027970400,
+      13103115297,
+      13103115305,
+      13103115306,
+      13103115315,
+      13103115316,
+      13103115418,
+      13103115424,
+      13103115443,
+      13103115444,
+      13103115445,
+      13103115446,
+      13103115447,
+      13103115448,
+      13103115449,
+      13103115450,
+      13103115451,
+      13103115452,
+      13103115453,
+      13103115454,
+      13103115455,
+      13103115456,
+      13180397873,
+      13197151125,
+      13197151128,
+      13197151129,
+      13257417273,
+      13306890108,
+      13326267213,
+      13326267214,
+      13326267215,
+      13326267216,
+      13326267217,
+      13504656693,
+      13504656694,
+      13504656695,
+      13504656696,
+      13504656697,
+      13504656698,
+      13504656699,
+      13534616213,
+      13586491981,
+      13895614736,
+      13895884209,
+      14019596715,
+      14081724012,
+      14138113143,
+      14138113144,
+      14138113145,
+      14138113146
+    ],
+    "sourceSha256": "f11fba68897cad128759ba2f6fa4748f3e1d5f458fdac6a00a4a4cc1852a3dba"
+  }
+}

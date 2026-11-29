@@ -48,7 +48,7 @@ function landExtent(districts) {
 const touches = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
 const samePoint = (a, b) => a && b && Math.abs(a[0] - b[0]) < 0.01 && Math.abs(a[1] - b[1]) < 0.01;
 
-export function cityMap(container, { districts, homes, cells, cellSize = 250, onPick }) {
+export function cityMap(container, { districts, water, homes, cells, cellSize = 250, onPick }) {
   mounted.get(container)?.destroy();
   const homeIndices = new Map(homes.map((h, i) => [h.id, i]));
   const areas = districts.districts ?? districts;
@@ -167,7 +167,7 @@ export function cityMap(container, { districts, homes, cells, cellSize = 250, on
     return c.scale * cellSize >= 36;
   }
 
-  function backdrop(c, ratio) {
+  function backdrop(c, ratio, close) {
     const [w, s, e, n] = c.bounds;
     g.fillStyle = '#ecece2';
     g.fillRect(0, 0, c.w, c.h);
@@ -175,14 +175,16 @@ export function cityMap(container, { districts, homes, cells, cellSize = 250, on
     const [dx, dy] = c.screen([0, 0]);
     g.setTransform(ratio * c.scale, 0, 0, -ratio * c.scale, ratio * dx, ratio * dy);
     g.fillStyle = '#d3e3df';
-    for (const a of areaPaths) g.fill(a.water, 'evenodd');
+    if (!water) for (const a of areaPaths) g.fill(a.water, 'evenodd');
     g.fillStyle = '#f1f0e3';
     g.strokeStyle = '#abb7a6';
     g.lineWidth = 0.65 / c.scale;
     for (const a of areaPaths) {
-      g.fill(a.land, 'evenodd');
-      g.stroke(a.land);
+      const boundary = water ? a.water : a.land;
+      g.fill(boundary, 'evenodd');
+      g.stroke(boundary);
     }
+    if (close) water?.draw(g,c.bounds);
     if (isDetailed(c)) basemap.draw(g, c.bounds, c.scale, view.selectedHomeId);
     g.restore();
 
@@ -414,8 +416,17 @@ export function cityMap(container, { districts, homes, cells, cellSize = 250, on
           )
       );
     }
-    backdrop(c, ratio);
+    backdrop(c, ratio, close);
     drawHomes(c, close);
+    // Coastal housing cells keep their full population. Paint open water over their
+    // seaward portion at overview scale; individual origins and routes stay visible.
+    if (!close && water) {
+      g.save();
+      const [dx,dy] = c.screen([0,0]);
+      g.setTransform(ratio*c.scale,0,0,-ratio*c.scale,ratio*dx,ratio*dy);
+      water.draw(g,c.bounds);
+      g.restore();
+    }
     const shoreSections = view.shoreSections ?? (view.watersideSection?.length ? [view.watersideSection] : []);
     if (shoreSections.length) {
       g.save();

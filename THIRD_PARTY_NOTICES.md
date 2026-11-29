@@ -10,7 +10,7 @@ The bilingual [map data and licences notice](https://akkauppi.github.io/olis-pit
   retained in `public/fonts/MONO-LICENSE.txt`. Local Fontsource package.
   https://www.jetbrains.com/lp/mono/
 
-Espoo on foot includes derived OSM walking and service extracts under ODbL 1.0, City of Espoo building and district data, Statistics Finland land geometry and HSY grid data under CC BY 4.0. The projected-coordinate conversion uses the extended transverse Mercator implementation from Proj4js under the MIT licence. [Data and attribution](docs/walkability.md) · [OSM graph and build method](docs/atlas-workplaces.md) · [Proj4js licence](public/vendor/PROJ4-LICENSE.txt)
+Espoo on foot includes derived OSM walking and service extracts under ODbL 1.0, City of Espoo building and district data, Statistics Finland land geometry, Ranta10 shoreline data from Syke and MML, and HSY grid data under CC BY 4.0. The projected-coordinate conversion uses the extended transverse Mercator implementation from Proj4js under the MIT licence. [Data and attribution](docs/walkability.md) · [OSM graph and build method](docs/atlas-workplaces.md) · [Proj4js licence](public/vendor/PROJ4-LICENSE.txt)
 
 ## Espoo on foot public destinations
 

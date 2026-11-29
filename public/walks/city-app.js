@@ -1,3 +1,4 @@
+import { loadCityWater } from '../atlas/city-water.js';
 import { checkAssetHash, validateHousingCatalogue } from './housing-integrity.js';
 import { t, locale } from '../atlas/i18n.js';
 import { project, extent } from '../atlas/spatial.js';
@@ -54,15 +55,17 @@ function districtContains(d, [x, y]) {
 const separation = (a, b) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2;
 
 export async function startCity(picker) {
-  const [{ homes, metadata }, serviceBytes, districts, code] = await Promise.all([
+  const [{ homes, metadata }, serviceBytes, districts, code, water] = await Promise.all([
     loadCityHomes(),
     jsonAsset('./atlas/espoo-services.json', true),
     jsonAsset('./atlas/districts.json'),
-    jsonAsset('./walks/scoring-build.json')
+    jsonAsset('./walks/scoring-build.json'),
+    loadCityWater().catch(() => null)
   ]);
   await checkAssetHash(serviceBytes, metadata.servicesSha256, 'Destination catalogue');
   const source = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(serviceBytes));
   validateHousingCatalogue(homes, metadata, source, CITY_CATEGORIES);
+  $('water-credit').textContent = water ? 'Syke · MML ·' : t('Generalised shoreline ·','Yleistetty rantaviiva ·');
   document.body.classList.add('city-scope');
   const osm = source.services.map((s) => ({
     ...s,
@@ -123,6 +126,7 @@ export async function startCity(picker) {
     map.focus([(w + e) / 2, (s + n) / 2], Math.max(320, e - w, n - s) * 1.25);
   }
   const map = cityMap($('score-map'), {
+    water,
     districts,
     homes,
     cells,
@@ -515,6 +519,13 @@ export async function startCity(picker) {
     if (place) $('shore-map-key').textContent = section.length
       ? t('The ring marks arrival. Dashes show the waterside path.', 'Rengas näyttää saapumiskohdan. Katkoviiva näyttää rantapolun.')
       : t('The ring marks where the walk ends.', 'Rengas näyttää, mihin kävelyreitti päättyy.');
+    if (place && water) {
+      const kind = place.categories.find(key => key === 'sea' || key === 'lake');
+      const gap = water.shoreGap((recreation?.endpoint ?? endpoint)?.point, kind, place.waterbody);
+      if (gap !== null) $('shore-map-key').textContent += ' '+t(
+        'From the route endpoint to the mapped shoreline, in a straight line: ',
+        'Reitin päätepisteestä kartan rantaviivaan linnuntietä: ') + Math.round(gap) + ' m.';
+    }
     const selectedResult = h ? assessment(h, pin ? null : homeIndex).result : null;
     evidenceCalculation(items, selectedResult, state);
     const preview = $('benchmark-preview');

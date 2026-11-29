@@ -8,17 +8,17 @@ const oittaa = 'https://www.espoo.fi/fi/hankkeet/oittaan-virkistysalue';
 export const recreationPlaces = [
   { id: 'mellstenBeach', sections: ['mellstenSand', 'mellsten'], pierSection: 'mellsten', categories: ['sea'], activity: 'bathing', name: t('Haukilahti beach (Mellsten)', 'Haukilahden uimaranta (Mellsten)'),
     source: 'https://www.espoo.fi/fi/liikunta-ja-luonto/ulkoliikuntapaikat/uimapaikat/uimarannat/haukilahden-uimaranta-mellsten' },
-  { id: 'oittaaBeach', sections: ['oittaaBeachAccess', 'oittaaPier'], pierSection: 'oittaaPier', categories: ['lake'], activity: 'bathing', name: t('Oittaa beach, Bodominjärvi', 'Oittaan uimaranta, Bodominjärvi'),
+  { id: 'oittaaBeach', waterbody: 'Bodominjärvi', sections: ['oittaaBeachAccess', 'oittaaPier'], pierSection: 'oittaaPier', categories: ['lake'], activity: 'bathing', name: t('Oittaa beach, Bodominjärvi', 'Oittaan uimaranta, Bodominjärvi'),
     source: 'https://www.espoo.fi/fi/liikunta-ja-luonto/ulkoliikuntapaikat/uimapaikat/uimarannat/oittaan-uimaranta' },
   { id: 'matinkylaBeach', categories: ['sea'], activity: 'bathing', name: t('Matinkylä beach', 'Matinkylän uimaranta'),
     source: 'https://www.espoo.fi/fi/liikunta-ja-luonto/ulkoliikuntapaikat/uimapaikat/uimarannat/matinkylan-uimaranta' },
-  { id: 'laaksolahtiBeach', categories: ['lake'], activity: 'bathing', name: t('Laaksolahti beach', 'Laaksolahden uimaranta'),
+  { id: 'laaksolahtiBeach', waterbody: 'Pitkäjärvi', categories: ['lake'], activity: 'bathing', name: t('Laaksolahti beach', 'Laaksolahden uimaranta'),
     source: 'https://www.espoo.fi/fi/liikunta-ja-luonto/ulkoliikuntapaikat/uimapaikat/uimarannat/laaksolahden-uimaranta' },
   { id: 'oittaaPark', categories: ['park'], name: t('Oittaa Angry Birds park', 'Oittaan Angry Birds -puisto'),
     source: 'https://www.espoo.fi/fi/toimipisteet/oittaan-angry-birds-puisto' },
   { id: 'leimuniitty', categories: ['park'], name: t('Leimuniitynpolku, Leimuniitty', 'Leimuniitynpolku, Leimuniitty'),
     source: 'https://www.espoo.fi/fi/toimipisteet/leimuniityn-puisto' },
-  { id: 'oittaaPath', categories: ['lake'], activity: 'path', name: t('Oittaa lakeside path, Bodominjärvi', 'Oittaan rantapolku, Bodominjärvi'), source: oittaa },
+  { id: 'oittaaPath', waterbody: 'Bodominjärvi', categories: ['lake'], activity: 'path', name: t('Oittaa lakeside path, Bodominjärvi', 'Oittaan rantapolku, Bodominjärvi'), source: oittaa },
   { id: 'otsolahti', sections: ['otsolahtiWest', 'otsolahtiEast'], categories: ['sea', 'park'], activity: 'path', name: t('Otsolahdenranta park paths', 'Otsolahdenrannan puistokäytävät'),
     source: 'https://www.openstreetmap.org/way/1429880920' },
   { id: 'koukkuniemi', categories: ['sea', 'park'], activity: 'path', name: t('Koukkuniemenranta park, Rantaraitti', 'Koukkuniemenrannan puisto, Rantaraitti'),
@@ -42,7 +42,7 @@ for (const { district, water, activity, title, sections } of shoreData.places) {
   const shore = water === 'sea' ? t('Seashore', 'Merenranta') : water;
   const name = [district, title || shore, title && water !== 'sea' && water !== district ? water : null,
     activity === 'arrival' ? t('shore access', 'kulku rantaan') : null].filter(Boolean).join(' · ');
-  recreationPlaces.push({ id, name, categories: [category], activity, sections: keys, source: sectionSources.get(keys[0]) });
+  recreationPlaces.push({ id, name, waterbody: water, categories: [category], activity, sections: keys, source: sectionSources.get(keys[0]) });
 }
 
 const arrivalsByPlace = new Map(recreationPlaces.map(place => [place.id,
@@ -199,6 +199,10 @@ export function recreationPanel(graphVersion, onRoute, initialActivity, onActivi
   }
   activity.onchange = () => {
     onActivity(activity.value);
+    if (current?.places) {
+      current.activity = activity.value;
+      display();
+    }
   };
   async function show() {
     if (!current || !panel.open || requested === current) return;

@@ -1,0 +1,2776 @@
+{
+  "housing": "espoo-homes-008bafd6247233f5",
+  "graph": "espoo-walk-e2bae4e941a72bb0",
+  "shorelineSha256": "6e3c653b23bed9a7bd45e31bf1afe66a7e56908ef030fe2fd49b79977344249c",
+  "candidateCoordinates": "EPSG:3879 easting and northing in metres",
+  "buildings": 37576,
+  "apartments": 165085,
+  "sea": {
+    "candidateChanges": {
+      "added": [
+        {
+          "id": "10124993547",
+          "point": [
+            25488076.382,
+            6671494.279
+          ],
+          "district": "Haukilahti",
+          "water": "sea"
+        },
+        {
+          "id": "10248463868",
+          "point": [
+            25487047.365,
+            6671643.299
+          ],
+          "district": "Haukilahti",
+          "water": "sea"
+        },
+        {
+          "id": "10795326437",
+          "point": [
+            25486768.357,
+            6670843.962
+          ],
+          "district": "Matinkylä",
+          "water": "sea"
+        },
+        {
+          "id": "11042423557",
+          "point": [
+            25479653.132,
+            6670965.239
+          ],
+          "district": "Espoonlahti",
+          "water": "sea"
+        },
+        {
+          "id": "11398725507",
+          "point": [
+            25491008.573,
+            6674122.214
+          ],
+          "district": "Otaniemi",
+          "water": "sea"
+        },
+        {
+          "id": "11452160800",
+          "point": [
+            25479843.745,
+            6670343.215
+          ],
+          "district": "Espoonlahti",
+          "water": "sea"
+        },
+        {
+          "id": "11452160801",
+          "point": [
+            25479845.405,
+            6670340.008
+          ],
+          "district": "Espoonlahti",
+          "water": "sea"
+        },
+        {
+          "id": "11452160802",
+          "point": [
+            25479846.201,
+            6670336.205
+          ],
+          "district": "Espoonlahti",
+          "water": "sea"
+        },
+        {
+          "id": "11452160803",
+          "point": [
+            25479845.998,
+            6670332.674
+          ],
+          "district": "Espoonlahti",
+          "water": "sea"
+        },
+        {
+          "id": "11952048132",
+          "point": [
+            25479836.481,
+            6670309.473
+          ],
+          "district": "Espoonlahti",
+          "water": "sea"
+        },
+        {
+          "id": "11952048165",
+          "point": [
+            25483184.809,
+            6669997.341
+          ],
+          "district": "Kaitaa",
+          "water": "sea"
+        },
+        {
+          "id": "11952119470",
+          "point": [
+            25483680.888,
+            6669905.245
+          ],
+          "district": "Kaitaa",
+          "water": "sea"
+        },
+        {
+          "id": "11952119475",
+          "point": [
+            25484035.152,
+            6670346.521
+          ],
+          "district": "Kaitaa",
+          "water": "sea"
+        },
+        {
+          "id": "11952119483",
+          "point": [
+            25488129.95,
+            6671479.566
+          ],
+          "district": "Haukilahti",
+          "water": "sea"
+        },
+        {
+          "id": "12794625977",
+          "point": [
+            25489729.64,
+            6673283.683
+          ],
+          "district": "Tapiola",
+          "water": "sea"
+        },
+        {
+          "id": "1285902568",
+          "point": [
+            25482155.776,
+            6668079.377
+          ],
+          "district": "Soukka",
+          "water": "sea"
+        },
+        {
+          "id": "1285902691",
+          "point": [
+            25482172.414,
+            6668126.202
+          ],
+          "district": "Soukka",
+          "water": "sea"
+        },
+        {
+          "id": "13011963659",
+          "point": [
+            25481791.702,
+            6666020.267
+          ],
+          "district": "Suvisaaristo",
+          "water": "sea"
+        },
+        {
+          "id": "1302125146",
+          "point": [
+            25480400.67,
+            6669603.611
+          ],
+          "district": "Espoonlahti",
+          "water": "sea"
+        },
+        {
+          "id": "1302125326",
+          "point": [
+            25480369.494,
+            6669584.224
+          ],
+          "district": "Espoonlahti",
+          "water": "sea"
+        },
+        {
+          "id": "1302125427",
+          "point": [
+            25480412.339,
+            6669606.613
+          ],
+          "district": "Espoonlahti",
+          "water": "sea"
+        },
+        {
+          "id": "1302735324",
+          "point": [
+            25479840.541,
+            6670349.628
+          ],
+          "district": "Espoonlahti",
+          "water": "sea"
+        },
+        {
+          "id": "1302735342",
+          "point": [
+            25479836.935,
+            6670314.128
+          ],
+          "district": "Espoonlahti",
+          "water": "sea"
+        },
+        {
+          "id": "1302735406",
+          "point": [
+            25479837.503,
+            6670305.29
+          ],
+          "district": "Espoonlahti",
+          "water": "sea"
+        },
+        {
+          "id": "1302735430",
+          "point": [
+            25479845.195,
+            6670329.068
+          ],
+          "district": "Espoonlahti",
+          "water": "sea"
+        },
+        {
+          "id": "13031660176",
+          "point": [
+            25479647.85,
+            6670963.374
+          ],
+          "district": "Espoonlahti",
+          "water": "sea"
+        },
+        {
+          "id": "13031959736",
+          "point": [
+            25480477.981,
+            6669200.227
+          ],
+          "district": "Soukka",
+          "water": "sea"
+        },
+        {
+          "id": "13058431384",
+          "point": [
+            25491011.839,
+            6674808.772
+          ],
+          "district": "Otaniemi",
+          "water": "sea"
+        },
+        {
+          "id": "13103457999",
+          "point": [
+            25487254.1,
+            6671176.657
+          ],
+          "district": "Haukilahti",
+          "water": "sea"
+        },
+        {
+          "id": "13103458000",
+          "point": [
+            25487250.088,
+            6671179.133
+          ],
+          "district": "Haukilahti",
+          "water": "sea"
+        },
+        {
+          "id": "13103506101",
+          "point": [
+            25487245.285,
+            6671178.113
+          ],
+          "district": "Haukilahti",
+          "water": "sea"
+        },
+        {
+          "id": "13103506105",
+          "point": [
+            25487280.348,
+            6671153.781
+          ],
+          "district": "Haukilahti",
+          "water": "sea"
+        },
+        {
+          "id": "13103506106",
+          "point": [
+            25487276.731,
+            6671158.194
+          ],
+          "district": "Haukilahti",
+          "water": "sea"
+        },
+        {
+          "id": "13103506107",
+          "point": [
+            25487274.8,
+            6671162.089
+          ],
+          "district": "Haukilahti",
+          "water": "sea"
+        },
+        {
+          "id": "13103506108",
+          "point": [
+            25487270.532,
+            6671164.689
+          ],
+          "district": "Haukilahti",
+          "water": "sea"
+        },
+        {
+          "id": "13103506109",
+          "point": [
+            25487268.46,
+            6671165.989
+          ],
+          "district": "Haukilahti",
+          "water": "sea"
+        },
+        {
+          "id": "13103506110",
+          "point": [
+            25487265.877,
+            6671169.24
+          ],
+          "district": "Haukilahti",
+          "water": "sea"
+        },
+        {
+          "id": "13103506111",
+          "point": [
+            25487263.174,
+            6671174.553
+          ],
+          "district": "Haukilahti",
+          "water": "sea"
+        },
+        {
+          "id": "13174082152",
+          "point": [
+            25488064.782,
+            6671525.48
+          ],
+          "district": "Haukilahti",
+          "water": "sea"
+        },
+        {
+          "id": "13174082153",
+          "point": [
+            25488065.059,
+            6671497.903
+          ],
+          "district": "Haukilahti",
+          "water": "sea"
+        },
+        {
+          "id": "13174082154",
+          "point": [
+            25488064.329,
+            6671483.5
+          ],
+          "district": "Haukilahti",
+          "water": "sea"
+        },
+        {
+          "id": "13174082155",
+          "point": [
+            25488068.237,
+            6671506.94
+          ],
+          "district": "Haukilahti",
+          "water": "sea"
+        },
+        {
+          "id": "13174082156",
+          "point": [
+            25488065.013,
+            6671543.45
+          ],
+          "district": "Haukilahti",
+          "water": "sea"
+        },
+        {
+          "id": "13174082157",
+          "point": [
+            25488063.897,
+            6671562.283
+          ],
+          "district": "Haukilahti",
+          "water": "sea"
+        },
+        {
+          "id": "13413137433",
+          "point": [
+            25489721.04,
+            6673350.267
+          ],
+          "district": "Tapiola",
+          "water": "sea"
+        },
+        {
+          "id": "13969911944",
+          "point": [
+            25483632.231,
+            6669903.634
+          ],
+          "district": "Kaitaa",
+          "water": "sea"
+        },
+        {
+          "id": "1398792761",
+          "point": [
+            25483354.372,
+            6668370.249
+          ],
+          "district": "Suvisaaristo",
+          "water": "sea"
+        },
+        {
+          "id": "1398792771",
+          "point": [
+            25483326.983,
+            6668347.734
+          ],
+          "district": "Suvisaaristo",
+          "water": "sea"
+        },
+        {
+          "id": "1415574748",
+          "point": [
+            25487235.812,
+            6671159.696
+          ],
+          "district": "Haukilahti",
+          "water": "sea"
+        },
+        {
+          "id": "1444786081",
+          "point": [
+            25489667.705,
+            6673272.86
+          ],
+          "district": "Tapiola",
+          "water": "sea"
+        },
+        {
+          "id": "1703484775",
+          "point": [
+            25490824.843,
+            6674292.099
+          ],
+          "district": "Otaniemi",
+          "water": "sea"
+        },
+        {
+          "id": "1815327490",
+          "point": [
+            25481732.937,
+            6668029.803
+          ],
+          "district": "Soukka",
+          "water": "sea"
+        },
+        {
+          "id": "1815327532",
+          "point": [
+            25482147.31,
+            6668069.078
+          ],
+          "district": "Soukka",
+          "water": "sea"
+        },
+        {
+          "id": "1815327549",
+          "point": [
+            25482161.426,
+            6668088.82
+          ],
+          "district": "Soukka",
+          "water": "sea"
+        },
+        {
+          "id": "1815327555",
+          "point": [
+            25482166.965,
+            6668099.789
+          ],
+          "district": "Soukka",
+          "water": "sea"
+        },
+        {
+          "id": "1815327558",
+          "point": [
+            25482169.724,
+            6668110.372
+          ],
+          "district": "Soukka",
+          "water": "sea"
+        },
+        {
+          "id": "1920533259",
+          "point": [
+            25491009.945,
+            6674828.531
+          ],
+          "district": "Otaniemi",
+          "water": "sea"
+        },
+        {
+          "id": "2039977915",
+          "point": [
+            25484028.218,
+            6670300.425
+          ],
+          "district": "Kaitaa",
+          "water": "sea"
+        },
+        {
+          "id": "206108705",
+          "point": [
+            25484030.613,
+            6670331.121
+          ],
+          "district": "Kaitaa",
+          "water": "sea"
+        },
+        {
+          "id": "206108706",
+          "point": [
+            25484027.626,
+            6670290.734
+          ],
+          "district": "Kaitaa",
+          "water": "sea"
+        },
+        {
+          "id": "2263322614",
+          "point": [
+            25489679.215,
+            6673114.194
+          ],
+          "district": "Tapiola",
+          "water": "sea"
+        },
+        {
+          "id": "2263322660",
+          "point": [
+            25489615.033,
+            6673216.566
+          ],
+          "district": "Tapiola",
+          "water": "sea"
+        },
+        {
+          "id": "2263322662",
+          "point": [
+            25489709.251,
+            6673085.687
+          ],
+          "district": "Tapiola",
+          "water": "sea"
+        },
+        {
+          "id": "2267167054",
+          "point": [
+            25488147.528,
+            6671478.049
+          ],
+          "district": "Haukilahti",
+          "water": "sea"
+        },
+        {
+          "id": "2267167089",
+          "point": [
+            25487856.074,
+            6671454.669
+          ],
+          "district": "Haukilahti",
+          "water": "sea"
+        },
+        {
+          "id": "2271884120",
+          "point": [
+            25486851.656,
+            6670969.562
+          ],
+          "district": "Matinkylä",
+          "water": "sea"
+        },
+        {
+          "id": "2284998264",
+          "point": [
+            25483600.414,
+            6669903.186
+          ],
+          "district": "Kaitaa",
+          "water": "sea"
+        },
+        {
+          "id": "2284998272",
+          "point": [
+            25483801.763,
+            6670036.359
+          ],
+          "district": "Kaitaa",
+          "water": "sea"
+        },
+        {
+          "id": "2284998275",
+          "point": [
+            25483669.416,
+            6669903.134
+          ],
+          "district": "Kaitaa",
+          "water": "sea"
+        },
+        {
+          "id": "2284998290",
+          "point": [
+            25483584.243,
+            6669902.567
+          ],
+          "district": "Kaitaa",
+          "water": "sea"
+        },
+        {
+          "id": "2284998311",
+          "point": [
+            25483812.536,
+            6670038.851
+          ],
+          "district": "Kaitaa",
+          "water": "sea"
+        },
+        {
+          "id": "2288867068",
+          "point": [
+            25479841.622,
+            6670322.994
+          ],
+          "district": "Espoonlahti",
+          "water": "sea"
+        },
+        {
+          "id": "2288867143",
+          "point": [
+            25480434.698,
+            6669609.546
+          ],
+          "district": "Espoonlahti",
+          "water": "sea"
+        },
+        {
+          "id": "2288867301",
+          "point": [
+            25481180.407,
+            6669241.616
+          ],
+          "district": "Soukka",
+          "water": "sea"
+        },
+        {
+          "id": "247189647",
+          "point": [
+            25490297.457,
+            6675216.639
+          ],
+          "district": "Otaniemi",
+          "water": "sea"
+        },
+        {
+          "id": "247320955",
+          "point": [
+            25487846.638,
+            6671449.731
+          ],
+          "district": "Haukilahti",
+          "water": "sea"
+        },
+        {
+          "id": "247320956",
+          "point": [
+            25487872.476,
+            6671461.812
+          ],
+          "district": "Haukilahti",
+          "water": "sea"
+        },
+        {
+          "id": "247320957",
+          "point": [
+            25487907.467,
+            6671484.337
+          ],
+          "district": "Haukilahti",
+          "water": "sea"
+        },
+        {
+          "id": "247689610",
+          "point": [
+            25478683.514,
+            6671741.897
+          ],
+          "district": "Espoonlahti",
+          "water": "sea"
+        },
+        {
+          "id": "247689611",
+          "point": [
+            25478705.73,
+            6671742.414
+          ],
+          "district": "Espoonlahti",
+          "water": "sea"
+        },
+        {
+          "id": "247689612",
+          "point": [
+            25478728.521,
+            6671747.998
+          ],
+          "district": "Espoonlahti",
+          "water": "sea"
+        },
+        {
+          "id": "248364176",
+          "point": [
+            25489674.523,
+            6673265.521
+          ],
+          "district": "Tapiola",
+          "water": "sea"
+        },
+        {
+          "id": "248372684",
+          "point": [
+            25489708.723,
+            6673569.98
+          ],
+          "district": "Tapiola",
+          "water": "sea"
+        },
+        {
+          "id": "248514484",
+          "point": [
+            25489847.354,
+            6673624.053
+          ],
+          "district": "Tapiola",
+          "water": "sea"
+        },
+        {
+          "id": "248522980",
+          "point": [
+            25490151.474,
+            6673611.28
+          ],
+          "district": "Tapiola",
+          "water": "sea"
+        },
+        {
+          "id": "248612833",
+          "point": [
+            25490185.016,
+            6673354.399
+          ],
+          "district": "Tapiola",
+          "water": "sea"
+        },
+        {
+          "id": "25049560",
+          "point": [
+            25490429.371,
+            6675175.614
+          ],
+          "district": "Otaniemi",
+          "water": "sea"
+        },
+        {
+          "id": "25049565",
+          "point": [
+            25490363.916,
+            6675212.007
+          ],
+          "district": "Otaniemi",
+          "water": "sea"
+        },
+        {
+          "id": "25101824",
+          "point": [
+            25491356.768,
+            6677484.123
+          ],
+          "district": "Leppävaara",
+          "water": "sea"
+        },
+        {
+          "id": "25101826",
+          "point": [
+            25491326.633,
+            6677514.343
+          ],
+          "district": "Leppävaara",
+          "water": "sea"
+        },
+        {
+          "id": "25101827",
+          "point": [
+            25491319.247,
+            6677542.449
+          ],
+          "district": "Leppävaara",
+          "water": "sea"
+        },
+        {
+          "id": "25101829",
+          "point": [
+            25491307.074,
+            6677611.088
+          ],
+          "district": "Leppävaara",
+          "water": "sea"
+        },
+        {
+          "id": "25101832",
+          "point": [
+            25491280.072,
+            6677643.385
+          ],
+          "district": "Leppävaara",
+          "water": "sea"
+        },
+        {
+          "id": "25279197",
+          "point": [
+            25489718.623,
+            6673070.419
+          ],
+          "district": "Tapiola",
+          "water": "sea"
+        },
+        {
+          "id": "25293685",
+          "point": [
+            25491177.501,
+            6677753.944
+          ],
+          "district": "Leppävaara",
+          "water": "sea"
+        },
+        {
+          "id": "256385495",
+          "point": [
+            25483651.173,
+            6669903.906
+          ],
+          "district": "Kaitaa",
+          "water": "sea"
+        },
+        {
+          "id": "256385496",
+          "point": [
+            25483662.812,
+            6669903.587
+          ],
+          "district": "Kaitaa",
+          "water": "sea"
+        },
+        {
+          "id": "256386283",
+          "point": [
+            25484045.918,
+            6670364.145
+          ],
+          "district": "Kaitaa",
+          "water": "sea"
+        },
+        {
+          "id": "268129056",
+          "point": [
+            25483143.761,
+            6669105.52
+          ],
+          "district": "Soukka",
+          "water": "sea"
+        },
+        {
+          "id": "268370168",
+          "point": [
+            25482929.427,
+            6669321.432
+          ],
+          "district": "Soukka",
+          "water": "sea"
+        },
+        {
+          "id": "269420675",
+          "point": [
+            25481472.043,
+            6668335.822
+          ],
+          "district": "Soukka",
+          "water": "sea"
+        },
+        {
+          "id": "269420676",
+          "point": [
+            25481482.001,
+            6668337.376
+          ],
+          "district": "Soukka",
+          "water": "sea"
+        },
+        {
+          "id": "269420677",
+          "point": [
+            25481497.817,
+            6668338.923
+          ],
+          "district": "Soukka",
+          "water": "sea"
+        },
+        {
+          "id": "269420678",
+          "point": [
+            25481510.619,
+            6668340.039
+          ],
+          "district": "Soukka",
+          "water": "sea"
+        },
+        {
+          "id": "269420679",
+          "point": [
+            25481524.184,
+            6668343.815
+          ],
+          "district": "Soukka",
+          "water": "sea"
+        },
+        {
+          "id": "269420680",
+          "point": [
+            25481540.98,
+            6668351.129
+          ],
+          "district": "Soukka",
+          "water": "sea"
+        },
+        {
+          "id": "269420681",
+          "point": [
+            25481549.744,
+            6668355.296
+          ],
+          "district": "Soukka",
+          "water": "sea"
+        },
+        {
+          "id": "271737128",
+          "point": [
+            25481046.369,
+            6669249.548
+          ],
+          "district": "Soukka",
+          "water": "sea"
+        },
+        {
+          "id": "271737129",
+          "point": [
+            25481057.328,
+            6669236.69
+          ],
+          "district": "Soukka",
+          "water": "sea"
+        },
+        {
+          "id": "271737130",
+          "point": [
+            25481062.898,
+            6669232.784
+          ],
+          "district": "Soukka",
+          "water": "sea"
+        },
+        {
+          "id": "271737139",
+          "point": [
+            25481186.951,
+            6669239.956
+          ],
+          "district": "Soukka",
+          "water": "sea"
+        },
+        {
+          "id": "271741863",
+          "point": [
+            25480633.627,
+            6669268.203
+          ],
+          "district": "Soukka",
+          "water": "sea"
+        },
+        {
+          "id": "271741864",
+          "point": [
+            25480625.054,
+            6669266.488
+          ],
+          "district": "Soukka",
+          "water": "sea"
+        },
+        {
+          "id": "271741865",
+          "point": [
+            25480617.732,
+            6669263.752
+          ],
+          "district": "Soukka",
+          "water": "sea"
+        },
+        {
+          "id": "271741866",
+          "point": [
+            25480593.852,
+            6669248.97
+          ],
+          "district": "Soukka",
+          "water": "sea"
+        },
+        {
+          "id": "28838995",
+          "point": [
+            25489674.5,
+            6673121.338
+          ],
+          "district": "Tapiola",
+          "water": "sea"
+        },
+        {
+          "id": "28838997",
+          "point": [
+            25489610.713,
+            6673231.641
+          ],
+          "district": "Tapiola",
+          "water": "sea"
+        },
+        {
+          "id": "28839006",
+          "point": [
+            25489645.411,
+            6673295.852
+          ],
+          "district": "Tapiola",
+          "water": "sea"
+        },
+        {
+          "id": "289145732",
+          "point": [
+            25491321.087,
+            6677527.726
+          ],
+          "district": "Leppävaara",
+          "water": "sea"
+        },
+        {
+          "id": "289145735",
+          "point": [
+            25491374.096,
+            6677470.411
+          ],
+          "district": "Leppävaara",
+          "water": "sea"
+        },
+        {
+          "id": "289145836",
+          "point": [
+            25491339.574,
+            6677498.224
+          ],
+          "district": "Leppävaara",
+          "water": "sea"
+        },
+        {
+          "id": "2962378351",
+          "point": [
+            25486462.948,
+            6669833.454
+          ],
+          "district": "Matinkylä",
+          "water": "sea"
+        },
+        {
+          "id": "296904216",
+          "point": [
+            25486759.239,
+            6670844.875
+          ],
+          "district": "Matinkylä",
+          "water": "sea"
+        },
+        {
+          "id": "296904221",
+          "point": [
+            25486859.311,
+            6670976.097
+          ],
+          "district": "Matinkylä",
+          "water": "sea"
+        },
+        {
+          "id": "297895133",
+          "point": [
+            25490861.904,
+            6672673.983
+          ],
+          "district": "Westend",
+          "water": "sea"
+        },
+        {
+          "id": "297896588",
+          "point": [
+            25490546.139,
+            6673421.046
+          ],
+          "district": "Otaniemi",
+          "water": "sea"
+        },
+        {
+          "id": "299769823",
+          "point": [
+            25490976.277,
+            6674121.034
+          ],
+          "district": "Otaniemi",
+          "water": "sea"
+        },
+        {
+          "id": "299769824",
+          "point": [
+            25490999.438,
+            6674124.119
+          ],
+          "district": "Otaniemi",
+          "water": "sea"
+        },
+        {
+          "id": "303076181",
+          "point": [
+            25490951.805,
+            6673895.199
+          ],
+          "district": "Otaniemi",
+          "water": "sea"
+        },
+        {
+          "id": "303076183",
+          "point": [
+            25490948.219,
+            6673932.9
+          ],
+          "district": "Otaniemi",
+          "water": "sea"
+        },
+        {
+          "id": "303077657",
+          "point": [
+            25490693.838,
+            6673661.047
+          ],
+          "district": "Otaniemi",
+          "water": "sea"
+        },
+        {
+          "id": "303077658",
+          "point": [
+            25490691.709,
+            6673675.035
+          ],
+          "district": "Otaniemi",
+          "water": "sea"
+        },
+        {
+          "id": "303077663",
+          "point": [
+            25490799.972,
+            6673717.936
+          ],
+          "district": "Otaniemi",
+          "water": "sea"
+        },
+        {
+          "id": "311497058",
+          "point": [
+            25489698.239,
+            6673228.72
+          ],
+          "district": "Tapiola",
+          "water": "sea"
+        },
+        {
+          "id": "311497059",
+          "point": [
+            25489714.029,
+            6673221.724
+          ],
+          "district": "Tapiola",
+          "water": "sea"
+        },
+        {
+          "id": "311502674",
+          "point": [
+            25486905.776,
+            6670999.896
+          ],
+          "district": "Matinkylä",
+          "water": "sea"
+        },
+        {
+          "id": "338559566",
+          "point": [
+            25490733.752,
+            6673691.853
+          ],
+          "district": "Otaniemi",
+          "water": "sea"
+        },
+        {
+          "id": "338559697",
+          "point": [
+            25490737.619,
+            6673693.425
+          ],
+          "district": "Otaniemi",
+          "water": "sea"
+        },
+        {
+          "id": "338784417",
+          "point": [
+            25479581.259,
+            6671033.848
+          ],
+          "district": "Espoonlahti",
+          "water": "sea"
+        },
+        {
+          "id": "338784420",
+          "point": [
+            25479650.905,
+            6670963.469
+          ],
+          "district": "Espoonlahti",
+          "water": "sea"
+        },
+        {
+          "id": "338786129",
+          "point": [
+            25480387.549,
+            6669596.952
+          ],
+          "district": "Espoonlahti",
+          "water": "sea"
+        },
+        {
+          "id": "338786131",
+          "point": [
+            25480443.186,
+            6669613.323
+          ],
+          "district": "Espoonlahti",
+          "water": "sea"
+        },
+        {
+          "id": "36867558",
+          "point": [
+            25491321.443,
+            6677582.308
+          ],
+          "district": "Leppävaara",
+          "water": "sea"
+        },
+        {
+          "id": "3868873901",
+          "point": [
+            25483177.019,
+            6669989.99
+          ],
+          "district": "Kaitaa",
+          "water": "sea"
+        },
+        {
+          "id": "4102504265",
+          "point": [
+            25491005.381,
+            6674123.793
+          ],
+          "district": "Otaniemi",
+          "water": "sea"
+        },
+        {
+          "id": "4148455395",
+          "point": [
+            25483395.871,
+            6668383.532
+          ],
+          "district": "Suvisaaristo",
+          "water": "sea"
+        },
+        {
+          "id": "4148455401",
+          "point": [
+            25483388.924,
+            6668382.661
+          ],
+          "district": "Suvisaaristo",
+          "water": "sea"
+        },
+        {
+          "id": "4148455405",
+          "point": [
+            25483369.537,
+            6668376.765
+          ],
+          "district": "Suvisaaristo",
+          "water": "sea"
+        },
+        {
+          "id": "4148455406",
+          "point": [
+            25483344.927,
+            6668363.93
+          ],
+          "district": "Suvisaaristo",
+          "water": "sea"
+        },
+        {
+          "id": "4148455408",
+          "point": [
+            25483382.069,
+            6668381.132
+          ],
+          "district": "Suvisaaristo",
+          "water": "sea"
+        },
+        {
+          "id": "4148455421",
+          "point": [
+            25483337.433,
+            6668357.569
+          ],
+          "district": "Suvisaaristo",
+          "water": "sea"
+        },
+        {
+          "id": "4148455444",
+          "point": [
+            25483402.184,
+            6668383.258
+          ],
+          "district": "Suvisaaristo",
+          "water": "sea"
+        },
+        {
+          "id": "418386195",
+          "point": [
+            25490088.853,
+            6673136.751
+          ],
+          "district": "Tapiola",
+          "water": "sea"
+        },
+        {
+          "id": "418386236",
+          "point": [
+            25490119.342,
+            6673195.05
+          ],
+          "district": "Tapiola",
+          "water": "sea"
+        },
+        {
+          "id": "418386243",
+          "point": [
+            25490131.389,
+            6673199.775
+          ],
+          "district": "Tapiola",
+          "water": "sea"
+        },
+        {
+          "id": "418846764",
+          "point": [
+            25478648.161,
+            6671745
+          ],
+          "district": "Espoonlahti",
+          "water": "sea"
+        },
+        {
+          "id": "418846765",
+          "point": [
+            25478630.983,
+            6671742.771
+          ],
+          "district": "Espoonlahti",
+          "water": "sea"
+        },
+        {
+          "id": "418846766",
+          "point": [
+            25478613.972,
+            6671737.968
+          ],
+          "district": "Espoonlahti",
+          "water": "sea"
+        },
+        {
+          "id": "420270861",
+          "point": [
+            25488156.62,
+            6671478.209
+          ],
+          "district": "Haukilahti",
+          "water": "sea"
+        },
+        {
+          "id": "420270863",
+          "point": [
+            25488170.483,
+            6671483.479
+          ],
+          "district": "Haukilahti",
+          "water": "sea"
+        },
+        {
+          "id": "4668163697",
+          "point": [
+            25489824.116,
+            6673622.87
+          ],
+          "district": "Tapiola",
+          "water": "sea"
+        },
+        {
+          "id": "4812005032",
+          "point": [
+            25489407.048,
+            6672841.032
+          ],
+          "district": "Westend",
+          "water": "sea"
+        },
+        {
+          "id": "4812005044",
+          "point": [
+            25489397.027,
+            6672833.128
+          ],
+          "district": "Westend",
+          "water": "sea"
+        },
+        {
+          "id": "4970811065",
+          "point": [
+            25489720.252,
+            6673245.583
+          ],
+          "district": "Tapiola",
+          "water": "sea"
+        },
+        {
+          "id": "4970811066",
+          "point": [
+            25489719.621,
+            6673232.426
+          ],
+          "district": "Tapiola",
+          "water": "sea"
+        },
+        {
+          "id": "4970811067",
+          "point": [
+            25489726.886,
+            6673275.435
+          ],
+          "district": "Tapiola",
+          "water": "sea"
+        },
+        {
+          "id": "4970811077",
+          "point": [
+            25489722.931,
+            6673264.393
+          ],
+          "district": "Tapiola",
+          "water": "sea"
+        },
+        {
+          "id": "5065555175",
+          "point": [
+            25481666.011,
+            6668178.899
+          ],
+          "district": "Soukka",
+          "water": "sea"
+        },
+        {
+          "id": "5114809242",
+          "point": [
+            25483592.355,
+            6669902.598
+          ],
+          "district": "Kaitaa",
+          "water": "sea"
+        },
+        {
+          "id": "5114809266",
+          "point": [
+            25483605.031,
+            6669903.254
+          ],
+          "district": "Kaitaa",
+          "water": "sea"
+        },
+        {
+          "id": "51540341",
+          "point": [
+            25478445.851,
+            6671665.194
+          ],
+          "district": "Espoonlahti",
+          "water": "sea"
+        },
+        {
+          "id": "5274071969",
+          "point": [
+            25485757.503,
+            6670238.602
+          ],
+          "district": "Matinkylä",
+          "water": "sea"
+        },
+        {
+          "id": "5274091352",
+          "point": [
+            25486786.924,
+            6670877.13
+          ],
+          "district": "Matinkylä",
+          "water": "sea"
+        },
+        {
+          "id": "5274091353",
+          "point": [
+            25486782.021,
+            6670860.925
+          ],
+          "district": "Matinkylä",
+          "water": "sea"
+        },
+        {
+          "id": "5274091354",
+          "point": [
+            25486770.835,
+            6670845.78
+          ],
+          "district": "Matinkylä",
+          "water": "sea"
+        },
+        {
+          "id": "5274091355",
+          "point": [
+            25486764.783,
+            6670843.406
+          ],
+          "district": "Matinkylä",
+          "water": "sea"
+        },
+        {
+          "id": "5339252850",
+          "point": [
+            25486434.83,
+            6669846.081
+          ],
+          "district": "Matinkylä",
+          "water": "sea"
+        },
+        {
+          "id": "5339252851",
+          "point": [
+            25486436.112,
+            6669845.753
+          ],
+          "district": "Matinkylä",
+          "water": "sea"
+        },
+        {
+          "id": "5339252852",
+          "point": [
+            25486442.135,
+            6669841.096
+          ],
+          "district": "Matinkylä",
+          "water": "sea"
+        },
+        {
+          "id": "5339252853",
+          "point": [
+            25486454.918,
+            6669834.631
+          ],
+          "district": "Matinkylä",
+          "water": "sea"
+        },
+        {
+          "id": "5339252854",
+          "point": [
+            25486447.038,
+            6669837.479
+          ],
+          "district": "Matinkylä",
+          "water": "sea"
+        },
+        {
+          "id": "5376403768",
+          "point": [
+            25485752.639,
+            6670240.548
+          ],
+          "district": "Matinkylä",
+          "water": "sea"
+        },
+        {
+          "id": "5570785895",
+          "point": [
+            25486878.697,
+            6670982.434
+          ],
+          "district": "Matinkylä",
+          "water": "sea"
+        },
+        {
+          "id": "5570785896",
+          "point": [
+            25486886.132,
+            6670986.441
+          ],
+          "district": "Matinkylä",
+          "water": "sea"
+        },
+        {
+          "id": "560916925",
+          "point": [
+            25491010.402,
+            6674824.831
+          ],
+          "district": "Otaniemi",
+          "water": "sea"
+        },
+        {
+          "id": "5651495422",
+          "point": [
+            25490690.85,
+            6673668.943
+          ],
+          "district": "Otaniemi",
+          "water": "sea"
+        },
+        {
+          "id": "5651495423",
+          "point": [
+            25490690.764,
+            6673672.353
+          ],
+          "district": "Otaniemi",
+          "water": "sea"
+        },
+        {
+          "id": "5851517688",
+          "point": [
+            25491377.387,
+            6676866.461
+          ],
+          "district": "Laajalahti",
+          "water": "sea"
+        },
+        {
+          "id": "5949169138",
+          "point": [
+            25490434.457,
+            6675177.16
+          ],
+          "district": "Otaniemi",
+          "water": "sea"
+        },
+        {
+          "id": "60301166",
+          "point": [
+            25486268.393,
+            6670440.2
+          ],
+          "district": "Matinkylä",
+          "water": "sea"
+        },
+        {
+          "id": "6302240414",
+          "point": [
+            25490086.27,
+            6673140.446
+          ],
+          "district": "Tapiola",
+          "water": "sea"
+        },
+        {
+          "id": "6302240416",
+          "point": [
+            25490124.806,
+            6673197.877
+          ],
+          "district": "Tapiola",
+          "water": "sea"
+        },
+        {
+          "id": "6435275304",
+          "point": [
+            25489708.969,
+            6673222.551
+          ],
+          "district": "Tapiola",
+          "water": "sea"
+        },
+        {
+          "id": "6435275324",
+          "point": [
+            25489703.584,
+            6673224.572
+          ],
+          "district": "Tapiola",
+          "water": "sea"
+        },
+        {
+          "id": "6435275335",
+          "point": [
+            25489723.735,
+            6673224.649
+          ],
+          "district": "Tapiola",
+          "water": "sea"
+        },
+        {
+          "id": "6461227579",
+          "point": [
+            25489850.629,
+            6673624.457
+          ],
+          "district": "Tapiola",
+          "water": "sea"
+        },
+        {
+          "id": "6461227582",
+          "point": [
+            25489844.045,
+            6673623.829
+          ],
+          "district": "Tapiola",
+          "water": "sea"
+        },
+        {
+          "id": "6461227583",
+          "point": [
+            25489871.332,
+            6673630.059
+          ],
+          "district": "Tapiola",
+          "water": "sea"
+        },
+        {
+          "id": "655150719",
+          "point": [
+            25491188.118,
+            6677769.673
+          ],
+          "district": "Leppävaara",
+          "water": "sea"
+        },
+        {
+          "id": "6744515847",
+          "point": [
+            25490950.329,
+            6673910.712
+          ],
+          "district": "Otaniemi",
+          "water": "sea"
+        },
+        {
+          "id": "6770069049",
+          "point": [
+            25491387.971,
+            6677462.022
+          ],
+          "district": "Leppävaara",
+          "water": "sea"
+        },
+        {
+          "id": "6992682072",
+          "point": [
+            25479580.727,
+            6671037.104
+          ],
+          "district": "Espoonlahti",
+          "water": "sea"
+        },
+        {
+          "id": "7101918725",
+          "point": [
+            25479645.073,
+            6670964.459
+          ],
+          "district": "Espoonlahti",
+          "water": "sea"
+        },
+        {
+          "id": "7508147408",
+          "point": [
+            25483161.729,
+            6668475.402
+          ],
+          "district": "Soukka",
+          "water": "sea"
+        },
+        {
+          "id": "7508147409",
+          "point": [
+            25483178.481,
+            6668482.344
+          ],
+          "district": "Soukka",
+          "water": "sea"
+        },
+        {
+          "id": "7625921097",
+          "point": [
+            25489663.398,
+            6673276.883
+          ],
+          "district": "Tapiola",
+          "water": "sea"
+        },
+        {
+          "id": "7796799972",
+          "point": [
+            25490151.531,
+            6673607.882
+          ],
+          "district": "Tapiola",
+          "water": "sea"
+        },
+        {
+          "id": "7840714720",
+          "point": [
+            25480046.197,
+            6669530.883
+          ],
+          "district": "Espoonlahti",
+          "water": "sea"
+        },
+        {
+          "id": "7840746314",
+          "point": [
+            25480041.697,
+            6669536.266
+          ],
+          "district": "Espoonlahti",
+          "water": "sea"
+        },
+        {
+          "id": "7881391011",
+          "point": [
+            25486953.125,
+            6671019.326
+          ],
+          "district": "Matinkylä",
+          "water": "sea"
+        },
+        {
+          "id": "8514579950",
+          "point": [
+            25487839.729,
+            6671444.562
+          ],
+          "district": "Haukilahti",
+          "water": "sea"
+        },
+        {
+          "id": "8913377276",
+          "point": [
+            25481372.228,
+            6663524.036
+          ],
+          "district": "Suvisaaristo",
+          "water": "sea"
+        },
+        {
+          "id": "8913377277",
+          "point": [
+            25481365.653,
+            6663522.498
+          ],
+          "district": "Suvisaaristo",
+          "water": "sea"
+        },
+        {
+          "id": "8913377278",
+          "point": [
+            25481358.79,
+            6663522.466
+          ],
+          "district": "Suvisaaristo",
+          "water": "sea"
+        },
+        {
+          "id": "8913377279",
+          "point": [
+            25481353.938,
+            6663522.781
+          ],
+          "district": "Suvisaaristo",
+          "water": "sea"
+        },
+        {
+          "id": "9045291330",
+          "point": [
+            25483139.231,
+            6668461.322
+          ],
+          "district": "Soukka",
+          "water": "sea"
+        },
+        {
+          "id": "9045291331",
+          "point": [
+            25483152.686,
+            6668473.048
+          ],
+          "district": "Soukka",
+          "water": "sea"
+        },
+        {
+          "id": "9045450922",
+          "point": [
+            25483134.039,
+            6668453.981
+          ],
+          "district": "Soukka",
+          "water": "sea"
+        },
+        {
+          "id": "906640537",
+          "point": [
+            25486437.577,
+            6669845.112
+          ],
+          "district": "Matinkylä",
+          "water": "sea"
+        },
+        {
+          "id": "973619833",
+          "point": [
+            25480423.679,
+            6669607.533
+          ],
+          "district": "Espoonlahti",
+          "water": "sea"
+        },
+        {
+          "id": "974450139",
+          "point": [
+            25479975.58,
+            6670222.219
+          ],
+          "district": "Espoonlahti",
+          "water": "sea"
+        },
+        {
+          "id": "9794675552",
+          "point": [
+            25490945.809,
+            6673954.933
+          ],
+          "district": "Otaniemi",
+          "water": "sea"
+        }
+      ],
+      "removed": [
+        {
+          "id": "1251037715",
+          "point": [
+            25481351.824,
+            6668463.233
+          ],
+          "district": "Soukka",
+          "water": "sea"
+        },
+        {
+          "id": "1285902490",
+          "point": [
+            25481307.369,
+            6669048.73
+          ],
+          "district": "Soukka",
+          "water": "sea"
+        },
+        {
+          "id": "1285902514",
+          "point": [
+            25481314.195,
+            6669010.669
+          ],
+          "district": "Soukka",
+          "water": "sea"
+        },
+        {
+          "id": "1302125291",
+          "point": [
+            25480823.972,
+            6669767.119
+          ],
+          "district": "Soukka",
+          "water": "sea"
+        },
+        {
+          "id": "1302125471",
+          "point": [
+            25480813.743,
+            6669776.777
+          ],
+          "district": "Soukka",
+          "water": "sea"
+        },
+        {
+          "id": "13057737380",
+          "point": [
+            25482333.775,
+            6663642.062
+          ],
+          "district": "Suvisaaristo",
+          "water": "sea"
+        },
+        {
+          "id": "1415574828",
+          "point": [
+            25487260.676,
+            6671224.542
+          ],
+          "district": "Haukilahti",
+          "water": "sea"
+        },
+        {
+          "id": "1421045019",
+          "point": [
+            25485201.763,
+            6670824.654
+          ],
+          "district": "Matinkylä",
+          "water": "sea"
+        },
+        {
+          "id": "1421045035",
+          "point": [
+            25488341.927,
+            6671520.488
+          ],
+          "district": "Haukilahti",
+          "water": "sea"
+        },
+        {
+          "id": "1853844831",
+          "point": [
+            25490938.315,
+            6675495.777
+          ],
+          "district": "Otaniemi",
+          "water": "sea"
+        },
+        {
+          "id": "225514411",
+          "point": [
+            25480836.936,
+            6669752.5
+          ],
+          "district": "Soukka",
+          "water": "sea"
+        },
+        {
+          "id": "225514413",
+          "point": [
+            25480847.964,
+            6669738.237
+          ],
+          "district": "Soukka",
+          "water": "sea"
+        },
+        {
+          "id": "2267167157",
+          "point": [
+            25488311.03,
+            6671521.545
+          ],
+          "district": "Haukilahti",
+          "water": "sea"
+        },
+        {
+          "id": "2275451532",
+          "point": [
+            25485195.261,
+            6670829.37
+          ],
+          "district": "Matinkylä",
+          "water": "sea"
+        },
+        {
+          "id": "247173497",
+          "point": [
+            25488324.844,
+            6671518.682
+          ],
+          "district": "Haukilahti",
+          "water": "sea"
+        },
+        {
+          "id": "247173498",
+          "point": [
+            25488332.487,
+            6671518.869
+          ],
+          "district": "Haukilahti",
+          "water": "sea"
+        },
+        {
+          "id": "25052743",
+          "point": [
+            25490640.55,
+            6675429.899
+          ],
+          "district": "Otaniemi",
+          "water": "sea"
+        },
+        {
+          "id": "25052803",
+          "point": [
+            25490911.603,
+            6675477.56
+          ],
+          "district": "Otaniemi",
+          "water": "sea"
+        },
+        {
+          "id": "25052820",
+          "point": [
+            25490958.876,
+            6675512.06
+          ],
+          "district": "Otaniemi",
+          "water": "sea"
+        },
+        {
+          "id": "25101881",
+          "point": [
+            25490959.776,
+            6675535.11
+          ],
+          "district": "Otaniemi",
+          "water": "sea"
+        },
+        {
+          "id": "2511407008",
+          "point": [
+            25478490.221,
+            6671673.223
+          ],
+          "district": "Espoonlahti",
+          "water": "sea"
+        },
+        {
+          "id": "256385866",
+          "point": [
+            25485033.54,
+            6670776.502
+          ],
+          "district": "Matinkylä",
+          "water": "sea"
+        },
+        {
+          "id": "268129073",
+          "point": [
+            25483309.61,
+            6668819.136
+          ],
+          "district": "Soukka",
+          "water": "sea"
+        },
+        {
+          "id": "268129074",
+          "point": [
+            25483305.301,
+            6668789.619
+          ],
+          "district": "Soukka",
+          "water": "sea"
+        },
+        {
+          "id": "268129079",
+          "point": [
+            25483261.065,
+            6668736.876
+          ],
+          "district": "Soukka",
+          "water": "sea"
+        },
+        {
+          "id": "268129080",
+          "point": [
+            25483253.991,
+            6668721.321
+          ],
+          "district": "Soukka",
+          "water": "sea"
+        },
+        {
+          "id": "268129081",
+          "point": [
+            25483294.557,
+            6668772.254
+          ],
+          "district": "Soukka",
+          "water": "sea"
+        },
+        {
+          "id": "268129082",
+          "point": [
+            25483284.276,
+            6668757.894
+          ],
+          "district": "Soukka",
+          "water": "sea"
+        },
+        {
+          "id": "268129086",
+          "point": [
+            25483244.888,
+            6668686.199
+          ],
+          "district": "Soukka",
+          "water": "sea"
+        },
+        {
+          "id": "279628710",
+          "point": [
+            25485222.473,
+            6670803.045
+          ],
+          "district": "Matinkylä",
+          "water": "sea"
+        },
+        {
+          "id": "294541530",
+          "point": [
+            25479690.632,
+            6670829.927
+          ],
+          "district": "Espoonlahti",
+          "water": "sea"
+        },
+        {
+          "id": "296904205",
+          "point": [
+            25486596.129,
+            6670964.481
+          ],
+          "district": "Matinkylä",
+          "water": "sea"
+        },
+        {
+          "id": "4262443538",
+          "point": [
+            25490906.54,
+            6675478.397
+          ],
+          "district": "Otaniemi",
+          "water": "sea"
+        },
+        {
+          "id": "4262443539",
+          "point": [
+            25490917.896,
+            6675478.502
+          ],
+          "district": "Otaniemi",
+          "water": "sea"
+        },
+        {
+          "id": "4792113809",
+          "point": [
+            25481063.898,
+            6669192.836
+          ],
+          "district": "Soukka",
+          "water": "sea"
+        },
+        {
+          "id": "4792113810",
+          "point": [
+            25481065.151,
+            6669190.033
+          ],
+          "district": "Soukka",
+          "water": "sea"
+        },
+        {
+          "id": "4792113811",
+          "point": [
+            25481068.183,
+            6669184.301
+          ],
+          "district": "Soukka",
+          "water": "sea"
+        },
+        {
+          "id": "482592097",
+          "point": [
+            25490935.553,
+            6675493.589
+          ],
+          "district": "Otaniemi",
+          "water": "sea"
+        },
+        {
+          "id": "482592100",
+          "point": [
+            25490924.252,
+            6675482.197
+          ],
+          "district": "Otaniemi",
+          "water": "sea"
+        },
+        {
+          "id": "5034785501",
+          "point": [
+            25489712.652,
+            6673104.708
+          ],
+          "district": "Tapiola",
+          "water": "sea"
+        },
+        {
+          "id": "6423494444",
+          "point": [
+            25486496.218,
+            6669754.805
+          ],
+          "district": "Matinkylä",
+          "water": "sea"
+        },
+        {
+          "id": "6600190130",
+          "point": [
+            25483314.734,
+            6668811.848
+          ],
+          "district": "Soukka",
+          "water": "sea"
+        },
+        {
+          "id": "6600190131",
+          "point": [
+            25483311.62,
+            6668794.348
+          ],
+          "district": "Soukka",
+          "water": "sea"
+        },
+        {
+          "id": "6600190132",
+          "point": [
+            25483314.529,
+            6668803.304
+          ],
+          "district": "Soukka",
+          "water": "sea"
+        },
+        {
+          "id": "6600190133",
+          "point": [
+            25483300.147,
+            6668784.161
+          ],
+          "district": "Soukka",
+          "water": "sea"
+        },
+        {
+          "id": "6600190134",
+          "point": [
+            25483269.983,
+            6668747.319
+          ],
+          "district": "Soukka",
+          "water": "sea"
+        },
+        {
+          "id": "6600190136",
+          "point": [
+            25483248.356,
+            6668703.175
+          ],
+          "district": "Soukka",
+          "water": "sea"
+        },
+        {
+          "id": "6993533530",
+          "point": [
+            25479263.921,
+            6671184.102
+          ],
+          "district": "Espoonlahti",
+          "water": "sea"
+        },
+        {
+          "id": "6994627001",
+          "point": [
+            25481406.506,
+            6663984.912
+          ],
+          "district": "Suvisaaristo",
+          "water": "sea"
+        },
+        {
+          "id": "7058342289",
+          "point": [
+            25477852.935,
+            6672459.624
+          ],
+          "district": "Saunalahti",
+          "water": "sea"
+        },
+        {
+          "id": "7058342290",
+          "point": [
+            25477848.071,
+            6672455.932
+          ],
+          "district": "Saunalahti",
+          "water": "sea"
+        },
+        {
+          "id": "7058342291",
+          "point": [
+            25477842.252,
+            6672454.118
+          ],
+          "district": "Saunalahti",
+          "water": "sea"
+        },
+        {
+          "id": "7058342292",
+          "point": [
+            25477804.218,
+            6672456.877
+          ],
+          "district": "Saunalahti",
+          "water": "sea"
+        },
+        {
+          "id": "7058342293",
+          "point": [
+            25477793.283,
+            6672458.425
+          ],
+          "district": "Saunalahti",
+          "water": "sea"
+        },
+        {
+          "id": "7058342294",
+          "point": [
+            25477787.572,
+            6672462.471
+          ],
+          "district": "Saunalahti",
+          "water": "sea"
+        },
+        {
+          "id": "7419450475",
+          "point": [
+            25481447.852,
+            6664023.91
+          ],
+          "district": "Suvisaaristo",
+          "water": "sea"
+        },
+        {
+          "id": "7523938468",
+          "point": [
+            25481313.079,
+            6669030.529
+          ],
+          "district": "Soukka",
+          "water": "sea"
+        },
+        {
+          "id": "7766240054",
+          "point": [
+            25479553.664,
+            6671107.704
+          ],
+          "district": "Espoonlahti",
+          "water": "sea"
+        },
+        {
+          "id": "7769792312",
+          "point": [
+            25487322.162,
+            6671194.615
+          ],
+          "district": "Haukilahti",
+          "water": "sea"
+        },
+        {
+          "id": "8913377220",
+          "point": [
+            25481401.885,
+            6663953.683
+          ],
+          "district": "Suvisaaristo",
+          "water": "sea"
+        },
+        {
+          "id": "906640491",
+          "point": [
+            25486503.08,
+            6669722.893
+          ],
+          "district": "Matinkylä",
+          "water": "sea"
+        },
+        {
+          "id": "906640517",
+          "point": [
+            25486500.27,
+            6669762.579
+          ],
+          "district": "Matinkylä",
+          "water": "sea"
+        },
+        {
+          "id": "906640525",
+          "point": [
+            25486495.56,
+            6669746.507
+          ],
+          "district": "Matinkylä",
+          "water": "sea"
+        },
+        {
+          "id": "9103489173",
+          "point": [
+            25480816.543,
+            6669774.511
+          ],
+          "district": "Soukka",
+          "water": "sea"
+        }
+      ]
+    },
+    "published": {
+      "inferredGroups": 165,
+      "distinctArrivals": 1216,
+      "apartmentsWithin500m": 11518
+    },
+    "comparison": {
+      "inferredGroups": 174,
+      "distinctArrivals": 1374,
+      "apartmentsWithin500m": 11997
+    },
+    "sharedArrivals": 1152,
+    "previouslyOutsideNowWithin500m": 711,
+    "previouslyWithinNowOutside500m": 232,
+    "examples": {
+      "1014164789": {
+        "publishedM": 135.195,
+        "comparisonM": 84.848
+      },
+      "1027625200": {
+        "publishedM": 137.386,
+        "comparisonM": 137.386
+      },
+      "101843289C": {
+        "publishedM": 11686.292,
+        "comparisonM": 12020.066
+      },
+      "101329321S": {
+        "publishedM": 1637.823,
+        "comparisonM": 1584.37
+      },
+      "103944623B": {
+        "publishedM": 112.925,
+        "comparisonM": 112.925
+      }
+    }
+  },
+  "lake": {
+    "candidateChanges": {
+      "added": [
+        {
+          "id": "11409449862",
+          "point": [
+            25485126.062,
+            6680451.849
+          ],
+          "district": "Laaksolahti",
+          "water": "Lippajärvi"
+        },
+        {
+          "id": "1538123784",
+          "point": [
+            25486647.669,
+            6682481.306
+          ],
+          "district": "Laaksolahti",
+          "water": "Pitkäjärvi"
+        },
+        {
+          "id": "382232136",
+          "point": [
+            25484836.724,
+            6679679.221
+          ],
+          "district": "Lippajärvi",
+          "water": "Lippajärvi"
+        },
+        {
+          "id": "382232140",
+          "point": [
+            25484824.881,
+            6679669.409
+          ],
+          "district": "Lippajärvi",
+          "water": "Lippajärvi"
+        },
+        {
+          "id": "382232143",
+          "point": [
+            25484808.211,
+            6679663.774
+          ],
+          "district": "Lippajärvi",
+          "water": "Lippajärvi"
+        },
+        {
+          "id": "54571753",
+          "point": [
+            25486633.742,
+            6682462.973
+          ],
+          "district": "Laaksolahti",
+          "water": "Pitkäjärvi"
+        },
+        {
+          "id": "54571755",
+          "point": [
+            25486619.61,
+            6682444.573
+          ],
+          "district": "Laaksolahti",
+          "water": "Pitkäjärvi"
+        }
+      ],
+      "removed": [
+        {
+          "id": "14356948663",
+          "point": [
+            25481011.751,
+            6681278.493
+          ],
+          "district": "Karhusuo",
+          "water": "Bodominjärvi"
+        },
+        {
+          "id": "382232101",
+          "point": [
+            25484819.745,
+            6679922.025
+          ],
+          "district": "Lippajärvi",
+          "water": "Lippajärvi"
+        },
+        {
+          "id": "488588833",
+          "point": [
+            25480996.918,
+            6681279.774
+          ],
+          "district": "Karhusuo",
+          "water": "Bodominjärvi"
+        },
+        {
+          "id": "5766111329",
+          "point": [
+            25480958.937,
+            6683618.514
+          ],
+          "district": "Kunnarla",
+          "water": "Bodominjärvi"
+        },
+        {
+          "id": "9682296325",
+          "point": [
+            25480895.697,
+            6683478.245
+          ],
+          "district": "Kunnarla",
+          "water": "Bodominjärvi"
+        }
+      ]
+    },
+    "published": {
+      "inferredGroups": 28,
+      "distinctArrivals": 199,
+      "apartmentsWithin500m": 2127
+    },
+    "comparison": {
+      "inferredGroups": 30,
+      "distinctArrivals": 201,
+      "apartmentsWithin500m": 2149
+    },
+    "sharedArrivals": 194,
+    "previouslyOutsideNowWithin500m": 28,
+    "previouslyWithinNowOutside500m": 6,
+    "examples": {
+      "1014164789": {
+        "publishedM": 2999.983,
+        "comparisonM": 2999.983
+      },
+      "1027625200": {
+        "publishedM": 4440.761,
+        "comparisonM": 4440.761
+      },
+      "101843289C": {
+        "publishedM": 457.033,
+        "comparisonM": 483.774
+      },
+      "101329321S": {
+        "publishedM": 565.11,
+        "comparisonM": 565.11
+      },
+      "103944623B": {
+        "publishedM": 7011.708,
+        "comparisonM": 7011.708
+      }
+    }
+  }
+}

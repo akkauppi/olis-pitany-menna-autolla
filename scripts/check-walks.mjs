@@ -209,7 +209,9 @@ try {
       await route.waitFor();
       assert((await route.innerText()).includes(walk));
       assert.equal(await example.locator('#route-choices button').count(), 1);
-      assert.equal((await example.locator('#shore-map-key').innerText()).includes('Katkoviiva'), activity === 'path');
+      const shoreKey = await example.locator('#shore-map-key').innerText();
+      assert.equal(shoreKey.includes('Katkoviiva'), activity === 'path');
+      assert.match(shoreKey, /rantaviivaan linnuntietä: \d+ m/);
       await example.click('#service-routes');
       await example.waitForFunction(() => document.querySelectorAll('#route-choices button').length > 1);
     }

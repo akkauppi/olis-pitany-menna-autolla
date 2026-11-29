@@ -33,6 +33,8 @@ Under the expanded definition, the number of registered apartments within a 500 
 
 For a counterexample in the same part of Westend, the snapshot identifies a private footway on way 1356990706 and a private driveway on way 455084117. Neither supplies an inferred shore arrival. A bridge tagged as a footway on way 846955889 also stays outside the inferred inventory. [Private footway](https://www.openstreetmap.org/way/1356990706) · [Private driveway](https://www.openstreetmap.org/way/455084117) · [Bridge](https://www.openstreetmap.org/way/846955889)
 
+The city map now uses Ranta10 hydrography to measure the gap from each mapped arrival to the physical shoreline. A controlled rerun also shows which arrivals change when the discovery rules use this alternative shoreline. [Westend maps, candidate changes and comparison](waterline.md)
+
 ## Reproduction and follow-up
 
 Run `node scripts/audit-shore-access.mjs` in the walking-map repository to replay the housing comparisons. Regenerate the shoreline edition with the command below, using the PBF and node-ID sidecar from the walking graph build. The generator verifies the input hashes and graph alignment. It needs Python with osmium, NumPy, Shapely 2 and pyproj. [Generator](../scripts/prepare-shore-access.py) · [Replay](../scripts/audit-shore-access.mjs)

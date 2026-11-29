@@ -31,7 +31,7 @@ The browser export records its source and data digests, measurement, preference 
 node scripts/scoring-build.mjs
 node scripts/replay-city-selection.mjs --example 101843289C > /tmp/oittaa.json
 node scripts/replay-city-selection.mjs /tmp/oittaa.json
-node scripts/replay-city-selection.mjs docs/validation/public/oittaa.json
+
 node scripts/audit-district-access.mjs /tmp/espoo-historical
 node scripts/audit-district-access.mjs /tmp/espoo-joint --validation
 node scripts/audit-missing-routes.mjs /tmp/espoo-routes
@@ -40,6 +40,8 @@ npm test
 npm run test:e2e
 node scripts/check-city-evidence.mjs /tmp/espoo-visual
 ```
+
+The bundled historical Oittaa export replays at app commit `971718c`, which contains both its runtime and evidence files. The commands above generate an equivalent example for the current runtime.
 
 The historical district tables retain their original coverage and can be byte-compared against the original report. The sensitivity table holds suitabilities and housing fixed while changing preferences. The coverage run changes only the evidence about attainable upper bounds. The egress trial changes only permitted residential first legs. The three audit directories retain separate source and data manifests. [Original district audit](../district-access/README.md) · [Historical replay source and checksums](historical-replay.json) · [Public Oittaa replay](public/oittaa.json) · [Public browser checks](public/visual/checks.json)
 
