@@ -49,3 +49,19 @@ The historical district tables retain their original coverage and can be byte-co
 - Verify the physical stop or boarding position, public access, graph links and shorter alternatives where an exact nearest bus claim is needed. The regional scheduled-stop geometry supplies a one-sided bound. Six independent router requests and four stop-coordinate checks have the specific scopes recorded in the route and coverage reports.
 - Obtain geographically bounded inventories and verified shorter-route exclusions for grocery, pharmacy, library, rail, schools, shore access and parks before tightening their current bounds. Shore paths need an accessible connection and plausible public access. A usable public park requires its own curated extent and entrances.
 - Household preferences need independent observations or elicitation. The sensitivity results describe the stated model and domain. They provide no sampling probabilities, preference estimates or validation of resident satisfaction.
+
+## Verification record
+
+The three research audits and historical replay used source revision `e794733`. The public scenario and responsive browser check used `f50aebb`. The later change records the school budget and destination-eligibility policy in the appropriate replay identities. It leaves the audit inputs and benchmark arithmetic intact. Each manifest gives the full Git identifier and content hashes.
+
+| Check actually run | Outcome |
+| --- | --- |
+| Historical audit followed by byte comparisons of both CSVs and the summary JSON | All three matched the historical district edition. |
+| Missing-route, joint-weight and boarding-evidence audit commands above | Output checksums verified for all 17 registered result files. The case tables contain 638 missing-route buildings and 36,865 changed Aalto station distances. |
+| `npm test` | All 90 JavaScript tests passed. |
+| `PYTHONPATH=/dev/shm/espoo-shore-deps python3 tests/home-access-builder.py` | All six residential first-leg builder tests passed in the available GIS environment. |
+| `npm run test:e2e` | Packaged GitHub Pages navigation, Finnish and English, two workplaces, site editing, neighbourhood replay and the city map passed. |
+| `node scripts/check-city-evidence.mjs` | Desktop and 390 px controls, delayed routes and changing weights, export replay, a tooltip, district spreads and apartment midranks reconciled. |
+| Public Oittaa replay | Recorded score 15.0305716864. Supported interval 15.0305716864–99.3876982337. The example and tested browser share the same runtime content digest. |
+
+The local implementation is prepared for the existing Pages workflow. Publication takes place on a push to the remote main branch.
