@@ -153,7 +153,8 @@ export function readingLink(target) {
   if (!target) return;
   link.setAttribute('href', '#' + target);
   link.textContent = {
-    'home-reading': t('Walking distances ↓', 'Kävelymatkat ↓'),
+    'home-reading': t('Walks and score calculation ↓', 'Kävelymatkat ja pistelaskelma ↓'),
+    'cell-calculation': t('Grid cell calculation ↓', 'Karttaruudun laskelma ↓'),
     'site-reading': t('View ranking ↓', 'Kohteiden vertailu ↓'),
     'building-inspector': t('Building details ↓', 'Rakennuksen tiedot ↓')
   }[target];
@@ -174,10 +175,21 @@ export function profileControls(state, save, render, schedule) {
     $('profile'),
     [
       ...HOME_PROFILES.map((p) => [p.id, t(p.label, p.labelFi)]),
-      ['custom', t('Custom weights', 'Omat painot')]
+      ['custom', t('My priorities', 'Omat valinnat')]
     ],
     state.profile
   );
+  function setImportance(key, value) {
+    state.weights[key] = Number(value);
+    state.profile = 'custom';
+    save();
+    schedule();
+  }
+  options($('calc-category'), cats.map(key => [key, labels[key]]), cats[0]);
+  const importance = $('calc-importance');
+  options(importance, [0, 1, 2, 3, 4, 5].map(value => [value, String(value)]), state.weights[cats[0]]);
+  $('calc-category').onchange = () => { importance.value = state.weights[$('calc-category').value]; };
+  importance.onchange = () => setImportance($('calc-category').value, importance.value);
   for (const key of cats) {
     const label = document.createElement('label');
     label.className = 'weight';
@@ -194,11 +206,8 @@ export function profileControls(state, save, render, schedule) {
     $('weights').append(label);
     profileInputs.set(key, [input, out]);
     input.oninput = () => {
-      state.weights[key] = +input.value;
-      state.profile = 'custom';
       out.textContent = input.value;
-      save();
-      schedule();
+      setImportance(key, input.value);
     };
   }
   $('rule').hidden = $('rule-label').hidden = !proMode;
@@ -227,6 +236,7 @@ export function profileControls(state, save, render, schedule) {
       ? t('Target commute walk', 'Työmatkan tavoitepituus')
       : t('Workplace walking limit', 'Työmatkan kävelyraja');
     $('profile').value = state.profile;
+    importance.value = state.weights[$('calc-category').value];
     const profileName = $('profile').selectedOptions[0]?.textContent;
     $('options-current').textContent = [state.mode === 'homes' && profileName, fmt(state.limit) + ' m']
       .filter(Boolean).join(' · ');

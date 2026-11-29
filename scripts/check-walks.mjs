@@ -77,10 +77,30 @@ try {
       assert.equal(await slider.inputValue(), weight);
       assert((await example.locator('#route-choices').innerText()).includes(name));
     }
+    await example.locator('#calc-title').click();
+    await example.locator('#cell-title').click();
+    const before = await example.locator('#calc-total').innerText();
+    const cellBefore = await example.locator('#cell-total').innerText();
+    await example.selectOption('#calc-category', 'grocery');
+    await example.selectOption('#calc-importance', '0');
+    await example.waitForFunction(previous => document.querySelector('#calc-total').textContent !== previous, before);
+    assert.equal(await example.getByRole('slider', {name: 'Groceries', exact: true}).inputValue(), '0');
+    assert.deepEqual(await example.locator('#calc-rows tr').first().locator('td').allTextContents().then(a => a.slice(-2)), ['0', '0']);
+    assert.notEqual(await example.locator('#cell-total').innerText(), cellBefore);
+    await example.selectOption('#profile', 'family');
+    await example.waitForFunction(previous => document.querySelector('#calc-total').textContent === previous, before);
     await example.locator('#building-inspector summary').click();
     await example.waitForFunction(() =>
       document.querySelector('#building-facts').textContent.includes('485712527')
     );
+    // Zoom out around the selected home and inspect the cell itself.
+    const gridMap = example.locator('#score-map canvas');
+    for (let i = 0; i < 6; i++) await gridMap.press('-');
+    await gridMap.press('Enter');
+    await example.waitForFunction(() => document.querySelector('#reading-link').hash === '#cell-calculation');
+    await example.click('#reading-link');
+    assert(await example.locator('#cell-total').isVisible());
+    assert.match(await example.locator('#map-title').innerText(), /250 m grid cell/i);
     // A first visit on a phone exposes lookup and the map, with secondary choices one tap away.
     await example.setViewportSize({ width: 390, height: 844 });
     await example.goto(url + '?lang=fi');
@@ -269,6 +289,10 @@ try {
   await p.click('#drop-home');
   await p.locator('#score-map canvas').press('Enter');
   assert.deepEqual(await camera(), pinCamera, 'Placing a home preserves the viewport');
+  await p.waitForSelector('#calc-title');
+  await p.locator('#calc-title').click();
+  assert(await p.locator('#calc-total').isVisible());
+  assert(await p.locator('#cell-calculation').isHidden());
   await p.click('#sites-mode');
   await p.fill('#site-search', 'Sellon kirjasto');
   await p.waitForFunction(() => document.querySelector('#rank-rows').textContent.includes('1,686'));
@@ -301,6 +325,7 @@ try {
   );
   await p.waitForFunction(() => document.querySelector('#home-score').textContent.endsWith('— / 100'));
   assert.equal(await p.inputValue('#profile'), 'custom');
+  assert.match(await p.locator('#calc-total').textContent(), /Total importance 0/);
   assert.match(await p.locator('#area-mean').innerText(), /—/);
   await p.click('#open-jobs');
   let addressQueries = 0;
@@ -341,6 +366,7 @@ try {
   await p.selectOption('#work-limit', '10000');
   await second.locator('.job-weight').selectOption('1');
   await p.waitForFunction(() => document.querySelector('#home-score').textContent.endsWith('75 / 100'));
+  assert.deepEqual(await p.locator('#calc-rows tr').last().locator('td').allTextContents().then(a => a.slice(-2)), ['1', '0']);
   assert.match(await p.locator('#home-dist').innerText(), /9.9 km/);
   assert.match(await p.locator('#home-dist').innerText(), /17 km/);
   await p.selectOption('#rule', 'decay');

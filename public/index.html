@@ -83,6 +83,7 @@
                       <summary id="settings-label"></summary>
                       <label for="rule" id="rule-label"></label
                       ><select id="rule"></select>
+                      <p class="explain" id="priority-help"></p>
                       <div id="weights"></div>
                     </details>
                     <button class="textlink" id="open-jobs"></button>
@@ -151,6 +152,21 @@
             </div>
             <p id="home-description"></p>
 
+            <details class="calculation" id="calculation" hidden>
+              <summary id="calc-title"></summary>
+              <p id="calc-rule"></p>
+              <div class="calc-scroll"><table class="result-table"><thead id="calc-head"></thead><tbody id="calc-rows"></tbody></table></div>
+              <p id="calc-total"></p>
+              <div class="calc-controls">
+                <label><span id="calc-category-label"></span><select id="calc-category"></select></label>
+                <label><span id="calc-importance-label"></span><select id="calc-importance"></select></label>
+              </div>
+            </details>
+            <details class="calculation" id="cell-calculation" tabindex="-1" hidden>
+              <summary id="cell-title"></summary>
+              <p id="cell-total"></p>
+              <div class="calc-scroll"><table class="result-table"><thead id="cell-head"></thead><tbody id="cell-rows"></tbody></table></div>
+            </details>
             <table class="result-table">
               <thead id="home-head"></thead>
               <tbody id="home-dist"></tbody>

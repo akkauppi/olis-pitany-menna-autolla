@@ -19,8 +19,8 @@ export function setupJobs(data, state, { save, point, onResult }) {
     'Muokkaa pisteitä yhdellä tai kahdella työpaikalla'
   );
   $('jobs-explain').textContent = t(
-    'Enter an Espoo address or coordinates. Each workplace has its own weight. The first calculation loads a citywide walking network. Address searches go to the Helsinki Metropolitan Area Service Map when you press Search. Saved places stay in this browser and are included in your score export.',
-    'Syötä espoolainen osoite tai koordinaatit. Kummallakin työpaikalla on oma paino. Ensimmäinen laskenta lataa koko kaupungin kävelyverkon. Osoite lähetetään pääkaupunkiseudun palvelukartalle vasta, kun painat Hae. Paikat tallentuvat tähän selaimeen ja sisältyvät ladattavaan pistetiedostoon.'
+    'Enter an Espoo address or coordinates. Choose how important each workplace is to you. The first calculation loads a citywide walking network. Address searches go to the Helsinki Metropolitan Area Service Map when you press Search. Saved places stay in this browser and are included in your score export.',
+    'Syötä espoolainen osoite tai koordinaatit. Valitse kummallekin työpaikalle sen tärkeys. Ensimmäinen laskenta lataa koko kaupungin kävelyverkon. Osoite lähetetään pääkaupunkiseudun palvelukartalle vasta, kun painat Hae. Paikat tallentuvat tähän selaimeen ja sisältyvät ladattavaan pistetiedostoon.'
   );
   $('work-limit-label').textContent = t('Workplace walking limit', 'Työmatkan kävelyraja');
   $('work-limit').value = state.workLimit;
@@ -70,7 +70,7 @@ export function setupJobs(data, state, { save, point, onResult }) {
           ' · ' +
           t(
             'no mapped walking vertex within 250 m. Personalised scores need a connected workplace or a zero weight.',
-            'ei kävelyverkon solmua 250 metrin säteellä. Pisteitä varten siirrä työpaikkaa tai aseta sen painoksi nolla.'
+            'ei kävelyverkon solmua 250 metrin säteellä. Pisteitä varten siirrä työpaikkaa tai valitse sen tärkeydeksi 0.'
           );
       onResult(result, false);
     } catch (e) {
@@ -96,7 +96,7 @@ export function setupJobs(data, state, { save, point, onResult }) {
     row.dataset.job = id;
     row.innerHTML = `<label>${t('Workplace', 'Työpaikka')} ${i} · ${t('street address', 'katuosoite')}<span class="address-search"><input class="job-query" maxlength="100" placeholder="Otakaari 1"><button type="button" class="find">${t('Search', 'Hae')}</button></span></label>
     <label>${t('Latitude', 'Leveysaste')}<input type="number" step="any" class="lat" placeholder="60.18"></label><label>${t('Longitude', 'Pituusaste')}<input type="number" step="any" class="lon" placeholder="24.83"></label>
-    <label>${t('Weight', 'Paino')} <select class="job-weight">${[0, 1, 2, 3, 4, 5].map((n) => '<option>' + n + '</option>').join('')}</select></label>
+    <label>${t('Importance', 'Tärkeys')} <select class="job-weight">${[0, 1, 2, 3, 4, 5].map((n) => '<option>' + n + '</option>').join('')}</select></label>
     <div class="address-results"></div><div class="btns"><button type="button" class="use">${t('Use this workplace', 'Käytä työpaikkaa')}</button><button type="button" class="clear">${t('Remove', 'Poista')}</button></div><p class="job-feedback explain" role="status"></p>`;
     $('job-rows').append(row);
     const field = (s) => row.querySelector('.' + s),

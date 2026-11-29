@@ -888,3 +888,25 @@ footer {
     padding: 6px 3px;
   }
 }
+
+.calculation {
+  padding: 9px 0;
+  border-top: 1px solid var(--rule);
+}
+.calculation summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.calc-scroll {
+  overflow: auto;
+  max-height: 22rem;
+}
+.calc-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.calc-controls select {
+  display: block;
+}

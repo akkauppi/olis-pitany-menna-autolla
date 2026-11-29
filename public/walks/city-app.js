@@ -10,6 +10,7 @@ import { colourKey, displayScore, scoreReading, showRating } from './colour-key.
 import { cityMap } from './city-map.js';
 import { citySites } from './city-sites.js';
 import { routeOverlay, routeStyle, routeCategory } from './routes.js';
+import { showCalculation, showCellCalculation } from './score-breakdown.js';
 import { setupJobs } from './jobs.js';
 import {
   $,
@@ -83,6 +84,7 @@ export async function startCity(picker) {
   };
   let inspectedId = null,
     homeIndex = null,
+    gridSelected = false,
     anchor = null,
     pin = null,
     pinPending = false,
@@ -154,6 +156,8 @@ export async function startCity(picker) {
           cell.indices[0]
         );
         selectHome(i, false);
+        gridSelected = true;
+        $('cell-calculation').open = true;
         return;
       }
       anchor = hit.point;
@@ -231,6 +235,7 @@ export async function startCity(picker) {
     history.replaceState(null, '', u);
   }
   function selectHome(i, focus) {
+    gridSelected = false;
     homeIndex = i;
     inspectedId = homes[i].id;
     anchor = homes[i].point;
@@ -369,6 +374,7 @@ export async function startCity(picker) {
         site: { name: j.name, point: project([j.lon, j.lat]) },
         distance: d,
         weight: j.weight,
+        workplace: true,
         pending: jobPending
       });
     }
@@ -411,12 +417,15 @@ export async function startCity(picker) {
       }
     );
     const score = h ? (pin ? pinAccessScore() : statistics.scores[homeIndex]) : null;
+    showCalculation(items, state, score, homeScale);
+    showCellCalculation(homeIndex === null ? null : cells[homes[homeIndex].cell], homes, statistics, homeScale);
     const rating = scoreReading(homeScale, score, true);
+    const selectedCell = gridSelected && homeIndex !== null ? cells[homes[homeIndex].cell] : null;
     const address = inspector.address(inspectedId);
     $('map-title').textContent = inspectedId
       ? address || t('Selected building', 'Valittu rakennus')
       : selected ? t('Your test point', 'Oma testipiste') : t('Choose a home on the map', 'Valitse koti kartalta');
-    readingLink(h ? 'home-reading' : inspectedId ? 'building-inspector' : null);
+    readingLink(selectedCell ? 'cell-calculation' : h ? 'home-reading' : inspectedId ? 'building-inspector' : null);
     if (h) showRating(rating);
     else $('summary-score').textContent = inspectedId
       ? t('Building outside housing sample', 'Ei asumisen pistearviota')
@@ -425,6 +434,12 @@ export async function startCity(picker) {
     $('area-mean').textContent = h
       ? rating.secondary
       : fmt(metadata.units) + ' ' + t('apartments', 'asuntoa');
+    if (selectedCell) {
+      const cellRating = scoreReading(homeScale, statistics.cellScores[homes[homeIndex].cell], true);
+      $('map-title').textContent = t('Selected 250 m grid cell', 'Valittu 250 metrin karttaruutu');
+      showRating(cellRating);
+      $('area-mean').textContent = cellRating.secondary;
+    }
     $('area-denominator').textContent =
       t('Average service access', 'Saavutettavuuden keskiarvo') +
       ' · ' +
@@ -488,7 +503,7 @@ export async function startCity(picker) {
       t('Category', 'Palvelu'),
       t('Nearest destination', 'Lähin kohde'),
       t('Walk', 'Kävelymatka'),
-      t('Weight', 'Paino')
+      t('Importance', 'Tärkeys')
     ]);
     $('home-dist').replaceChildren();
     for (const d of items)

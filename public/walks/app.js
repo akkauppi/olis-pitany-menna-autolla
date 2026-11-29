@@ -9,6 +9,7 @@ import { studyServices, serviceGroups, groupStations } from '../atlas/service-ca
 import { makeColourScale, residentialScale } from './colour-scale.js';
 import { colourKey, displayScore, scoreReading, showRating } from './colour-key.js';
 import { scoreMap } from './map.js';
+import { showCalculation } from './score-breakdown.js';
 import { setupJobs } from './jobs.js';
 
 import {
@@ -80,7 +81,12 @@ function copy() {
     'sites-mode': t('Business locations', 'Liikepaikat'),
     'limit-label': t('Service walking limit', 'Palvelumatkan raja'),
     'profile-label': t('Living situation', 'Elämäntilanne'),
-    'settings-label': t('Adjust scoring', 'Muokkaa pisteytystä'),
+    'settings-label': t('How important is it to have each destination nearby?', 'Kuinka tärkeää sinulle on, että kohde on lähellä?'),
+    'priority-help': t('0 leaves the destination out. At 5 it has five times the influence of 1.', '0 jättää kohteen pois laskelmasta. Arvolla 5 kohde vaikuttaa viisi kertaa niin paljon kuin arvolla 1.'),
+    'calc-title': t('How was this score calculated?', 'Miten pisteet laskettiin?'),
+    'cell-title': t('Calculation for this 250 m grid cell', 'Tämän 250 metrin karttaruudun laskelma'),
+    'calc-category-label': t('Change a destination’s importance', 'Muuta kohteen tärkeyttä'),
+    'calc-importance-label': t('Importance (0–5)', 'Tärkeys (0–5)'),
     'rule-label': t('How distance earns points', 'Etäisyyden pisteytys'),
     'home-list-label': t('Inspect a residential building', 'Tarkastele asuinrakennusta'),
     'drop-home': t('Test a point on the map', 'Testaa karttapistettä'),
@@ -118,6 +124,7 @@ function copy() {
     ? t('Loading the Espoo map…', 'Ladataan Espoon karttaa…')
     : t('Reading the walking network…', 'Luetaan kävelyverkkoa…');
   $('reading-link').onclick = () => {
+    if ($('reading-link').hash === '#cell-calculation') $('cell-calculation').open = true;
     if ($('reading-link').hash === '#building-inspector') $('building-inspector').open = true;
   };
   $('method').onclick = () => $('score-method').showModal();
@@ -571,11 +578,19 @@ async function start() {
         if (b.networkEntry?.kind === 'inferred')
           $('home-description').textContent += ' · ' + t('Estimated first leg on mapped local access ways', 'Reitin alkuosa on arvioitu kartoitettuja tonttireittejä pitkin');
       }
+      const workDistances = test ? jobResult?.testHome : jobResult?.homes.get(h?.id);
+      const calculation = (home?.nearest || []).map(n => ({
+        title: labels[n.category], distance: n.distanceMm, weight: state.weights[n.category]
+      }));
+      if (home) for (const job of state.jobs) calculation.push({
+        title: job.name, distance: workDistances?.[job.id], weight: job.weight, workplace: true, pending: jobPending
+      });
+      showCalculation(calculation, state, focusScore, scale);
       tableHeader('home-head', [
         t('Category', 'Palvelu'),
         t('Nearest destination', 'Lähin kohde'),
         t('Walk', 'Kävelymatka'),
-        t('Weight', 'Paino')
+        t('Importance', 'Tärkeys')
       ]);
       const serviceById = new Map(amenityBatch.map((s) => [s.id, s]));
       $('home-dist').replaceChildren();
