@@ -38,7 +38,7 @@ for (const category of ['sea', 'lake']) {
       id: String(id), point, district: group?.district, water: group?.water,
     });
     for (const p of recreationPois.filter(
-      (p) => !p.id.startsWith('recreation/shore/') && p.recreationCategories.includes(category),
+      (p) => !p.id.slice('recreation/'.length).includes('/') && p.recreationCategories.includes(category),
     ))
       p.accessPointIds.forEach((id, i) => add(id, p.accessPoints[i]));
     const groups = edition.places.filter((p) => (p.water === 'sea' ? 'sea' : 'lake') === category);

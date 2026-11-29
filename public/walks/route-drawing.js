@@ -29,7 +29,7 @@ export function drawRoutes(context, routes, toScreen, width, height) {
   // route represented without moving its destination symbol off the entrance.
   const doors = [];
   for (const line of lines) {
-    const point = line.screen.at(-1);
+    const point = line.terminalPoint ? toScreen(line.terminalPoint) : line.screen.at(-1);
     if (!visible(point)) continue;
     const same = doors.find((d) => Math.hypot(d.point[0] - point[0], d.point[1] - point[1]) < 1);
     if (same) same.colors.push(line.color);

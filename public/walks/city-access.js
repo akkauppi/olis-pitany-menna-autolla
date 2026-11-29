@@ -34,7 +34,7 @@ export function cityScenario(state, metadata) {
   const measurement = {
     graph: metadata.graphVersion, housing: metadata.version, housingPayload: metadata.payloadSha256,
     service: metadata.serviceVersion, serviceFile: metadata.servicesSha256,
-    eligibility: eligibilityPolicy, coverage: coverageEdition, shore: shoreModel.edition, park: 'espoo_four_reviewed_parks_2026_11',
+    eligibility: eligibilityPolicy, coverage: coverageEdition, shore: shoreModel.edition, park: shoreModel.parkEdition,
     shoreActivity: state.shoreActivity, includeCustom: state.includeCustom, destinations: custom, workplaces: jobs
   };
   const weights = { ...state.weights, ...state.recreationWeights, ...Object.fromEntries(state.jobs.map(j=>[j.id,j.weight])) };
@@ -74,7 +74,8 @@ export function cityObservation(key, home, i, state, sources) {
     const place = home.recreation?.[rec];
     const status = !home.recreation ? (recreationError || pin ? 'error' : 'pending') : null;
     return { ...candidate(place?.distanceMm, place?.site.place ?? place?.site.id, status, 'partial'),
-      entranceId: place?.site.id ?? null, evidenceId: key === 'park' ? 'espoo_four_reviewed_parks_2026_11' : shoreModel.edition };
+      ...(place?.site.finalWalk && { destinationLegMm: place.site.finalWalk.lengthMm, estimatedFinalLeg: place.site.finalWalk.estimated }),
+      entranceId: place?.site.id ?? null, evidenceId: key === 'park' ? shoreModel.parkEdition : shoreModel.edition };
   }
   if (key === 'custom') {
     const j = CITY_CATEGORIES.length;

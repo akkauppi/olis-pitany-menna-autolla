@@ -21,7 +21,7 @@ test('reviewed recreation walks end on their exact graph vertices and respect di
   assert.equal(graph.metadata.version, recreationGraph);
   assert.equal(metadata.graphVersion, recreationGraph);
   const examples = [['1600549735', '102396461M', 66370], ['14107654439', '101843289C', 559678], ['247465522', '100211931X', 180719]];
-  for (const site of recreationSites) assert.deepEqual(graph.snap(site.point), { node: site.node, connectorMm: 0 });
+  for (const site of recreationSites) assert.deepEqual(graph.snap(site.finalWalk?.anchor ?? site.point), { node: site.node, connectorMm: 0 });
   for (const [node, id, distance] of examples) {
     const site = recreationSites.find(s => s.id === node);
     const h = homes.find(h => h.id === id);
@@ -39,7 +39,7 @@ test('reviewed recreation walks end on their exact graph vertices and respect di
   const origin = homes.find(h => h.id === '101843289C');
   const results = recreationDistances(graph.city.access(origin.point, samples, false, origin));
   for (const [activity, node, mm] of [
-    ['any', '488588833', 457033], ['path', '488588833', 457033], ['bathing', '2925789151', 549401]
+    ['any', '433339359', 512243], ['path', '433339359', 512243], ['bathing', '2925789151', 549401]
   ]) {
     const [park] = reviewedDestinations(results, 'park', activity);
     assert.equal(park.id, 'oittaaPark');
@@ -71,7 +71,7 @@ test('reviewed recreation walks end on their exact graph vertices and respect di
   }
   for (const [id, category, expected] of [
     ['103944623B', 'sea', 112925], ['1014164789', 'sea', 135195],
-    ['1027625200', 'sea', 137386], ['101329321S', 'lake', 565110]
+    ['1027625200', 'sea', 137386]
   ]) {
     const home = homes.find(h => h.id === id);
     const places = recreationDistances(graph.city.access(home.point, samples, false, home));
@@ -107,4 +107,38 @@ test('school stages share one budget when equal, unequal or switched off', () =>
   assert.deepEqual(Object.values(schoolWeights(5)), [5/3, 5/3, 5/3]);
   assert.deepEqual(Object.values(schoolWeights(5, [3, 2, 0])), [3, 2, 0]);
   assert.deepEqual(Object.values(schoolWeights(0, [3, 2, 0])), [0, 0, 0]);
+});
+
+test('published categories reproduce the independent 500 m replay and both destination-only walks', async () => {
+  const { recreationPois, recreationPlaces } = await import('../public/walks/recreation.js');
+  const { waterGeometry } = await import('../public/atlas/city-water.js');
+  const water = waterGeometry(JSON.parse(gunzipSync(readFileSync(new URL('../public/atlas/city-water.json.gz', import.meta.url)))));
+  const graph = openWorkplaceGraph(snapshot('espoo-walk'));
+  const { homes } = decodeCityHomes(snapshot('city-homes'));
+  const origins = packCityHomes(homes);
+  assert.equal(recreationPois.filter(p => p.id.startsWith('recreation/shore/')).length, 75);
+  for (const [category, venues, expected] of [['park', 319, 130411], ['sea', 11, 1913], ['lake', 12, 943]]) {
+    const sites = recreationPois.filter(s => s.recreationCategories.includes(category) && (category === 'park' || s.shoreActivity === 'bathing'));
+    assert.equal(sites.length, venues);
+    const grouped = packCitySites(sites);
+    assert.equal(graph.city.catchments(origins, grouped, 500, sites.map(s => s.id)).union, expected);
+    const ids = new Set(sites.flatMap(s => s.accessPointIds));
+    const { distances } = graph.city.customDistances(origins, packCitySites(recreationSites.filter(s => ids.has(s.id))));
+    assert.equal(homes.reduce((n, h, i) => n + (distances[i] >= 0 && distances[i] <= 500000 ? h.units : 0), 0), expected);
+    if (category === 'lake') for (const site of sites) {
+      const place = recreationPlaces.find(p => 'recreation/' + p.id === site.id);
+      assert.ok(site.accessPoints.every(p => Number.isFinite(water.shoreGap(p, 'lake', place.waterbody, 250, place.lakeCode))), site.name);
+    }
+  }
+  for (const [id, building, expected, estimated] of [['39875', '1010805264', 642744, false], ['39713', '101090006X', 686941, true]]) {
+    const site = recreationSites.find(p => p.place === 'beach/' + id);
+    const h = homes.find(h => h.id === building);
+    const [route] = graph.city.access(h.point, packCitySites([site]), true, { ...h, points: h.access?.points ?? [h.point] });
+    assert.equal(route.distanceMm, expected);
+    assert.equal(site.finalWalk.estimated, estimated);
+    if (estimated) {
+      assert.deepEqual(route.points.at(-1), site.finalWalk.anchor);
+      assert.deepEqual(route.terminalPoint, site.point);
+    } else assert.deepEqual(route.points.slice(-5), site.finalWalk.points.slice(1));
+  }
 });

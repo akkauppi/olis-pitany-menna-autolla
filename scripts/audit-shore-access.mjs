@@ -21,7 +21,7 @@ for (const category of ['sea', 'lake']) {
     const ids = new Set(places.filter(p => expanded || !p.id.startsWith('recreation/shore/')).flatMap(p => p.accessPointIds));
     const { distances } = graph.city.customDistances(origins, packCitySites(recreationSites.filter(s => ids.has(s.id))));
     const apartments = homes.reduce((sum, h, i) => sum + (distances[i] >= 0 && distances[i] <= 500000 ? h.units : 0), 0);
-    console.log(category, expanded ? 'expanded' : 'previous', ids.size, 'arrival vertices,', apartments, 'apartments within 500 m');
+    console.log(category, expanded ? 'including accepted inferred groups' : 'individually reviewed venues', ids.size, 'arrival vertices,', apartments, 'apartments within 500 m');
   }
 }
 for (const [id, category] of [

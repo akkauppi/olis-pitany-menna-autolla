@@ -32,9 +32,10 @@ export function routeOverlay(paint, frame) {
   const choices = $('route-choices'),
     fit = $('fit-routes'),
     panel = $('route-controls');
+  const extentPoints = route => route.terminalPoint ? [...route.points, route.terminalPoint] : route.points;
   const visible = () => (filter ? paths.filter((p) => p.key === filter) : paths);
   fit.textContent = t('Fit routes', 'Näytä reitit kokonaan');
-  fit.onclick = () => frame(visible().flatMap((p) => p.points));
+  fit.onclick = () => frame(visible().flatMap(extentPoints));
   function buttons() {
     choices.replaceChildren();
     for (const route of paths) {
@@ -78,7 +79,7 @@ export function routeOverlay(paint, frame) {
           ? ''
           : t('No mapped route from this point.', 'Tästä pisteestä ei löydy kävelyreittiä.');
         buttons();
-        if (fitOnLoad && paths.length) frame(paths.flatMap(p => p.points));
+        if (fitOnLoad && paths.length) frame(paths.flatMap(extentPoints));
         paint();
       })
       .catch(() => {

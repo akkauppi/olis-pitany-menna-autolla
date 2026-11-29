@@ -49,8 +49,8 @@ export function waterGeometry(data) {
     },
     // Search only the shore belonging to this destination. At the clipping frame
     // the geographic evidence is incomplete. A clipped edge is never a shore.
-    shoreGap(point, kind, waterbody, radius = 250) {
-      const lakeCode = data.reviewedLakes?.[waterbody];
+    shoreGap(point, kind, waterbody, radius = 250, reviewedCode = null) {
+      const lakeCode = reviewedCode ?? data.reviewedLakes?.[waterbody];
       if (!point || !['sea', 'lake'].includes(kind) || (kind === 'lake' && !lakeCode)) return null;
       const x = point[0] - west,
         y = point[1] - south;

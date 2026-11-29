@@ -2,6 +2,8 @@ import { t } from '../atlas/i18n.js';
 import { cityCustomDistances, cityPointAccess } from '../atlas/workplaces.js';
 import { $, options, reading } from './controls.js';
 import { recreationGraph, vertices } from './recreation-vertices.js';
+import reviewed from './reviewed-recreation-data.js';
+import { project } from '../atlas/spatial.js';
 import shoreData from './shore-access-data.js';
 
 const oittaa = 'https://www.espoo.fi/fi/hankkeet/oittaan-virkistysalue';
@@ -25,13 +27,22 @@ export const recreationPlaces = [
     source: 'https://www.espoo.fi/fi/hankkeet/espoon-rantaraitti' }
 ];
 
-export const shoreModel = { edition: 'espoo-shore-access-v1', graph: shoreData.graph };
-if (shoreData.graph !== recreationGraph) throw Error('Shore data and walking graph differ.');
+export const shoreModel = { edition: 'espoo-reviewed-shores-2026-11-29-v1', parkEdition: 'espoo-reviewed-parks-2026-11-29-v1', graph: shoreData.graph };
+if (shoreData.graph !== recreationGraph || reviewed.graph !== recreationGraph) throw Error('Shore data and walking graph differ.');
 const sectionVertices = { ...vertices };
 const sectionSources = new Map();
+for (const { rows, ...place } of [...reviewed.parks, ...reviewed.beaches]) {
+  sectionVertices[place.id] = rows;
+  if (place.finalWalk?.lonLat) {
+    place.finalWalk = { ...place.finalWalk, points: place.finalWalk.lonLat.map(p => project(p)) };
+  }
+  recreationPlaces.push({ categories: ['park'], ...place });
+}
+const acceptedShores = new Set(reviewed.shores);
 for (const { district, water, activity, title, sections } of shoreData.places) {
   const category = water === 'sea' ? 'sea' : 'lake';
   const id = ['shore', activity, sections[0][0], sections[0][1][0][0]].join('/');
+  if (!acceptedShores.has(id)) continue;
   const keys = [];
   for (const [way, rows] of sections) {
     const key = id + '/' + way + '/' + rows[0][0];
@@ -47,7 +58,9 @@ for (const { district, water, activity, title, sections } of shoreData.places) {
 
 const arrivalsByPlace = new Map(recreationPlaces.map(place => [place.id,
   (place.sections ?? [place.id]).flatMap(section => sectionVertices[section].map(([osmNode, node, x, y]) =>
-    ({ id: String(osmNode), place: place.id, section, node, point: [x, y] })))]));
+    ({ id: place.finalWalk ? place.id + '/terminal' : String(osmNode),
+      osmNode: Number.isSafeInteger(osmNode) ? String(osmNode) : null,
+      place: place.id, section, node, point: [x, y], finalWalk: place.finalWalk })))]));
 function distinctArrivals(arrivals) {
   const byId = new Map();
   for (const arrival of arrivals) if (!byId.has(arrival.id)) byId.set(arrival.id, arrival);
@@ -67,6 +80,7 @@ export const recreationCategories = Object.keys(recreationLabels);
 
 function arrivalName(place, endpoint) {
   if (place.activity !== 'bathing' || !endpoint) return place.name;
+  if (endpoint.finalWalk?.estimated) return place.name + t(' · includes about 40 m of estimated path', ' · sisältää noin 40 m arvioitua polkua');
   return place.name + ' · ' + (endpoint.section === place.pierSection
     ? t('pier entrance', 'laiturin alku') : t('beach access', 'kulku rannalle'));
 }
@@ -75,6 +89,7 @@ export const recreationPois = recreationPlaces.map(place => {
   const access = distinctArrivals(arrivalsByPlace.get(place.id));
   return { id: 'recreation/' + place.id, name: place.name, category: place.categories[0],
     recreationCategories: place.categories, shoreActivity: place.activity, evidence: [place.source], point: access[0].point,
+    ...(place.finalWalk && { finalWalks: access.map(s => s.finalWalk) }),
     accessPoints: access.map(s => s.point), accessPointIds: access.map(s => s.id),
     ...(place.activity === 'path' && { shoreSections: (place.sections ?? [place.id]).map(section =>
       sectionVertices[section].map(([, , x, y]) => [x, y])) }) };
@@ -148,8 +163,8 @@ export const shoreActivities = [
   ['path', t('Walk along the shore', 'Kävellä rantaa pitkin')],
   ['bathing', t('Visit a public swimming beach or pier', 'Käydä uimarannalla tai uimalaiturilla')]
 ];
-export const coverageNote = t('Shore access is estimated from mapped paths and reviewed bathing places. Parks use a separate reviewed list. Other access may exist.',
-  'Rantaan pääsy on arvioitu kartan kävelyreittien ja tarkistettujen uimapaikkojen perusteella. Puistot on tarkistettu erikseen. Muitakin reittejä voi olla.');
+export const coverageNote = t('Includes 319 reviewed parks, 23 mainland walking beaches and accepted shore paths and approaches. Additional local access may exist.',
+  'Mukana on 319 tarkistettua puistoa, 23 mantereelta kävellen saavutettavaa uimarantaa sekä hyväksyttyjä rantapolkuja ja kulkupaikkoja. Muitakin reittejä voi olla.');
 
 function resultGroup(key, label, matches, onRoute, open) {
   const details = document.createElement('details'), summary = document.createElement('summary');

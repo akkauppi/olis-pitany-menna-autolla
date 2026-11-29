@@ -1,6 +1,18 @@
 # What counts as a walk to the shore in Espoo?
 
-29 November 2026 · citywide walking map · shore model `espoo-shore-access-v1`
+## Public catalogue after review
+
+The public map uses 319 parks, 11 sea beaches and 12 lake beaches that can be reached on foot from the mainland. On the frozen 165,085-apartment edition, the directed walking-distance and catchment calculations both find 130,411 apartments within 500 m of a park, 1,913 within 500 m of a sea beach and 943 within 500 m of a lake beach. Apartments can occur in several of these counts. Park coverage remains partial.
+
+Of the 193 inferred shore groups screened, 75 passed the desktop review, all on the sea. The published catalogue uses those groups and the three individually reviewed waterside path places at Oittaa, Otsolahti and Koukkuniemi. The 116 groups awaiting more evidence and two groups with identified access or shoreline concerns are outside this edition. For the general shore activity, which also includes beaches, the corresponding 500 m counts are 10,373 for sea and 943 for lakes. The current lake-path inventory is particularly sparse. A long recorded walk can reflect that coverage gap.
+
+The route to Sorvalampi includes its measured 124.828 m destination lane. At southern Myllyjärvi the estimate includes 40 m from the boardwalk to the bathing grounds. The line ends at the last mapped point and the ring marks the beach. The estimate depends on this final-leg assumption. The two beaches named Myllyjärvi have different national waterbody codes. The four island beaches requiring a boat and both Kaitalampi swimming places awaiting entrance checks stay out of mainland routing.
+
+Run `python3 scripts/prepare-reviewed-recreation.py /path/to/research/docs/curation` to rebuild the public records. The finalized research ledgers are archived at research commit `2f01890`. Each source ledger is identified by SHA-256 in the generated module. Individual venue source links are available in the route list. [Released catalogue](../public/walks/reviewed-recreation-data.js) · [Graph and coverage tests](../tests/recreation.test.mjs)
+
+## Original discovery and pilot replay
+
+29 November 2026 · walking-map commit `c177f5a` · shore model `espoo-shore-access-v1`
 
 A person can reach a shore by walking to a public path beside the water or to a place where a pedestrian approach meets the waterfront. Swimming, a pier, a named attraction and a named path are optional. The distance is the shortest directed walk from a building or test pin to a qualifying graph vertex. The journey ends when the walker arrives beside the water. A railing, bank or vegetation can still separate a walker from the water itself.
 

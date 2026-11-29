@@ -21,12 +21,22 @@ function validPoint(p) {
 
 export function packCitySites(sites) {
   const accessPoints = new Map();
+  const finalWalks = new Map();
   const ids = [],
     xy = new Float64Array(2 * sites.length);
   for (let i = 0; i < sites.length; i++) {
     if (!validPoint(sites[i].point)) throw new Error('Invalid projected destination point.');
     ids.push(sites[i].id);
     xy.set(sites[i].point, 2 * i);
+    const legs = sites[i].finalWalks ?? (sites[i].finalWalk ? [sites[i].finalWalk] : null);
+    if (legs) {
+      if (legs.length !== (sites[i].accessPoints?.length ?? 1) || !legs.every(leg =>
+        validPoint(leg.anchor) && Number.isSafeInteger(leg.lengthMm) && leg.lengthMm > 0 &&
+        (leg.estimated || (leg.points?.length >= 2 && leg.points.every(validPoint))))) {
+        throw new Error('Invalid destination walking leg.');
+      }
+      finalWalks.set(i, legs);
+    }
     if (sites[i].accessPoints) {
       if (!sites[i].accessPoints.length || !sites[i].accessPoints.every(validPoint))
         throw new Error('Invalid station access points.');
@@ -34,7 +44,7 @@ export function packCitySites(sites) {
     }
   }
   if (new Set(ids).size !== ids.length) throw new Error('Destination IDs must be distinct.');
-  return { ids, xy, accessPoints };
+  return { ids, xy, accessPoints, finalWalks };
 }
 
 // A dense site can cover nearly every building. Store its home indices as a bit set
@@ -91,7 +101,11 @@ export function buildCityRouting({ xy, offsets, from, length, origin, snap }) {
     cache = sites.ids.map((id, i) => {
       const point = [sites.xy[2 * i], sites.xy[2 * i + 1]];
       const points = sites.accessPoints?.get(i) ?? [point];
-      return { id, entrances: points.map(p => ({ point: p, ...snap(p) })) };
+      return { id, entrances: points.map((point, j) => {
+        const leg = sites.finalWalks?.get(i)?.[j];
+        const attachment = snap(leg?.anchor ?? point);
+        return { point, leg, node: attachment.node, connectorMm: attachment.connectorMm + (leg?.lengthMm ?? 0) };
+      }) };
     });
     snapCache.set(sites, cache);
     return cache;
@@ -282,9 +296,12 @@ export function buildCityRouting({ xy, offsets, from, length, origin, snap }) {
         if (entry) for (let i = entry.points.length - 2; i >= 0; i--) points.push(entry.points[i]);
         points.push([originPoint[0], originPoint[1]]);
         points.reverse();
-        points.push(arrival.point.slice());
+        if (arrival.leg) {
+          points.push(arrival.leg.anchor);
+          if (arrival.leg.points) points.push(...arrival.leg.points.slice(1));
+        } else points.push(arrival.point.slice());
       }
-      return { id: site.id, distanceMm, points };
+      return { id: site.id, distanceMm, points, ...(arrival?.leg?.estimated && { terminalPoint: arrival.point }) };
     });
   }
 

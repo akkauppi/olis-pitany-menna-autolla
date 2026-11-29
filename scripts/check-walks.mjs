@@ -198,7 +198,7 @@ try {
     const lake = example.locator('#recreation-results > details').nth(1);
     assert(await lake.evaluate(el => el.open));
     for (const [activity, name, walk] of [
-      ['path', 'Oittaan luontopolku', '457 m'],
+      ['path', 'Oittaan rantapolku', '512 m'],
       ['bathing', 'Oittaan uimaranta', '549 m']
     ]) {
       await example.selectOption('#shore-activity', activity);
@@ -227,12 +227,12 @@ try {
     await example.click('#sites-mode');
     await example.selectOption('#business-category', 'lake');
     assert.equal(await example.inputValue('#site-shore-activity'), 'bathing');
-    await example.waitForFunction(() => document.querySelectorAll('#rank-rows tr').length === 2);
+    await example.waitForFunction(() => document.querySelectorAll('#rank-rows tr').length === 12);
     await example.selectOption('#site-shore-activity', 'path');
-    await example.waitForFunction(() => document.querySelector('#rank-rows').textContent.includes('Hannusjärvi'));
+    await example.waitForFunction(() => document.querySelector('#rank-rows').textContent.includes('Oittaan rantapolku'));
     assert.match(await example.locator('#rank-rows').innerText(), /Oittaan rantapolku/);
     await example.selectOption('#business-category', 'park');
-    await example.waitForFunction(() => document.querySelectorAll('#rank-rows tr').length === 4);
+    await example.waitForFunction(() => document.querySelector('#rank-meta').textContent.includes('319'));
     assert(await example.locator('#site-shore-activity').isHidden());
     await example.click('#homes-mode');
     await example.locator('#recreation-title').waitFor();
@@ -252,6 +252,26 @@ try {
     await example.locator('#recreation-results summary').first().waitFor();
     assert.match(await lake.locator(':scope > summary').innerText(), /No mapped walking route to these places/);
     assert.equal(await example.locator('#recreation-results button').count(), 0);
+    for (const [home, beachName, walk, note] of [
+      ['1010805264', 'Sorvalammen uimaranta', '643 m', '125 m walking lane'],
+      ['101090006X', 'Myllyjärven uimaranta (etelä)', '687 m', '40 m of estimated walking'],
+    ]) {
+      await example.goto(url + '?lang=en&building=' + home);
+      await ready(example);
+      await example.locator('#recreation-title').click();
+      await example.selectOption('#shore-activity', 'bathing');
+      const lakes = example.locator('#recreation-results > details').nth(1);
+      await lakes.locator(':scope > summary').waitFor();
+      const show = lakes.getByRole('button', { name: 'Show route · ' + beachName, exact: false }).first();
+      if (!await show.isVisible()) await lakes.locator('details > summary').click();
+      await show.click();
+      await example.waitForFunction(([name, distance, evidence]) =>
+        document.querySelector('#route-choices').textContent.includes(name) &&
+        document.querySelector('#route-choices').textContent.includes(distance) &&
+        document.querySelector('#shore-map-key').textContent.includes(evidence), [beachName, walk, note]);
+      assert.match(await example.locator('#shore-map-key').innerText(), /shoreline, in a straight line: \d+ m/);
+      await example.locator('#score-map canvas').screenshot({ path: path.join(root, 'artifacts', 'beach-' + home + '.png') });
+    }
   } finally {
     await savedContext.close();
   }

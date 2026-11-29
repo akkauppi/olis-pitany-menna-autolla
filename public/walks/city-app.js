@@ -500,7 +500,7 @@ export async function startCity(picker) {
           graphVersion: metadata.graphVersion, node: h.node, connectorMm: h.connectorMm,
           points: h.access?.points ?? [h.point]
         } : null;
-        const traced = await cityRoutes(h.point, paths.map(d => ({ id: d.key, point: d.site.point })),
+        const traced = await cityRoutes(h.point, paths.map(d => ({ id: d.key, point: d.site.point, finalWalk: d.site.finalWalk })),
           entry, recreation ? metadata.graphVersion : null);
         return traced.map((r, i) => {
           const style = routeStyle(r.id, paths[i].title, r.distanceMm);
@@ -519,9 +519,16 @@ export async function startCity(picker) {
     if (place) $('shore-map-key').textContent = section.length
       ? t('The ring marks arrival. Dashes show the waterside path.', 'Rengas näyttää saapumiskohdan. Katkoviiva näyttää rantapolun.')
       : t('The ring marks where the walk ends.', 'Rengas näyttää, mihin kävelyreitti päättyy.');
+    if ((recreation?.endpoint ?? endpoint)?.finalWalk?.estimated) {
+      $('shore-map-key').textContent = t('The line ends at the boardwalk. The ring marks the beach. The distance includes about 40 m of estimated walking from there to the beach.',
+        'Reittiviiva päättyy pitkospuille. Rengas näyttää uimarannan. Matkaan sisältyy siitä noin 40 m arvioitua kävelyä uimarannalle.');
+    }
+    if ((recreation?.endpoint ?? endpoint)?.finalWalk && !(recreation?.endpoint ?? endpoint).finalWalk.estimated) {
+      $('shore-map-key').textContent += ' '+t('Includes the 125 m walking lane to the beach.', 'Matkaan sisältyy 125 m kulkuväylää uimarannalle.');
+    }
     if (place && water) {
       const kind = place.categories.find(key => key === 'sea' || key === 'lake');
-      const gap = water.shoreGap((recreation?.endpoint ?? endpoint)?.point, kind, place.waterbody);
+      const gap = water.shoreGap((recreation?.endpoint ?? endpoint)?.point, kind, place.waterbody, 250, place.lakeCode);
       if (gap !== null) $('shore-map-key').textContent += ' '+t(
         'From the route endpoint to the mapped shoreline, in a straight line: ',
         'Reitin päätepisteestä kartan rantaviivaan linnuntietä: ') + Math.round(gap) + ' m.';
@@ -860,7 +867,7 @@ export async function startCity(picker) {
           access: exportResult(statistics.rows[i].result),
           percentileOfRecordedCandidates: statistics.reference.percentile(statistics.rows[i].result.recordedCandidateScore),
           distancesMm: h.distances,
-          recreation: h.recreation?.map(r => r && ({ distanceMm: r.distanceMm, place: r.site.place, osmNode: r.site.id })) ?? null,
+          recreation: h.recreation?.map(r => r && ({ distanceMm: r.distanceMm, place: r.site.place, osmNode: r.site.osmNode, entranceId: r.site.id, destinationLegMm: r.site.finalWalk?.lengthMm, estimatedFinalLeg: r.site.finalWalk?.estimated })) ?? null,
           nearestServiceIds: h.nearest.map((j) => osm[j]?.id ?? null),
           customDistanceMm: custom?.distances[i] >= 0 ? custom.distances[i] : null,
           workplaces: jobResult?.homes.get(h.id)
@@ -869,7 +876,7 @@ export async function startCity(picker) {
           ? {
               point: pin.point,
               distances: pin.distances,
-              recreation: pin.recreation?.map(r => r && ({ distanceMm: r.distanceMm, place: r.site.place, osmNode: r.site.id })) ?? null,
+              recreation: pin.recreation?.map(r => r && ({ distanceMm: r.distanceMm, place: r.site.place, osmNode: r.site.osmNode, entranceId: r.site.id, destinationLegMm: r.site.finalWalk?.lengthMm, estimatedFinalLeg: r.site.finalWalk?.estimated })) ?? null,
               workplaces: jobResult?.testHome,
               access: exportResult(selected.result),
               percentileOfRecordedCandidates: statistics.reference.percentile(selected.result.recordedCandidateScore)

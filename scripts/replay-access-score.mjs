@@ -26,10 +26,11 @@ const catalogue = JSON.parse(readAsset('espoo-services.json'));
 const graph = openWorkplaceGraph(unpack('espoo-walk.bin.gz'));
 if (shoreModel.graph !== metadata.graphVersion || graph.metadata.version !== metadata.graphVersion || catalogue.version !== metadata.serviceVersion ||
     catalogue.graphVersion !== metadata.graphVersion) throw Error('Snapshot version mismatch');
-const parks = recreationPois.filter(p => p.recreationCategories.includes('park'));
+const parks = recreationPois.filter(p => p.recreationCategories.includes('park') && (!legacy || !p.id.startsWith('recreation/park/')));
+const parkIds = new Set(parks.map(p => p.id));
 const parkGeometry = parks.map(p => [p.id, p.accessPointIds, p.accessPoints]);
 const parkDigest = createHash('sha256').update(JSON.stringify(parkGeometry)).digest('hex');
-const parkEdition = 'espoo_park_pilot/' + parkDigest;
+const parkEdition = (legacy ? 'espoo_park_pilot' : shoreModel.parkEdition) + '/' + parkDigest;
 const inputs = benchmarkInputs(home, metadata, catalogue.services, legacy ? null : undefined);
 const personal = {
   profileId: 'everyday_plus_park_5_v1',
@@ -39,7 +40,7 @@ const personal = {
 const candidates = inputs.originResolved
   ? recreationDistances(graph.city.access(home.point, packCitySites(recreationSites), false, home)) : [];
 const nearest = reviewedDestinations(candidates, 'park', 'any').find(place =>
-  Number.isFinite(place.distanceMm) && place.distanceMm >= 0);
+  parkIds.has('recreation/' + place.id) && Number.isFinite(place.distanceMm) && place.distanceMm >= 0);
 const observations = { ...inputs.observations, park: {
   routeStatus: nearest ? 'routed' : 'destination_unresolved',
   candidateDistanceM: nearest ? nearest.distanceMm / 1000 : null,
