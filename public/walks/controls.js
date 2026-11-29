@@ -217,7 +217,8 @@ export function profileControls(state, save, render, schedule, extraLabels = {},
   const titles = { ...labels, ...extraLabels };
   const main = Object.keys(titles).filter(k => !SCHOOL_STAGES.includes(k) || k === 'primary').map(k => k === 'primary' ? 'schools' : k);
   const schoolTotal = () => Math.round(SCHOOL_STAGES.reduce((sum, k) => sum + (state.weights[k] || 0), 0));
-  const valueFor = key => key === 'schools' ? schoolTotal() : SCHOOL_STAGES.includes(key)
+  const workplace = key => state.jobs.find(j => j.id === key);
+  const valueFor = key => workplace(key) ? workplace(key).weight : key === 'schools' ? schoolTotal() : SCHOOL_STAGES.includes(key)
     ? state.schoolShares[SCHOOL_STAGES.indexOf(key)] : (Object.hasOwn(extraLabels, key) ? state.recreationWeights?.[key] : state.weights[key]) || 0;
   function setImportance(key, value) {
     value = Number(value);
@@ -238,7 +239,8 @@ export function profileControls(state, save, render, schedule, extraLabels = {},
         state.schoolShares = [1, 1, 1];
       }
       Object.assign(state.weights, schoolWeights(total, state.schoolShares));
-    } else if (Object.hasOwn(extraLabels, key)) state.recreationWeights[key] = value;
+    } else if (workplace(key)) workplace(key).weight = value;
+    else if (Object.hasOwn(extraLabels, key)) state.recreationWeights[key] = value;
     else state.weights[key] = value;
     state.profile = 'custom';
     save();
@@ -318,6 +320,32 @@ export function profileControls(state, save, render, schedule, extraLabels = {},
     $('weights').append(details);
   }
   if (extraControl) extra.append(extraControl);
+  let jobControlsKey = '';
+  const jobWeights = document.createElement('div');
+  if (Object.keys(extraLabels).length) $('weights').append(jobWeights);
+  function syncJobWeights() {
+    if (!jobWeights.isConnected) return;
+    const signature = JSON.stringify(state.jobs.map(j => [j.id, j.name]));
+    if (signature !== jobControlsKey) {
+      jobControlsKey = signature;
+      for (const [key, [input]] of profileInputs) if (jobWeights.contains(input)) profileInputs.delete(key);
+      jobWeights.replaceChildren();
+      const select = $('calc-category'), selected = select.value;
+      for (const option of [...select.options]) if (option.dataset.job) option.remove();
+      for (const job of state.jobs) {
+        const name = t('Workplace', 'Työpaikka') + ' · ' + job.name;
+        slider(job.id, name, jobWeights);
+        const option = new Option(name, job.id);
+        option.dataset.job = job.id;
+        select.add(option);
+      }
+      if ([...select.options].some(option => option.value === selected)) select.value = selected;
+    }
+    for (const job of state.jobs) {
+      const field = $('job-rows').querySelector('[data-job="'+job.id+'"] .job-weight');
+      if (field) field.value = job.weight;
+    }
+  }
   $('rule').hidden = $('rule-label').hidden = $('rule-help').hidden = !proMode;
   options(
     $('rule'),
@@ -344,6 +372,8 @@ export function profileControls(state, save, render, schedule, extraLabels = {},
       ? t('Target commute walk', 'Työmatkan tavoitepituus')
       : t('Workplace walking limit', 'Työmatkan kävelyraja');
     $('profile').value = state.profile;
+    syncJobWeights();
+    if (jobWeights.isConnected) $('work-limit').closest('label').hidden = !state.jobs.some(j => j.weight > 0);
     syncImportance();
     const active = Object.keys(extraLabels).filter(key => valueFor(key) > 0).length;
     extraStatus.textContent = active ? active + '/' + Object.keys(extraLabels).length + t(' in score', ' pisteissä') : t('Off', 'Ei pisteissä');

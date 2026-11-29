@@ -145,7 +145,7 @@ test('cancelled city calculations publish no partial reference or stale area whi
 
 test('configuration failures and missing or failed dynamic route layers remain explicit to the reference and areas', () => {
   for (const [settings, reason] of [
-    [{ ...state, weights: { grocery: 0 } }, 'invalid_weights'],
+    [{ ...state, weights: { grocery: 0 } }, 'no_active_weights'],
     [{ ...state, weights: { grocery: -1 } }, 'invalid_weights'],
     [{ ...state, weights: { grocery: Infinity } }, 'invalid_weights'],
     [{ ...state, limit: 0 }, 'invalid_half_distance'],
@@ -213,4 +213,13 @@ test('eligibility belongs to measurements and replay rejects a positive school b
   bad.scenario.preferenceId = identity('preference',bad.scenario.preference);
   bad.scenario.referenceId = identity('reference',[metadata.version,s.measurementId,bad.scenario.preferenceId,REFERENCE_POLICY]);
   assert.throws(() => replayCitySelection(bad), /school subdivision/);
+});
+
+test('the uncertainty map distinguishes interval widths independently of position on the score scale', async () => {
+  const { mapValue } = await import('../public/walks/city-access-view.js');
+  const colour = (lower, upper) => mapValue({ status:'bounded', lower, upper }, 'evidence');
+  assert.equal(colour(40, 70), colour(10, 40));
+  assert.equal(colour(100, 100), colour(0, 0));
+  assert.equal(new Set([[60,60], [60,61], [40,70], [20,90], [0,100]].map(pair => colour(...pair))).size, 5);
+  assert.notEqual(colour(0,100), mapValue({status:'pending'}, 'evidence'));
 });

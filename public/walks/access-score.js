@@ -39,7 +39,10 @@ export function prepareProfile({ profileId, weights, halfDistanceM = {}, groups 
   if (!halfDistanceM || Object.values(halfDistanceM).some(h => !Number.isFinite(h) || h <= 0))
     return invalid('invalid_half_distance');
   const shares = normalizedShares(weights);
-  if (!shares) return invalid('invalid_weights');
+  if (!shares) {
+    const allZero = weights && typeof weights === 'object' && !Array.isArray(weights) && Object.values(weights).every(w => w === 0);
+    return invalid(allZero ? 'no_active_weights' : 'invalid_weights');
+  }
   const categories = [];
   const used = new Set();
   for (const group of Object.keys(groups)) {

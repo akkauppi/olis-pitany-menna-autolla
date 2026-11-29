@@ -27,7 +27,7 @@ export function showRating(rating) {
   const separator = document.createElement('span');
   separator.className = 'rating-separator';
   separator.textContent = ' · ';
-  $('summary-score').replaceChildren(rating.primaryLabel, separator, value);
+  $('summary-score').replaceChildren(rating.primaryLabel, ...(rating.primaryValue ? [separator, value] : []));
 }
 
 function interval(band, last, relative, counts) {

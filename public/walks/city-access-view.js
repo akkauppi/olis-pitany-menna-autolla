@@ -6,13 +6,19 @@ const pct = new Intl.NumberFormat(locale, {style: 'percent',maximumFractionDigit
 export const points = n => Number.isFinite(n) ? decimal.format(n) : '—';
 const range = (a,b) => Number.isFinite(a) && Number.isFinite(b) ? points(a)+'–'+points(b) : '—';
 const fixedLabel = t('Mapped walking access','Kartoitettujen reittien pisteet');
-const evidenceLabel = t('Supported range','Mahdollinen pisteväli');
+const evidenceLabel = t('Possible score range','Mahdollinen pisteväli');
 const percentileLabel = t('Espoo percentile¹','Espoon prosenttipiste¹');
 const paint = ['#58b8a5', '#20959a', '#267598', '#404e89', '#2f2258'];
 const ambiguous = '#b09b71', missing = '#adb4ba', busy = '#d6cbea';
+const uncertaintyLabel = t('Score uncertainty', 'Pisteiden epävarmuus');
+const widthBands = [
+  [0, '#e1ece8', '0'], [20, '#f4dfaa', '>0–20'], [50, '#e4b46d', '>20–50'],
+  [80, '#ba7945', '>50–80'], [100, '#7e4432', '>80–100']
+];
 const fixedBand = value => Math.max(0, Math.min(4, Math.ceil(value/20)-1));
 
 export function statusText(result) {
+  if (result?.reason === 'no_active_weights') return t('Set at least one importance above zero to see a score.', 'Saat pisteet, kun asetat vähintään yhden kohteen tärkeydeksi yli nollan.');
   if (result?.status === 'pending') return t('Calculating walks…','Lasketaan kävelyreittejä…');
   if (result?.reason === 'empty_personal_destinations') return t('Include a personal destination or set its importance to zero.','Lisää oma kohde tai aseta sen tärkeydeksi nolla.');
   if (result?.reason === 'invalid_group_weights') return t('Give at least one school stage a share or set school importance to zero.','Anna osuus vähintään yhdelle kouluasteelle tai aseta koulujen tärkeydeksi nolla.');
@@ -27,6 +33,10 @@ function recordedValue(r) {
   return r.includedApartments === r.apartments ? r.recordedCandidateMean : null;
 }
 export function accessRating(result, reference, mode) {
+  if (result?.status === 'invalid') {
+    const label = t('Scoring off', 'Pisteytys pois käytöstä');
+    return { primaryLabel: label, primaryValue: '', primary: label, secondary: statusText(result) };
+  }
   const recorded = recordedValue(result);
   const label = mode === 'relative' ? percentileLabel : mode === 'evidence' || !Number.isFinite(recorded) ? evidenceLabel : fixedLabel;
   let value = mode === 'relative' ? points(reference.percentile(recorded)) :
@@ -49,21 +59,37 @@ export function mapValue(result, mode, reference) {
     const rank = reference.percentile(recordedValue(result));
     return Number.isFinite(rank) ? paint[fixedBand(rank)] : missing;
   }
+  if (mode === 'evidence') {
+    if (!Number.isFinite(result.lower) || !Number.isFinite(result.upper)) return missing;
+    const width = Math.max(0, Math.min(100, result.upper - result.lower));
+    return widthBands.find(([limit]) => width <= limit)[1];
+  }
   if (mode === 'fixed' && Number.isFinite(recordedValue(result))) return paint[fixedBand(recordedValue(result))];
   if (!Number.isFinite(result.lower)) return missing;
   return result.lower === result.upper ? paint[fixedBand(result.lower)] : ambiguous;
 }
 
 export function setupAccessKey(state, save, render) {
-  options($('colour-mode'), [['fixed',fixedLabel], ['evidence',evidenceLabel], ['relative',percentileLabel.replace('¹','')]],state.colourMode);
+  options($('colour-mode'), [['fixed',fixedLabel], ['evidence',uncertaintyLabel], ['relative',percentileLabel.replace('¹','')]],state.colourMode);
   $('colour-mode').onchange = () => { state.colourMode = $('colour-mode').value; save(); render(); };
-  return reference => {
+  return (reference, profile) => {
     const mode = state.colourMode;
     $('colour-label').hidden = $('colour-mode').hidden = false;
+    $('colour-label').textContent = t('Map colours', 'Kartan värit');
     $('reach-key-title').hidden = true;
     const key = $('colour-key');
-    const entries = paint.map((colour,i) => [colour, i === 0 ? '0–20' : '>'+20*i+'–'+20*(i+1)]);
-    entries.push([ambiguous,t('Range','Pisteväli')],[missing,t('Unavailable','Ei arviota')],[busy,t('Calculating','Lasketaan')]);
+    key.closest('.map-key').hidden = profile.status === 'invalid';
+    if (profile.status === 'invalid') {
+      key.replaceChildren();
+      $('map-legend').textContent = statusText(profile);
+      $('legend-details').hidden = true;
+      return;
+    }
+    $('legend-title').textContent = t('How to read the scale', 'Miten asteikkoa luetaan?');
+    key.setAttribute('aria-label', mode === 'evidence' ? uncertaintyLabel : mode === 'relative' ? percentileLabel : fixedLabel);
+    const entries = mode === 'evidence' ? widthBands.map(([, colour, caption]) => [colour, caption]) : paint.map((colour,i) => [colour, i === 0 ? '0–20' : '>'+20*i+'–'+20*(i+1)]);
+    if (mode === 'fixed') entries.push([ambiguous,t('Range','Pisteväli')]);
+    entries.push([missing,t('Unavailable','Ei arviota')],[busy,t('Calculating','Lasketaan')]);
     key.replaceChildren(...entries.map(([colour,caption])=>{
       const el = document.createElement('span'), chip = document.createElement('i');
       el.setAttribute('role','listitem'); el.className='swatch'; el.style.setProperty('--swatch',colour);
@@ -72,11 +98,17 @@ export function setupAccessKey(state, save, render) {
     $('map-legend').textContent = mode === 'relative'
       ? t('Buildings ranked by mapped routes. Apartments with all selected walks','Rakennusten sijoitus kartoitettujen reittien perusteella. Asunnot, joille kaikki valitut reitit löytyivät') +
         (reference.calculating ? ' · '+statusText({status:'pending'}) : ' '+fmt(reference.apartments)+' / '+fmt(reference.totalApartments)+'.')
-      : mode === 'evidence' ? t('Ochre marks an interval. Select a home or cell to see its limits.','Okranvärisellä kohteella on pisteväli. Valitse koti tai ruutu nähdäksesi rajat.')
+      : mode === 'evidence' ? t('Darker brown means a wider possible score range. Colours show its width in points. Select a home or grid cell to see both ends.','Mitä tummempi ruskea, sitä suurempi pisteiden epävarmuus. Väri näyttää pistevälin leveyden pisteinä. Valitse koti tai karttaruutu, niin näet ala- ja ylärajan.')
       : t('Colours show measured walks to mapped destinations. Ochre marks incomplete route coverage.','Värit kuvaavat kävelymatkoja kartoitettuihin kohteisiin. Okra merkitsee puutteellista reittitietoa.');
+    if (profile.categories.length === 1) {
+      const activeJob = state.jobs.find(job => job.id === profile.categories[0].categoryId);
+      if (activeJob) $('map-legend').textContent += ' ' + t('Only this workplace affects your score', 'Vain tämä työpaikka vaikuttaa pisteisiisi') + ' · ' + activeJob.name + '.';
+    }
     $('legend-details').hidden = false;
     $('legend-note').textContent = mode === 'relative'
       ? t('Each registered apartment has equal weight. Tied scores share a position. Changing the selected activities can change the comparison population. Pins use the same reference.','Jokainen rekisteröity asunto painaa yhtä paljon. Tasapisteet jakavat sijan. Kohdevalinnat voivat muuttaa vertailujoukkoa. Testipisteet käyttävät samaa vertailujoukkoa.')
+      : mode === 'evidence' ? t('The lower end uses the walks we can support. The upper end allows for missing routes or a closer destination. For example, 40–70 is a range 30 points wide. A range of 0–100 leaves the score entirely open.',
+        'Alaraja perustuu aineistolla perusteltaviin kävelyreitteihin. Yläraja huomioi, että reitti voi puuttua tai lähempänä voi olla toinen kohde. Esimerkiksi 40–70 on 30 pisteen levyinen väli. Väli 0–100 jättää pistemäärän täysin avoimeksi.')
       : t('Grid cells average building results by apartment count. Missing destinations can widen the range. The same numerical bands apply across Espoo.','Ruuduissa rakennusten tulokset painotetaan asuntomäärillä. Puuttuvat kohteet voivat leventää pisteväliä. Kaikkialla Espoossa käytetään samoja pisterajoja.');
   };
 }
@@ -95,7 +127,7 @@ export function evidenceCalculation(items, result, state) {
       (item.workplace ? state.workLimit : state.limit)+' m', c ? pct.format(c.normalizedWeight) : item.weight ? '—' : '0%',
       points(item.weight), c ? (c.contributionLower===c.contributionUpper ? points(c.contributionLower) : range(c.contributionLower,c.contributionUpper)) : item.weight ? '—' : '0']);
   }
-  $('calc-total').textContent = fixedLabel+' '+points(result.recordedCandidateScore)+' / 100 · '+evidenceLabel+' '+range(result.lower,result.upper)+
+  $('calc-total').textContent = result.status === 'invalid' ? statusText(result) : fixedLabel+' '+points(result.recordedCandidateScore)+' / 100 · '+evidenceLabel+' '+range(result.lower,result.upper)+
     ' · '+t('Share with measured routes','Mitattujen reittien paino-osuus')+' '+pct.format(result.routedWeightShare ?? 0)+
     (result.status==='invalid' || result.status==='pending' || result.status==='unavailable' ? ' · '+statusText(result) : '');
 }

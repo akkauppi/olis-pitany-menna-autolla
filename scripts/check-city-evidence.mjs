@@ -154,7 +154,7 @@ try {
     if (await canvas.getAttribute('title')) break;
   }
   const tooltip=await canvas.getAttribute('title');
-  assert.match(tooltip??'',/Supported range/);
+  assert.match(tooltip??'',/Possible score range/);
   await page.locator('#score-map').scrollIntoViewIfNeeded();
   await img(page,'desktop-evidence');
   await page.click('#keep-comparison');

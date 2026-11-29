@@ -12,7 +12,7 @@ import { recreationPanel, shoreModel, coverageNote, shoreActivities, shoreActivi
 import { buildingInspector } from './building-inspector.js';
 import { cityScenario, calculateCityStatistics, pendingCityStatistics, createCityRowCache, assessCityHome, REFERENCE_POLICY } from './city-access.js';
 import { aggregatePopulation } from './access-population.js';
-import { points, accessRating, mapValue, setupAccessKey, evidenceCalculation, evidenceCell, populationText, differenceText } from './city-access-view.js';
+import { points, statusText, accessRating, mapValue, setupAccessKey, evidenceCalculation, evidenceCell, populationText, differenceText } from './city-access-view.js';
 import { colourKey, showRating } from './colour-key.js';
 import { cityMap } from './city-map.js';
 import { citySites } from './city-sites.js';
@@ -420,6 +420,7 @@ export async function startCity(picker) {
     const scenario = cityScenario(state, metadata);
     const key = JSON.stringify([scenario.measurementId,scenario.preferenceId,scenario.profile.status,jobPending,customPending,customError,recreationError]);
     if (key !== scoreKey || jobSnapshot !== jobResult || customSnapshot !== custom) {
+      if (scenario.profile.status === 'invalid') recreationRoute = null;
       scoreKey = key; jobSnapshot = jobResult; customSnapshot = custom;
       const ticket = ++scoringTicket;
       statistics = pendingCityStatistics(homes,cells,scenario,metadata.units);
@@ -489,12 +490,13 @@ export async function startCity(picker) {
     if (recreationRoute?.home !== h) recreationRoute = null;
     const recreation = recreationRoute?.place;
     $('service-routes').hidden = !recreation;
+    const scoringOff = statistics.scenario.profile.status === 'invalid';
     const paths = recreation
       ? [{ key: recreationRoute.category, title: recreation.name, site: recreation.endpoint, distance: recreation.distanceMm }]
-      : items.filter(d => d.site && d.distance != null && d.distance >= 0);
+      : scoringOff ? [] : items.filter(d => d.site && d.distance != null && d.distance >= 0 && (!d.workplace || d.weight > 0));
     const useEntry = h && !pin;
     overlay.set(
-      h ? JSON.stringify([h.point, h.node, recreation?.id, paths.map(d => [d.key, d.site.point, d.distance])]) : null,
+      h && paths.length ? JSON.stringify([h.point, h.node, recreation?.id, paths.map(d => [d.key, d.site.point, d.distance])]) : null,
       async () => {
         const entry = useEntry ? {
           graphVersion: metadata.graphVersion, node: h.node, connectorMm: h.connectorMm,
@@ -555,7 +557,7 @@ export async function startCity(picker) {
           ' '+points(100*other.routedWeightShare)+'%. '+t('Largest lower-bound differences (selected minus comparison home)','Alarajan suurimmat erot (valittu koti miinus vertailukoti)')+
           ' · '+differenceText(selectedResult,other,recreationLabels);
       })() : '';
-    evidenceCell(homeIndex === null ? null : cells[homes[homeIndex].cell], homes, statistics);
+    evidenceCell(scoringOff || homeIndex === null ? null : cells[homes[homeIndex].cell], homes, statistics);
     const rating = accessRating(selectedResult,statistics.reference,state.colourMode);
     const selectedCell = gridSelected && homeIndex !== null ? cells[homes[homeIndex].cell] : null;
     const address = inspector.address(inspectedId);
@@ -579,7 +581,13 @@ export async function startCity(picker) {
     }
     $('area-denominator').textContent = 'Espoo · '+populationText(statistics.city);
     const district = districts.districts.find(d=>d.id === $('city-district').value);
-    $('district-access').hidden = !district;
+    $('district-access').hidden = !district || scoringOff;
+    if (scoringOff) {
+      showRating(accessRating(statistics.scenario.profile,statistics.reference,state.colourMode));
+      $('area-mean').hidden = true;
+      $('area-denominator').hidden = true;
+      $('building-compare').hidden = true;
+    }
     if (district && $('district-access').open) {
       const other = districts.districts.find(d=>d.id === $('compare-district').value && d.id !== district.id);
       $('district-comparison-text').textContent = [district,other].filter(Boolean).map(d=>districtText(d)).join(' | ');
@@ -686,9 +694,11 @@ export async function startCity(picker) {
     $('register-search').hidden = !housing;
     $('site-search-box').hidden = housing;
     const view = housing ? homeView() : sites.render();
-    if (housing) showAccessKey(statistics.reference);
+    $('colour-key').closest('.map-key').hidden = false;
+    if (housing) showAccessKey(statistics.reference, statistics.scenario.profile);
     else { showKey(view.colourScale,true); $('district-access').hidden = true; }
-    const scale = housing ? {colour:r=>mapValue(r,state.colourMode,statistics.reference)} : view.colourScale;
+    const scoringOff = housing && statistics.scenario.profile.status === 'invalid';
+    const scale = scoringOff ? null : housing ? {colour:r=>mapValue(r,state.colourMode,statistics.reference)} : view.colourScale;
     map.update({
       colourScale: scale,
       mode: state.mode,
@@ -696,6 +706,7 @@ export async function startCity(picker) {
       homeResult: i=>statistics.rows[i].result,
       cellResult: i=>statistics.cells[i],
       tooltip: hit => {
+        if (scoringOff) return statusText(statistics.scenario.profile);
         const i = hit.homeIndex;
         if (i != null) {
           const rating = accessRating(statistics.rows[i].result,statistics.reference,state.colourMode);

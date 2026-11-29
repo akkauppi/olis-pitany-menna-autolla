@@ -408,6 +408,42 @@ try {
   await cityJob.locator('.lon').fill('24.657864');
   await cityJob.locator('.use').click();
   await p.waitForFunction(() => document.querySelector('#route-choices').textContent.includes('Workplace 1'));
+  const check = await browser.newContext({storageState: await context.storageState()});
+  try {
+    const home = await check.newPage();
+    await home.goto(url + '?lang=en&building=101843289C');
+    await ready(home);
+    await home.selectOption('#colour-mode', 'evidence');
+    await home.waitForFunction(() => document.querySelector('#map-legend').textContent.includes('width in points'));
+    await home.locator('#calculation summary').click();
+    const categories = await home.locator('#calc-category option').evaluateAll(opts => opts.map(o => o.value));
+    assert(categories.includes('work1'));
+    for (const key of categories.filter(k => k !== 'work1')) {
+      await home.selectOption('#calc-category', key);
+      await home.selectOption('#calc-importance', '0');
+    }
+    await home.waitForFunction(() => document.querySelector('#map-legend').textContent.includes('Only this workplace'));
+    await home.selectOption('#calc-category','work1');
+    await home.selectOption('#calc-importance','0');
+    await home.waitForFunction(() => document.querySelector('#summary-score').textContent === 'Scoring off');
+    assert(await home.locator('.map-key').isHidden());
+    assert(await home.locator('#route-controls').isHidden());
+    assert.equal(await home.locator('[data-job="work1"] .job-weight').inputValue(), '0');
+    assert(await home.locator('#work-limit').isHidden());
+    assert.match(await home.locator('#map-legend').textContent(),/importance above zero/);
+    await home.reload();
+    await ready(home);
+    assert(await home.locator('.map-key').isHidden());
+    await home.click('#sites-mode');
+    await home.locator('.map-key').waitFor({state:'visible'});
+    await home.click('#homes-mode');
+    await home.locator('.map-key').waitFor({state:'hidden'});
+    await home.selectOption('#profile','everyday');
+    await home.waitForFunction(() => !document.querySelector('.map-key').hidden &&
+      document.querySelector('#summary-score').textContent.includes('Possible score range'));
+    assert.equal(await home.locator('#colour-mode').inputValue(), 'evidence');
+    assert.equal(await home.locator('#route-choices button').filter({hasText:'Workplace 1'}).count(), 0);
+  } finally { await check.close(); }
   const commute = await p.locator('#home-dist tr').last().locator('td').nth(2).textContent();
   assert((await p.locator('#route-choices').innerText()).includes('Workplace 1 · ' + commute));
   await p.setViewportSize({ width: 390, height: 844 });
