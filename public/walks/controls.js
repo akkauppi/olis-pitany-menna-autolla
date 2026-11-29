@@ -285,7 +285,7 @@ export function profileControls(state, save, render, schedule, extraLabels = {},
     $('weights').append(details);
   }
   if (extraControl) extra.append(extraControl);
-  $('rule').hidden = $('rule-label').hidden = !proMode;
+  $('rule').hidden = $('rule-label').hidden = $('rule-help').hidden = !proMode;
   options(
     $('rule'),
     [
