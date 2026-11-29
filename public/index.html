@@ -151,6 +151,9 @@
                 <span id="map-legend"></span>
                 <details id="legend-details"><summary id="legend-title"></summary><p id="legend-note"></p></details>
               </div>
+              <details id="district-access" hidden><summary id="district-access-title"></summary>
+                <label for="compare-district" id="compare-district-label"></label> <select id="compare-district"></select>
+                <p id="district-comparison-text"></p></details>
               <p id="area-denominator" class="explain"></p>
               <p id="map-hint" class="explain"></p>
             </div>
@@ -168,6 +171,7 @@
               <div class="calc-scroll"><table class="result-table"><thead id="calc-head"></thead><tbody id="calc-rows"></tbody></table></div>
               <p id="calc-total"></p>
               <p id="benchmark-preview" hidden></p>
+              <div id="building-compare" hidden><button class="textlink" id="keep-comparison"></button><p id="building-difference" aria-live="polite"></p></div>
               <div class="calc-controls">
                 <label><span id="calc-category-label"></span><select id="calc-category"></select></label>
                 <label><span id="calc-importance-label"></span><select id="calc-importance"></select></label>

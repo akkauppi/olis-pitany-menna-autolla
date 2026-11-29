@@ -87,7 +87,7 @@ test('incomplete evidence retains its share and cannot acquire a point score by 
 
 test('Oittaa replay uses measured routes, retains the park weight and reproduces the memo arithmetic', () => {
   const script = fileURLToPath(new URL('../scripts/replay-access-score.mjs', import.meta.url));
-  const replay = JSON.parse(execFileSync(process.execPath, [script, '101843289C']));
+  const replay = JSON.parse(execFileSync(process.execPath, [script, '--legacy', '101843289C']));
   const frozen = JSON.parse(readFileSync(new URL('../docs/oittaa-access-replay.json', import.meta.url)));
   assert.deepEqual(replay, frozen);
   const { benchmark, personal, observations } = replay;

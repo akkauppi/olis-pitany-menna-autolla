@@ -99,9 +99,27 @@ export function rowInto(tbody, items) {
   tbody.append(tr);
 }
 
+export function validSavedCityPreferences(state) {
+  const weight = n => Number.isFinite(n) && n >= 0;
+  for (const key of ['weights','recreationWeights']) if (key in state &&
+    (!state[key] || typeof state[key] !== 'object' || Array.isArray(state[key]) || !Object.values(state[key]).every(weight))) return false;
+  for (const key of ['limit','workLimit']) if (key in state && (!Number.isFinite(state[key]) || state[key]<=0)) return false;
+  if ('jobs' in state && (!Array.isArray(state.jobs) || !state.jobs.every(j => j && weight(j.weight) &&
+      ['work1','work2'].includes(j.id) && Number.isFinite(j.lat) && Number.isFinite(j.lon)))) return false;
+  if (state.schoolShares !== undefined) {
+    if (!Array.isArray(state.schoolShares) || state.schoolShares.length !== 3 || !state.schoolShares.every(weight)) return false;
+    if (state.schoolShares.every(v=>v===0) && ((state.weights?.school ?? 0)>0 || SCHOOL_STAGES.some(k=>(state.weights?.[k] ?? 0)>0))) return false;
+  }
+  return true;
+}
+
 export function settings(saveKey, previousKey) {
   let state = getSaved(saveKey, previousKey ? getSaved(previousKey, {}) : {});
-  const preferenceKey = 'espoo-walk-preferences-v1';
+  const city = saveKey === 'espoo-city-settings';
+  const earlierKey = 'espoo-walk-preferences-v1';
+  const preferenceKey = city ? 'espoo-city-preferences-v2' : earlierKey;
+  const current = getSaved(preferenceKey, null);
+  const previous = city && !current ? getSaved(earlierKey, null) : null;
   const preferenceFields = ['rule', 'limit', 'profile', 'weights', 'schoolShares', 'jobs', 'workLimit', 'colourMode'];
   const preferences = () => Object.fromEntries(preferenceFields.map((k) => [k, state[k]]));
   function save() {
@@ -113,7 +131,12 @@ export function settings(saveKey, previousKey) {
     if (!proMode) next.rule = getSaved(preferenceKey, {}).rule ?? studyRule;
     putSaved(preferenceKey, next);
   }
-  state = { ...state, ...getSaved(preferenceKey, {}) };
+  state = { ...state, ...(current ?? previous ?? {}) };
+  if (city && !current) state.colourMode = 'fixed';
+  if (city && !validSavedCityPreferences(state)) {
+    for (const key of [...preferenceFields, 'recreationWeights']) delete state[key];
+    state.restoreNotice = 'invalid_preferences';
+  }
   const studyRule = ['threshold', 'decay', 'smooth'].includes(state.rule) ? state.rule : 'smooth';
   const defaults = HOME_PROFILES.find((v) => v.id === state.profile) || HOME_PROFILES[0];
   state = {
@@ -148,7 +171,8 @@ export function settings(saveKey, previousKey) {
     state.schoolShares = old.every(v => v === old[0]) ? [1, 1, 1] : old;
   }
   if (state.filter === 'school') state.filter = 'all';
-  if (state.colourMode !== 'fixed') state.colourMode = 'relative';
+  if (city && !['relative','fixed','evidence'].includes(state.colourMode)) state.colourMode = 'fixed';
+  if (!city && state.colourMode !== 'fixed') state.colourMode = 'relative';
   if (state.filter === 'transit') state.filter = 'all';
   save();
   return { state, save };
@@ -170,6 +194,7 @@ export function readingLink(target) {
 export function profileControls(state, save, render, schedule, extraLabels = {}, extraControl = null) {
   const profileInputs = new Map();
   function switchProfile(id) {
+    delete state.restoreNotice;
     const p = HOME_PROFILES.find((p) => p.id === id);
     if (p) {
       state.profile = id;
@@ -196,10 +221,18 @@ export function profileControls(state, save, render, schedule, extraLabels = {},
     ? state.schoolShares[SCHOOL_STAGES.indexOf(key)] : (Object.hasOwn(extraLabels, key) ? state.recreationWeights?.[key] : state.weights[key]) || 0;
   function setImportance(key, value) {
     value = Number(value);
+    if (!Number.isFinite(value) || value < 0) return;
     const stage = SCHOOL_STAGES.indexOf(key);
     if (stage >= 0 || key === 'schools') {
       let total = key === 'schools' ? value : schoolTotal();
       if (stage >= 0) state.schoolShares[stage] = value;
+      if (!state.schoolShares.some(Boolean) && total > 0 && Object.keys(extraLabels).length) {
+        // Keep the budget visible while the person corrects the invalid subdivision.
+        state.profile = 'custom';
+        save();
+        schedule();
+        return;
+      }
       if (!state.schoolShares.some(Boolean)) {
         total = 0;
         state.schoolShares = [1, 1, 1];

@@ -1,19 +1,21 @@
+import { checkAssetHash, validateHousingCatalogue } from './housing-integrity.js';
 import { t, locale } from '../atlas/i18n.js';
 import { project, extent } from '../atlas/spatial.js';
 import { serviceGroups } from '../atlas/service-catalogue.js';
 import { cityPointAccess, cityCustomDistances, cityRoutes } from '../atlas/workplaces.js';
 import { loadCityHomes, CITY_CATEGORIES } from './city-data.js';
 import { benchmarkInputs, evaluateBenchmark } from './benchmark-replay.js';
-import { aggregate, evaluateHome, groupHomes } from './city-scores.js';
+import { groupHomes } from './city-scores.js';
 import { recreationPanel, shoreModel, coverageNote, shoreActivities, shoreActivityLabel, watersideSection, recreationLabels, nearestRecreationLabels, recreationCategories, recreationPlaces, recreationPois, recreationSites,
   indexRecreationHomes, pinRecreation, recreationDistances } from './recreation.js';
 import { buildingInspector } from './building-inspector.js';
-import { residentialScale } from './colour-scale.js';
-import { colourKey, displayScore, scoreReading, showRating } from './colour-key.js';
+import { cityScenario, calculateCityStatistics, pendingCityStatistics, createCityRowCache, assessCityHome, REFERENCE_POLICY } from './city-access.js';
+import { aggregatePopulation } from './access-population.js';
+import { points, accessRating, mapValue, setupAccessKey, evidenceCalculation, evidenceCell, populationText, differenceText } from './city-access-view.js';
+import { colourKey, showRating } from './colour-key.js';
 import { cityMap } from './city-map.js';
 import { citySites } from './city-sites.js';
 import { routeOverlay, routeStyle, routeCategory } from './routes.js';
-import { showCalculation, showCellCalculation } from './score-breakdown.js';
 import { setupJobs } from './jobs.js';
 import {
   $,
@@ -22,7 +24,6 @@ import {
   options,
   reading,
   settings,
-  proMode,
   profileControls,
   readingLink,
   tableHeader,
@@ -31,10 +32,14 @@ import {
   destinationCell
 } from './controls.js';
 
-async function jsonAsset(path) {
+function exportResult({status, reason, score, recordedCandidateScore, lower, upper, routeCoverage, missingWeightShare}) {
+  return {status, reason, score, recordedCandidateScore, lower, upper, routeCoverage, missingWeightShare};
+}
+
+async function jsonAsset(path, rawBytes = false) {
   const response = await fetch(path);
   if (!response.ok) throw Error(t('Could not load the city data.', 'Kaupungin aineistoa ei voitu avata.'));
-  return response.json();
+  return rawBytes ? response.arrayBuffer() : response.json();
 }
 function districtContains(d, [x, y]) {
   let inside = false;
@@ -49,22 +54,15 @@ function districtContains(d, [x, y]) {
 const separation = (a, b) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2;
 
 export async function startCity(picker) {
-  const [{ homes, metadata }, source, districts] = await Promise.all([
+  const [{ homes, metadata }, serviceBytes, districts, code] = await Promise.all([
     loadCityHomes(),
-    jsonAsset('./atlas/espoo-services.json'),
-    jsonAsset('./atlas/districts.json')
+    jsonAsset('./atlas/espoo-services.json', true),
+    jsonAsset('./atlas/districts.json'),
+    jsonAsset('./walks/scoring-build.json')
   ]);
-  if (
-    source.graphVersion !== metadata.graphVersion ||
-    source.timestamp !== metadata.serviceTimestamp ||
-    source.version !== metadata.serviceVersion
-  )
-    throw Error(
-      t(
-        'Housing and service snapshots differ. Reload the page.',
-        'Asuntojen ja palveluiden aineistoversiot eroavat. Lataa sivu uudelleen.'
-      )
-    );
+  await checkAssetHash(serviceBytes, metadata.servicesSha256, 'Destination catalogue');
+  const source = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(serviceBytes));
+  validateHousingCatalogue(homes, metadata, source, CITY_CATEGORIES);
   document.body.classList.add('city-scope');
   const osm = source.services.map((s) => ({
     ...s,
@@ -220,7 +218,7 @@ export async function startCity(picker) {
   function applyRecreation() {
     if (recreationIndex) homes.forEach((h, i) => { h.recreation = recreationIndex(i, state.shoreActivity); });
     if (pin?.recreationPlaces) pin.recreation = pinRecreation(pin.recreationPlaces, state.shoreActivity);
-    scoreKey = '';
+    if (recreationCategories.some(k=>state.recreationWeights[k]>0)) scoreKey = '';
     schedule();
   }
   function changeShoreActivity(activity) {
@@ -250,7 +248,38 @@ export async function startCity(picker) {
     }
   });
   const showKey = colourKey(state, save, schedule, true);
-  let referenceScores, homeScale;
+  const showAccessKey = setupAccessKey(state, save, schedule);
+  let comparisonIndex = null;
+  $('keep-comparison').onclick = () => { comparisonIndex = comparisonIndex === homeIndex ? null : homeIndex; schedule(); };
+  options($('compare-district'), [['',t('Choose a district','Valitse kaupunginosa')], ...districts.districts.map(d=>[d.id,d.name])], '');
+  $('compare-district-label').textContent = t('Compare with', 'Vertaa alueeseen');
+  $('district-access-title').textContent = t('Compare district walking access','Vertaa kaupunginosien kävelymatkoja');
+  $('compare-district').onchange = schedule;
+  $('district-access').ontoggle = schedule;
+  const districtIndex = new Map();
+  function districtStatistics(district) {
+    if (!districtIndex.has(district.id)) {
+      districtIndex.set(district.id, homes.flatMap((h,i)=>districtContains(district,h.point) ? [i] : []));
+    }
+    const rows = districtIndex.get(district.id).map(i=>statistics.rows[i]);
+    const area = aggregatePopulation(rows);
+    const sorted = rows.map(({units,result})=>({units, lower:result.lower ?? 0})).sort((a,b)=>a.lower-b.lower);
+    const quantile = q => {
+      let sum = 0;
+      return sorted.find(row => (sum += row.units) >= q*area.apartments)?.lower;
+    };
+    const distribution = area.lower == null ? null : { p10: quantile(.1), median: quantile(.5), p90: quantile(.9) };
+    return { id:district.id, name:district.name, buildings:rows.length, ...area, apartmentWeightedLowerBound:distribution };
+  }
+  function districtText(district) {
+    const area = districtStatistics(district), spread = area.apartmentWeightedLowerBound;
+    return district.name+' · '+populationText(area)+' '+t('Lower bound, median (10th–90th)','Alarajan mediaani (10.–90. prosenttipiste)')+
+      ' '+(spread ? points(spread.median)+' ('+points(spread.p10)+'–'+points(spread.p90)+')' : '—');
+  }
+  function sources() {
+    return { metadata, services:source.services, custom, customPending, customError, jobResult, jobPending, recreationError };
+  }
+  function assessment(h, index) { return assessCityHome(h,index,statistics.scenario,state,sources()); }
   const activityControl = document.createElement('label');
   activityControl.append(shoreActivityLabel);
   const activitySelect = document.createElement('select');
@@ -381,28 +410,31 @@ export async function startCity(picker) {
         }
       });
   }
+  const rowCache = createCityRowCache();
+  let scoringTicket = 0;
   function updateScores() {
-    const key = JSON.stringify([
-      state.weights, state.recreationWeights, state.shoreActivity,
-      state.limit,
-      state.rule,
-      state.workLimit,
-      state.jobs,
-      jobPending,
-      customPending,
-      customError
-    ]);
+    const scenario = cityScenario(state, metadata);
+    const key = JSON.stringify([scenario.measurementId,scenario.preferenceId,scenario.profile.status,jobPending,customPending,customError,recreationError]);
     if (key !== scoreKey || jobSnapshot !== jobResult || customSnapshot !== custom) {
-      scoreKey = key;
-      jobSnapshot = jobResult;
-      customSnapshot = custom;
-      statistics = aggregate(
-        homes,
-        cells,
-        evaluateHome(state, jobResult, customPending || customError),
-        custom,
-        jobResult?.homes
-      );
+      scoreKey = key; jobSnapshot = jobResult; customSnapshot = custom;
+      const ticket = ++scoringTicket;
+      statistics = pendingCityStatistics(homes,cells,scenario,metadata.units);
+      document.body.dataset.scoring = 'pending';
+      calculateCityStatistics(homes,cells,scenario,structuredClone(state),sources(),rowCache,()=>ticket===scoringTicket)
+        .then(computed=>{
+          if (!computed || ticket!==scoringTicket) return;
+          statistics = computed;
+          document.body.dataset.ready = 'true';
+          document.body.dataset.scoring = 'ready';
+          schedule();
+        }).catch(error=>{
+          if (ticket!==scoringTicket) return;
+          statistics.calculating = false;
+          statistics.city.status = 'unavailable';
+          document.body.dataset.scoring='error';
+          message = t('Could not calculate the area totals.','Alueen pisteiden laskenta epäonnistui.')+' '+error.message;
+          schedule();
+        });
     }
   }
   function destinations(h) {
@@ -439,15 +471,6 @@ export async function startCity(picker) {
       });
     }
     return items;
-  }
-  function pinAccessScore() {
-    return pin
-      ? evaluateHome(state, jobResult, customPending || customError)(
-          pin,
-          pin.distances[CITY_CATEGORIES.length],
-          jobResult?.testHome
-        )
-      : null;
   }
   function homeView() {
     const h = pin || (homeIndex !== null ? homes[homeIndex] : null),
@@ -492,22 +515,30 @@ export async function startCity(picker) {
     if (place) $('shore-map-key').textContent = section.length
       ? t('The ring marks arrival. Dashes show the waterside path.', 'Rengas näyttää saapumiskohdan. Katkoviiva näyttää rantapolun.')
       : t('The ring marks where the walk ends.', 'Rengas näyttää, mihin kävelyreitti päättyy.');
-    const score = h ? (pin ? pinAccessScore() : statistics.scores[homeIndex]) : null;
-    showCalculation(items, state, score, homeScale);
+    const selectedResult = h ? assessment(h, pin ? null : homeIndex).result : null;
+    evidenceCalculation(items, selectedResult, state);
     const preview = $('benchmark-preview');
-    preview.hidden = !(proMode && h && !pin);
-    if (!preview.hidden) {
-      const benchmark = evaluateBenchmark(benchmarkInputs(h, metadata, source.services));
-      const format = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
-      preview.textContent = t('Everyday benchmark (research preview)', 'Arjen asioinnin vertailutaso (tutkimusesikatselu)') +
-        ' · espoo_everyday_v1 · ' + (benchmark.lower == null
-          ? t('The building has no resolved walking-network origin.', 'Rakennuksen lähtöpistettä kävelyverkossa ei tunneta.')
-          : format.format(benchmark.lower) + '–' + format.format(benchmark.upper) + '/100. ' +
-            t('Mapped walks give the lower limit. Closer eligible destinations may be missing. This benchmark always uses the same weights and a 500 m half-credit distance.',
-              'Kartoitetut kävelymatkat antavat alarajan. Lähempiä sopivia kohteita saattaa puuttua. Vertailutasossa käytetään aina samoja painotuksia ja 500 metrin puoliintumismatkaa.'));
+    preview.hidden = !h;
+    if (h) {
+      const benchmark = evaluateBenchmark(benchmarkInputs(h,metadata,source.services));
+      preview.textContent = t('Fixed Everyday benchmark','Kiinteä arjen vertailutaso')+' · espoo_everyday_v1 · '+
+        accessRating(benchmark,statistics.reference,'fixed').primary+' · '+accessRating(benchmark,statistics.reference,'evidence').primary;
     }
-    showCellCalculation(homeIndex === null ? null : cells[homes[homeIndex].cell], homes, statistics, homeScale);
-    const rating = scoreReading(homeScale, score, true);
+    $('building-compare').hidden = !h;
+    $('keep-comparison').hidden = homeIndex == null;
+    $('keep-comparison').textContent = homeIndex !== null && comparisonIndex === homeIndex
+      ? t('Clear comparison home','Poista vertailukoti') : t('Keep this home for comparison','Valitse tämä vertailukodiksi');
+    const previous = comparisonIndex == null ? null : homes[comparisonIndex];
+    $('building-difference').textContent = !previous ? '' : previous === h ? t('Select another building to compare.','Valitse toinen rakennus vertailuun.') :
+      h ? (() => {
+        const other = assessment(previous,comparisonIndex).result;
+        return t('Comparison home','Vertailukoti')+' '+previous.id+' · '+accessRating(other,statistics.reference,'fixed').primary+
+          ' · '+accessRating(other,statistics.reference,'evidence').primary+' · '+t('Measured weight share','Mitattujen reittien paino-osuus')+
+          ' '+points(100*other.routedWeightShare)+'%. '+t('Largest lower-bound differences (selected minus comparison home)','Alarajan suurimmat erot (valittu koti miinus vertailukoti)')+
+          ' · '+differenceText(selectedResult,other,recreationLabels);
+      })() : '';
+    evidenceCell(homeIndex === null ? null : cells[homes[homeIndex].cell], homes, statistics);
+    const rating = accessRating(selectedResult,statistics.reference,state.colourMode);
     const selectedCell = gridSelected && homeIndex !== null ? cells[homes[homeIndex].cell] : null;
     const address = inspector.address(inspectedId);
     $('map-title').textContent = inspectedId
@@ -523,21 +554,18 @@ export async function startCity(picker) {
       ? rating.secondary
       : fmt(metadata.units) + ' ' + t('apartments', 'asuntoa');
     if (selectedCell) {
-      const cellRating = scoreReading(homeScale, statistics.cellScores[homes[homeIndex].cell], true);
+      const cellRating = accessRating(statistics.cells[homes[homeIndex].cell],statistics.reference,state.colourMode === 'relative' ? 'evidence' : state.colourMode);
       $('map-title').textContent = t('Selected 250 m grid cell', 'Valittu 250 metrin karttaruutu');
       showRating(cellRating);
       $('area-mean').textContent = cellRating.secondary;
     }
-    $('area-denominator').textContent =
-      t('Average walking access', 'Saavutettavuuden keskiarvo') +
-      ' · ' +
-      displayScore(statistics.mean) +
-      t(' / 100, weighted across ', ' / 100, painotettu asuntomäärillä. Mukana ') +
-      fmt(statistics.scoredUnits) +
-      ' / ' +
-      fmt(metadata.units) +
-      ' ' +
-      t('registered apartments.', 'rekisteröityä asuntoa.');
+    $('area-denominator').textContent = 'Espoo · '+populationText(statistics.city);
+    const district = districts.districts.find(d=>d.id === $('city-district').value);
+    $('district-access').hidden = !district;
+    if (district && $('district-access').open) {
+      const other = districts.districts.find(d=>d.id === $('compare-district').value && d.id !== district.id);
+      $('district-comparison-text').textContent = [district,other].filter(Boolean).map(d=>districtText(d)).join(' | ');
+    }
     $('home-score').textContent = h ? rating.primary : '';
     $('home-description').textContent = pinPending
       ? t('Calculating walks…', 'Lasketaan kävelyreittejä…')
@@ -557,15 +585,15 @@ export async function startCity(picker) {
     if (
       h &&
       state.rule === 'smooth' &&
-      !Number.isFinite(score) &&
+      selectedResult?.recordedCandidateScore == null &&
       h.distances.every((d) => d == null) &&
       !paths.length
     ) {
       $('home-description').textContent +=
         ' · ' +
         t(
-          'No measured walking route from this building. Score unavailable.',
-          'Rakennuksesta ei ole mitattua kävelyreittiä. Pistearvio puuttuu.'
+          'No measured walking route from this building. Its full weight is retained in the area range.',
+          'Rakennuksesta ei ole mitattua kävelyreittiä. Asunnot ovat mukana alueen pistevälissä.'
         );
     }
     if (h?.access?.kind === 'inferred') {
@@ -639,24 +667,28 @@ export async function startCity(picker) {
     }
     $('register-search').hidden = !housing;
     $('site-search-box').hidden = housing;
-    if (
-      housing &&
-      (!homeScale || referenceScores !== statistics.scores || homeScale.mode !== state.colourMode)
-    ) {
-      referenceScores = statistics.scores;
-      homeScale = residentialScale(referenceScores, state.colourMode, state.rule);
-    }
     const view = housing ? homeView() : sites.render();
-    const scale = housing ? homeScale : view.colourScale;
-    showKey(scale, !housing);
+    if (housing) showAccessKey(statistics.reference);
+    else { showKey(view.colourScale,true); $('district-access').hidden = true; }
+    const scale = housing ? {colour:r=>mapValue(r,state.colourMode,statistics.reference)} : view.colourScale;
     map.update({
       colourScale: scale,
       mode: state.mode,
-      scores: statistics.scores,
-      cellScores: statistics.cellScores,
+      individualPercentiles: housing && state.colourMode === 'relative',
+      homeResult: i=>statistics.rows[i].result,
+      cellResult: i=>statistics.cells[i],
+      tooltip: hit => {
+        const i = hit.homeIndex;
+        if (i != null) {
+          const rating = accessRating(statistics.rows[i].result,statistics.reference,state.colourMode);
+          return homes[i].id+' · '+rating.primary+' · '+rating.secondary;
+        }
+        return hit.cellIndex == null ? '' : populationText(statistics.cells[hit.cellIndex]);
+      },
       routes: [],
       ...view
     });
+    if (state.restoreNotice) $('map-hint').textContent = t('Invalid saved scoring settings. Restored the Everyday defaults.','Virheelliset tallennetut pisteasetukset. Arjen oletusasetukset palautettiin.');
     if (message) $('map-hint').textContent = message;
     if (recreationError) $('map-hint').textContent = t('Reviewed recreation walks could not be loaded. Reload to retry.', 'Virkistyskohteiden matkoja ei voitu ladata. Yritä uudelleen lataamalla sivu.');
     if (customError)
@@ -664,7 +696,7 @@ export async function startCity(picker) {
         'Could not calculate walking access to your places.',
         'Omien kohteiden saavutettavuutta ei voitu laskea.'
       );
-    $('export-score').disabled = jobPending || customPending || pinPending || (!recreationIndex && !recreationError);
+    $('export-score').disabled = jobPending || customPending || pinPending || !['complete','bounded'].includes(statistics.city.status);
   }
   function clearSelection() {
     inspectedId = null;
@@ -766,13 +798,26 @@ export async function startCity(picker) {
     source.timestamp.slice(0, 10) + ' · ' + t('Destination review', 'Kohteiden tarkistus') + ' ' +
     source.publicSources.destinationReview.reviewed;
   $('export-score').onclick = async () => {
+    syncCustom(); updateScores();
+    if (jobPending || customPending || pinPending || statistics.calculating || !['complete','bounded'].includes(statistics.city.status)) return;
     $('export-score').disabled = true;
+    const snapshot = statistics, pinTicket = pinVersion;
+    const interaction = JSON.stringify([state,homeIndex,sites.selection,$('city-district').value,$('compare-district').value]);
     try {
       const business = await sites.export();
-      const rank = residentialScale(statistics.scores, 'fixed', state.rule).comparison;
-      const pinScore = pinAccessScore();
+      syncCustom(); updateScores();
+      if (statistics !== snapshot || pinTicket !== pinVersion || interaction !== JSON.stringify([state,homeIndex,sites.selection,$('city-district').value,$('compare-district').value])) {
+        message = t('Settings changed during export. Export the current selection again.','Asetukset vaihtuivat viennin aikana. Vie nykyinen valinta uudelleen.');
+        return;
+      }
+      const h = pin ?? homes[homeIndex];
+      const {measurement, preference, referenceId, measurementId, preferenceId} = statistics.scenario;
+      const scenario = {measurement,preference,measurementId,preferenceId,referenceId};
+      const selected = h ? {buildingId:h.id ?? null, point:h.point, units:pin ? 0 : h.units, scenario,
+        ...assessment(h,pin ? null : homeIndex), benchmark:evaluateBenchmark(benchmarkInputs(h,metadata,source.services))} : null;
       download({
-        schema: 'espoo-city-walkability/v1',
+        schema: 'espoo-city-walkability/v2', code, scenario, selected,
+        reference: { ...statistics.reference, policy:REFERENCE_POLICY },
         provenance: metadata,
         serviceSource: {
           timestamp: source.timestamp,
@@ -792,14 +837,17 @@ export async function startCity(picker) {
         workLimitMetres: state.workLimit,
         workplaces: state.jobs,
         includeProposedInHomeScores: state.includeCustom,
-        areaScore: { mean: statistics.mean, scoredUnits: statistics.scoredUnits, totalUnits: metadata.units },
+        areaScore: statistics.city,
+        selectedDistricts: districts.districts.filter(d => d.id === $('city-district').value ||
+          ($('district-access').open && d.id === $('compare-district').value)).map(districtStatistics),
+        cells: cells.map((c,i)=>({centre:c.point,...statistics.cells[i]})),
         homes: homes.map((h, i) => ({
           id: h.id,
           point: h.point,
           units: h.units,
           ...(h.access && { networkEntry: { kind: h.access.kind, connectorMm: h.connectorMm, ways: h.access.ways } }),
-          score: statistics.scores[i],
-          comparisonScore: rank(statistics.scores[i]),
+          access: exportResult(statistics.rows[i].result),
+          percentileOfRecordedCandidates: statistics.reference.percentile(statistics.rows[i].result.recordedCandidateScore),
           distancesMm: h.distances,
           recreation: h.recreation?.map(r => r && ({ distanceMm: r.distanceMm, place: r.site.place, osmNode: r.site.id })) ?? null,
           nearestServiceIds: h.nearest.map((j) => osm[j]?.id ?? null),
@@ -812,8 +860,8 @@ export async function startCity(picker) {
               distances: pin.distances,
               recreation: pin.recreation?.map(r => r && ({ distanceMm: r.distanceMm, place: r.site.place, osmNode: r.site.id })) ?? null,
               workplaces: jobResult?.testHome,
-              score: pinScore,
-              comparisonScore: rank(pinScore)
+              access: exportResult(selected.result),
+              percentileOfRecordedCandidates: statistics.reference.percentile(selected.result.recordedCandidateScore)
             }
           : null
       });
@@ -847,5 +895,4 @@ export async function startCity(picker) {
   }).catch(() => { recreationError = true; schedule(); });
   jobs.start();
   render();
-  document.body.dataset.ready = 'true';
 }

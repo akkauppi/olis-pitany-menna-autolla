@@ -8,12 +8,17 @@ import { openWorkplaceGraph } from '../public/atlas/workplace-worker.js';
 import { packCityHomes, packCitySites } from '../public/atlas/city-routing.js';
 import { HOME_PROFILES, walkCredit } from '../public/atlas/service-score.js';
 import { CITY_CATEGORIES, decodeCityHomes } from '../public/walks/city-data.js';
-import { benchmarkInputs, evaluateBenchmark } from '../public/walks/benchmark-replay.js';
+import { benchmarkInputs, evaluateBenchmark, ordinaryObservation } from '../public/walks/benchmark-replay.js';
 import { EVERYDAY_BENCHMARK, prepareProfile, scoreBuilding } from '../public/walks/access-score.js';
+import { auditSources, collectCoverage, writeValidation } from './district-validation.mjs';
 import { recreationPois, recreationSites, shoreModel } from '../public/walks/recreation.js';
 
 const out = process.argv[2];
-if (!out) throw Error('Supply an output directory');
+if (!out || process.argv.length > 4 || (process.argv[3] && process.argv[3] !== '--validation'))
+  throw Error('Usage: node scripts/audit-district-access.mjs OUTPUT_DIRECTORY [--validation]');
+const validation = process.argv[3] === '--validation';
+const codeAtStart = validation ? auditSources() : null;
+const patterns = new Map(), largest = new Map(), squaredUnits = new Map();
 const asset = name => readFileSync(new URL('../public/atlas/' + name, import.meta.url));
 function unpack(name) {
   const b = gunzipSync(asset(name + '.bin.gz'));
@@ -41,7 +46,7 @@ function addVariant(id, w, half = {}, shift = 0) {
   const halfDistanceM = Object.fromEntries(Object.keys(w).map(k => [k, half[k] ?? 500]));
   const profile = prepareProfile({ profileId: id, weights: w, halfDistanceM });
   assert.equal(profile.status, 'valid');
-  variants.set(id, { profile, shift });
+  variants.set(id, { profile, shift, raw: w, halfDistanceM });
 }
 const perturbations = [];
 for (const key of keys) for (const factor of [.75, 1.25]) {
@@ -88,14 +93,14 @@ for (const [i, home] of homes.entries()) {
   const matches = districts.filter(d => contains(d, home.point));
   if (matches.length > 1) multiple += home.units;
   const name = matches[0]?.name ?? 'Unassigned';
-  const inputs = benchmarkInputs(home, metadata, catalogue.services);
+  // This historical measurement edition has no completeness certificates.
+  const inputs = benchmarkInputs(home, metadata, catalogue.services, null);
   const result = evaluateBenchmark(inputs);
   assert.equal(result.status, inputs.originResolved ? 'bounded' : 'unavailable');
   const obs = { ...inputs.observations };
   const measured = keys.filter(k => obs[k].routeStatus === 'routed').length;
-  for (const [j, key] of CITY_CATEGORIES.entries()) {
-    if (!(key in obs)) obs[key] = { routeStatus: 'routed', eligibilityVerified: home.nearest[j] >= 0, candidateDistanceM:
-      home.distances[j] === null ? null : home.distances[j] / 1000 };
+  for (const key of CITY_CATEGORIES) {
+    if (!(key in obs)) obs[key] = ordinaryObservation(home, metadata, catalogue.services, key, null);
   }
   for (const [key, distances] of Object.entries(extras)) {
     obs[key] = distances[i] < 0 ? { routeStatus: 'destination_unresolved' }
@@ -125,6 +130,11 @@ for (const [i, home] of homes.entries()) {
   const replay = keys.reduce((sum, k) => sum + weights[k] * walkCredit(home.distances[CITY_CATEGORIES.indexOf(k)], 500000, 'smooth'), 0) * 100 / 12;
   assert.ok(Math.abs(replay-lower) < 1e-9);
   assert.ok(scenarioScores.route_shift_50 <= lower + 1e-10 && scenarioScores['route_shift_-50'] >= lower - 1e-10);
+  if (validation) {
+    collectCoverage(patterns,home,inputs,obs,result,scenarioScores);
+    largest.set(name, Math.max(largest.get(name) ?? 0, n));
+    squaredUnits.set(name, (squaredUnits.get(name) ?? 0) + n*n);
+  }
   for (const a of [areas.get(name), city]) {
     a.buildings++; a.apartments += n; a.unresolved += inputs.originResolved ? 0 : n;
     a.routedAll += measured === keys.length ? n : 0;
@@ -255,8 +265,10 @@ function csv(file, records) {
   writeFileSync(join(out,file), [columns.join(','), ...records.map(r => columns.map(c => quote(r[c])).join(','))].join('\n')+'\n');
 }
 mkdirSync(out,{recursive:true});
-csv('districts.csv', [whole,...rows]);
-csv('district-pairs.csv', pairs);
+if (!validation) {
+  csv('districts.csv', [whole,...rows]);
+  csv('district-pairs.csv', pairs);
+}
 const thresholdChecks = [250, 500, 1000].map(minApartments => {
   const sample = named.filter(r => r.apartments >= minApartments);
   const all = minApartments === 500 ? pairs : matchDistricts(sample);
@@ -270,5 +282,9 @@ const summary = { housing: metadata.version, graph: metadata.graphVersion, servi
   populated: named.length, eligible: eligible.length, eligibleApartments: eligible.reduce((s,r)=>s+r.apartments,0),
   multiplyAssignedApartments: multiple, unassignedApartments: areas.get('Unassigned').apartments,
   betweenShareOfLowerVariance: between/total, comparableBuildingRoutes: comparableRoutes(routeCases), allPairs: gapStats(pairs), peerPairs: gapStats(peers), thresholdChecks, whole };
-writeFileSync(join(out,'summary.json'), JSON.stringify(summary,null,2) + '\n');
+if (validation) {
+  writeValidation({out,variants,curves,patterns,rows,eligible,pairs,districts,summary,metadata,largest,squaredUnits,codeAtStart,homes,services:catalogue.services});
+} else {
+  writeFileSync(join(out,'summary.json'), JSON.stringify(summary,null,2) + '\n');
+}
 console.log('Wrote district comparisons to ' + out);

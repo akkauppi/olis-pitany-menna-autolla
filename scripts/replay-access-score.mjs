@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { decodeCityHomes } from '../public/walks/city-data.js';
-import { benchmarkInputs, evaluateBenchmark } from '../public/walks/benchmark-replay.js';
+import { benchmarkInputs, evaluateBenchmark, coverageEdition } from '../public/walks/benchmark-replay.js';
 import { EVERYDAY_BENCHMARK, prepareProfile, scoreBuilding } from '../public/walks/access-score.js';
 import { openWorkplaceGraph } from '../public/atlas/workplace-worker.js';
 import { packCitySites } from '../public/atlas/city-routing.js';
@@ -16,7 +16,9 @@ function unpack(file) {
   const data = gunzipSync(readAsset(file));
   return data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength);
 }
-const buildingId = process.argv[2] ?? '101843289C';
+const args = process.argv.slice(2);
+const legacy = args.includes('--legacy');
+const buildingId = args.find(a => a !== '--legacy') ?? '101843289C';
 const { homes, metadata } = decodeCityHomes(unpack('city-homes.bin.gz'));
 const home = homes.find(h => h.id === buildingId);
 if (!home) throw Error('Building absent from the housing snapshot: ' + buildingId);
@@ -28,7 +30,7 @@ const parks = recreationPois.filter(p => p.recreationCategories.includes('park')
 const parkGeometry = parks.map(p => [p.id, p.accessPointIds, p.accessPoints]);
 const parkDigest = createHash('sha256').update(JSON.stringify(parkGeometry)).digest('hex');
 const parkEdition = 'espoo_park_pilot/' + parkDigest;
-const inputs = benchmarkInputs(home, metadata, catalogue.services);
+const inputs = benchmarkInputs(home, metadata, catalogue.services, legacy ? null : undefined);
 const personal = {
   profileId: 'everyday_plus_park_5_v1',
   weights: { ...EVERYDAY_BENCHMARK.weights, park: 5 },
@@ -45,12 +47,22 @@ const observations = { ...inputs.observations, park: {
   eligibilityVerified: Boolean(nearest), inventoryCoverage: 'partial', graphCoverage: 'unknown',
   evidenceId: parkEdition + '/' + (nearest?.id ?? 'unresolved')
 } };
-console.log(JSON.stringify({
-  schema: 'espoo-access-replay/v1', buildingId, originResolved: inputs.originResolved,
+const replay = {
+  schema: legacy ? 'espoo-access-replay/v1' : 'espoo-access-replay/v2', buildingId, originResolved: inputs.originResolved,
   housingVersion: metadata.version, graphVersion: metadata.graphVersion, serviceVersion: metadata.serviceVersion,
   parkEdition, eligibilityPolicy: 'accepted_catalogue_entries_v1',
-  coveragePolicy: 'uncertified_citywide_coverage_v1', observations,
+  coveragePolicy: legacy ? 'uncertified_citywide_coverage_v1' : coverageEdition, observations,
   benchmark: { profile: EVERYDAY_BENCHMARK, result: evaluateBenchmark(inputs) },
   personal: { profile: personal, result: scoreBuilding(prepareProfile(personal), observations,
     { ...inputs, measurementId: inputs.measurementId + '/' + parkEdition }) }
-}, null, 2));
+};
+if (legacy) {
+  for (const observation of Object.values(observations)) delete observation.diagnosticReason;
+  for (const { result } of [replay.benchmark, replay.personal]) {
+    for (const field of ['recordedCandidateScore', 'routeCoverage', 'routedWeightShare', 'missingWeightShare']) delete result[field];
+    for (const c of result.categoryContributions) {
+      for (const field of ['measured', 'routeStatus', 'certificateId']) delete c[field];
+    }
+  }
+}
+console.log(JSON.stringify(replay, null, 2));

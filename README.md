@@ -8,6 +8,8 @@ Kuinka pitkälle kotiovelta pääsee kävellen? Valitse espoolainen rakennus ja 
 
 The bundled edition covers 37,576 residential buildings. It uses a directed walking network and reviewed locations for groceries, pharmacies, public libraries, three school stages and rail. Bus stops and day care have separate weights. Routing and scoring run in the browser, and the map picks Finnish or English from the browser language. [Scoring and data sources](docs/walkability.md) · [How the walking network was built](docs/atlas-workplaces.md) · [Attribution](THIRD_PARTY_NOTICES.md)
 
+The city view reports measured walks, supported score ranges and an apartment-weighted comparison. The validation report includes case-level routing evidence, preference sensitivity, replay commands and public-view checks. [Scoring validation](docs/validation/README.md)
+
 ## Run locally
 
 With Node.js 22 or later, run `npm start` and open [the local map](http://127.0.0.1:4173/). The bundled map works immediately. Address lookups for workplaces and optional data refreshes contact their respective public sources.

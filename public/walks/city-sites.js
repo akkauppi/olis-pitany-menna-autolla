@@ -319,11 +319,12 @@ export function citySites(homes, osm, state, save, changed, focus, changeShoreAc
       return [...selection];
     },
     async export() {
-      const r = await cityCatchments(homes, sites, state.limit, [...selection], chosen);
+      const locations = sites.slice(), portfolio = [...selection];
+      const r = await cityCatchments(homes, locations, state.limit, portfolio, chosen);
       return {
         combined: { buildingUnits: r.union },
-        portfolio: [...selection],
-        locations: sites.map((s, i) => ({
+        portfolio,
+        locations: locations.map((s, i) => ({
           ...s,
           buildingUnits: r.counts[i],
           additionalOrUniqueUnits: r.additional[i]

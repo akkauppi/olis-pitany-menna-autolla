@@ -232,7 +232,7 @@ export function cityMap(container, { districts, homes, cells, cellSize = 250, on
         const cell = cells[i];
         if (!inView(cell.point, c, half)) continue;
         const [x, y] = c.screen(cell.point);
-        g.fillStyle = homesMode ? view.colourScale.colour(view.cellScores?.[i]) : '#c1c4b5';
+        g.fillStyle = homesMode ? view.colourScale.colour(view.cellResult?.(i)) : '#c1c4b5';
         g.fillRect(x - width / 2, y - width / 2, width, width);
         if (!homesMode && reached?.[i] > 0) {
           g.fillStyle = reachedColour;
@@ -248,7 +248,7 @@ export function cityMap(container, { districts, homes, cells, cellSize = 250, on
       const h = homes[i];
       const [x, y] = c.screen(h.point);
       g.fillStyle = homesMode
-        ? view.colourScale.colour(view.scores?.[i])
+        ? view.colourScale.colour(view.homeResult?.(i))
         : view.reachable?.has(i)
           ? reachedColour
           : '#b6b9ac';
@@ -398,7 +398,7 @@ export function cityMap(container, { districts, homes, cells, cellSize = 250, on
       canvas.height = h;
     }
     g.setTransform(ratio, 0, 0, ratio, 0, 0);
-    const close = isDetailed(c);
+    const close = isDetailed(c) || view.individualPercentiles;
     if (close !== detail) {
       detail = close;
       const layer = close
@@ -445,7 +445,7 @@ export function cityMap(container, { districts, homes, cells, cellSize = 250, on
     scaleBar(c);
   }
 
-  function pick(at, tolerance) {
+  function hitAt(at, tolerance) {
     const c = camera(),
       point = c.world(at),
       result = { point, homeIndex: null, cellIndex: null, siteId: null };
@@ -460,13 +460,12 @@ export function cityMap(container, { districts, homes, cells, cellSize = 250, on
           }
         }
       }
-      if (isDetailed(c)) {
+      if (isDetailed(c) || view.individualPercentiles) {
         const footprint = basemap.buildingAt(point);
         if (footprint !== null) {
           result.buildingId = footprint;
           result.homeIndex = homeIndices.get(footprint) ?? null;
-          onPick(result);
-          return;
+          return result;
         }
         let best = (tolerance / c.scale) ** 2;
         const r = tolerance / c.scale;
@@ -483,8 +482,9 @@ export function cityMap(container, { districts, homes, cells, cellSize = 250, on
         if (cell?.index >= 0) result.cellIndex = cell.index;
       }
     }
-    onPick(result);
+    return result;
   }
+  const pick = (at,tolerance) => onPick(hitAt(at,tolerance));
 
   const position = (e) => {
     const rect = canvas.getBoundingClientRect();
@@ -510,6 +510,7 @@ export function cityMap(container, { districts, homes, cells, cellSize = 250, on
     pointer = position(e);
     if (!pointers.has(e.pointerId)) {
       if (view.drop) schedule();
+      else if (view.mode === 'homes' && view.tooltip) canvas.title = view.tooltip(hitAt(pointer,6));
       return;
     }
     pointers.set(e.pointerId, pointer);
@@ -536,7 +537,7 @@ export function cityMap(container, { districts, homes, cells, cellSize = 250, on
   on('pointercancel', finish);
   on('lostpointercapture', finish);
   on('pointerleave', () => {
-    pointer = null;
+    pointer = null; canvas.removeAttribute('title');
     if (view.drop) schedule();
   });
   on(

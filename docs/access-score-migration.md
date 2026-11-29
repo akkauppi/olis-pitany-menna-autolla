@@ -1,5 +1,7 @@
 # Residential access scoring decision, 29 November 2026
 
+This is the historical research-preview decision. The public migration, current boarding-point evidence, updated Oittaa example and verification are documented in the [next-stage validation report](validation/README.md). Use the commands below for the original edition.
+
 A personal score evaluates a home under the household’s selected priorities. The fixed Everyday benchmark evaluates the same home under one published set of priorities. The Espoo percentile will compare a score with other apartments evaluated under the same preferences and measurement edition. A change to the comparison population can move the percentile while the first two quantities stay fixed.
 
 ## First implementation
@@ -30,7 +32,7 @@ The result carries lower and upper contribution points, the sum at each endpoint
 From the walking app repository run the following command. The optional argument is a registered building identifier. The output includes input distances, destination identifiers, coverage assumptions, weights, half-credit distances, dataset versions and per-category contributions for two profiles.
 
 ```sh
-node scripts/replay-access-score.mjs 101843289C > oittaa-access.json
+node scripts/replay-access-score.mjs --legacy 101843289C > oittaa-access.json
 ```
 
 The [frozen Oittaa replay](oittaa-access-replay.json) can be compared directly with the generated JSON.

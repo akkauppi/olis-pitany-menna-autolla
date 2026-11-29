@@ -178,3 +178,18 @@ test('Tapiola routes distinguish the public library entrance, the Kulttuuriaukio
     assert(check(sites.find((s) => s.id === nearest.id)));
   }
 });
+
+test('grouped forward paths and reverse multi-source distances use the same qualifying entrance, including duplicates', () => {
+  // The marker and entrance A are unreachable from the middle of this one-way street.
+  const entrances = [[0,1],[20,1],[20,1]];
+  const grouped=packCitySites([{id:'station',point:[1000,1000],accessPoints:entrances}]);
+  const independent=packCitySites(entrances.map((point,i)=>({id:'door'+i,point})));
+  const route=city.access([10,-2],grouped,true)[0];
+  assert.equal(route.distanceMm,13000);
+  assert.deepEqual(route.points,[[10,-2],[10,0],[20,0],[20,1]]);
+  const reverse=city.customDistances(homes,grouped);
+  assert.deepEqual([...reverse.distances],[3000,13000,1000,-1,-1]);
+  assert.deepEqual([...reverse.nearest],[0,0,0,-1,-1]);
+  assert.deepEqual([...reverse.distances],[...city.customDistances(homes,independent).distances]);
+  assert.equal(city.catchments(homes,grouped,13,['station']).union,15);
+});

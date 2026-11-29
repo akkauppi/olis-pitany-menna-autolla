@@ -63,6 +63,18 @@ class EndpointRules(unittest.TestCase):
             builder.driveway_direction(tags | {"oneway:foot": "-1"}, "backward")
         )
 
+    def test_resident_service_trial_only_uses_an_explicit_destination_road_and_preserves_restrictions(self):
+        road = {"highway": "service", "access": "destination"}
+        self.assertFalse(builder.driveway_direction(road, "forward"))
+        self.assertTrue(builder.driveway_direction(road, "forward", resident_service_roads=True))
+        for changes in (
+            {"access": "no"}, {"access": "private"}, {"service": "emergency_access"},
+            {"foot": "customers"}, {"foot:forward": "no"}, {"access:conditional": "private @ night"},
+            {"oneway:foot": "-1"}, {"motorroad": "yes"}, {"locked": "yes"},
+            {"location": "underground"}, {"highway": "living_street"},
+        ):
+            self.assertFalse(builder.driveway_direction(road | changes, "forward", resident_service_roads=True))
+
     def test_driveways_join_by_shared_nodes_respect_direction_and_stop_at_the_cap(self):
         # 0 is on the public core. Node -2 coincides with -1 but has a different OSM ID.
         points = {

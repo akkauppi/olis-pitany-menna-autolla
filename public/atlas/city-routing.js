@@ -90,8 +90,8 @@ export function buildCityRouting({ xy, offsets, from, length, origin, snap }) {
     if (cache) return cache;
     cache = sites.ids.map((id, i) => {
       const point = [sites.xy[2 * i], sites.xy[2 * i + 1]];
-      const entrances = sites.accessPoints?.get(i)?.map((p) => snap(p));
-      return { id, point, ...snap(point), entrances };
+      const points = sites.accessPoints?.get(i) ?? [point];
+      return { id, entrances: points.map(p => ({ point: p, ...snap(p) })) };
     });
     snapCache.set(sites, cache);
     return cache;
@@ -100,7 +100,7 @@ export function buildCityRouting({ xy, offsets, from, length, origin, snap }) {
   function catchment(homes, byNode, site, limit) {
     const hits = [];
     let count = 0;
-    const entrances = site.entrances ?? [site];
+    const entrances = site.entrances;
     shortDistances ??= new Float64Array(n).fill(Infinity);
     const queue = new MinHeap(), touched = [];
     for (const { node, connectorMm } of entrances) {
@@ -176,7 +176,7 @@ export function buildCityRouting({ xy, offsets, from, length, origin, snap }) {
     const nearest = new Int32Array(homes.nodes.length).fill(-1);
     const answer = { distances, nearest };
     const options = snappedSites(sites);
-    if (options.some((site) => site.node >= 0) && distances.length) {
+    if (options.length && distances.length) {
       const distance = new Float64Array(n).fill(Infinity),
         winner = new Int32Array(n).fill(-1);
       const queue = new MinHeap();
@@ -187,8 +187,9 @@ export function buildCityRouting({ xy, offsets, from, length, origin, snap }) {
         queue.push(v, cost);
       }
       for (let i = 0; i < options.length; i++) {
-        const s = options[i];
-        if (s.node >= 0) improve(s.node, s.connectorMm, i);
+        for (const entrance of options[i].entrances) {
+          if (entrance.node >= 0) improve(entrance.node, entrance.connectorMm, i);
+        }
       }
       while (queue.items.length) {
         const [v, cost] = queue.pop();
@@ -261,23 +262,29 @@ export function buildCityRouting({ xy, offsets, from, length, origin, snap }) {
     if (!validPoint(originPoint)) throw new Error('Invalid projected origin point.');
     const start = entry ?? snap(originPoint),
       options = snappedSites(sites);
-    const tree = start.node >= 0 && options.some((s) => s.node >= 0) ? pathsFrom(start.node, options) : null;
-    return options.map((s) => {
-      const d = tree?.distance[s.node];
-      const distanceMm = Number.isFinite(d) ? start.connectorMm + d + s.connectorMm : null;
-      if (!draw) return { id: s.id, distanceMm };
+    const targets = options.flatMap(site => site.entrances);
+    const tree = start.node >= 0 && targets.some(p => p.node >= 0) ? pathsFrom(start.node, targets) : null;
+    return options.map((site) => {
+      let arrival = null, best = Infinity;
+      for (const endpoint of site.entrances) {
+        if (endpoint.node < 0 || !tree) continue;
+        const cost = tree.distance[endpoint.node] + endpoint.connectorMm;
+        if (cost < best) { best = cost; arrival = endpoint; }
+      }
+      const distanceMm = arrival ? start.connectorMm + best : null;
+      if (!draw) return { id: site.id, distanceMm };
       const points = [];
       if (distanceMm !== null) {
-        for (let v = s.node; v !== -1; v = tree.previous[v])
+        for (let v = arrival.node; v !== -1; v = tree.previous[v])
           points.push([origin[0] + xy[2 * v] / 1000, origin[1] + xy[2 * v + 1] / 1000]);
         // Network vertices are still in reverse order. The entry path already
         // ends at start.node, so append only the preceding vertices here.
         if (entry) for (let i = entry.points.length - 2; i >= 0; i--) points.push(entry.points[i]);
         points.push([originPoint[0], originPoint[1]]);
         points.reverse();
-        points.push(s.point.slice());
+        points.push(arrival.point.slice());
       }
-      return { id: s.id, distanceMm, points };
+      return { id: site.id, distanceMm, points };
     });
   }
 

@@ -1,3 +1,4 @@
+import { checkAssetHash } from './housing-integrity.js';
 export const CITY_CATEGORIES = Object.freeze([
   'grocery',
   'pharmacy',
@@ -37,7 +38,8 @@ export function decodeCityHomes(buffer) {
     throw new Error('Incomplete or incompatible housing archive.');
   const columns = new Int32Array(buffer, start, fields * count);
   const ids = text.decode(new Uint8Array(buffer, start + columns.byteLength, metadata.idBytes)).split('\n');
-  if (ids.length !== count) throw new Error('Housing archive identifier count mismatch.');
+  if (ids.length !== count || ids.some(id => !id) || new Set(ids).size !== count)
+    throw new Error('Housing archive identifier mismatch.');
   const homes = new Array(count),
     [east, north] = metadata.coordOrigin;
   for (let i = 0; i < count; i++) {
@@ -45,7 +47,8 @@ export function decodeCityHomes(buffer) {
       nearest = new Array(groups);
     for (let g = 0; g < groups; g++) {
       const d = columns[(5 + g) * count + i];
-      distances[g] = d < 0 ? null : d;
+      if (d < -1) throw Error('Invalid negative route distance in housing archive.');
+      distances[g] = d === -1 ? null : d;
       nearest[g] = columns[(5 + groups + g) * count + i];
     }
     const connector = columns[4 * count + i];
@@ -97,7 +100,10 @@ export async function loadCityHomes() {
           new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))
         ).arrayBuffer();
       }
-      return decodeCityHomes(bytes);
+      const housing = decodeCityHomes(bytes);
+      const start = 12 + new DataView(bytes).getUint32(8, true);
+      await checkAssetHash(new Uint8Array(bytes, start), housing.metadata.payloadSha256, 'Housing matrix');
+      return housing;
     })().catch((error) => {
       loading = null;
       throw error;

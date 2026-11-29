@@ -48,13 +48,14 @@ try {
     await example.selectOption('#profile', 'family');
     await example.evaluate(() => {
       const key = 'espoo-walk-preferences-v1';
-      const prefs = JSON.parse(localStorage.getItem(key));
+      const prefs = JSON.parse(localStorage.getItem('espoo-city-preferences-v2'));
+      localStorage.removeItem('espoo-city-preferences-v2');
       const { primary, lowerSecondary, upperSecondary, ...rest } = prefs.weights;
       localStorage.setItem(key, JSON.stringify({ ...prefs, rule: 'threshold', weights: { ...rest, school: 5 } }));
     });
     for (const [id, expected] of [
-      ['101591243V', 62],
-      ['101591241T', 61]
+      ['101591243V', '45.6'],
+      ['101591241T', '44.8']
     ]) {
       await example.goto(url + '?building=' + id);
       await ready(example);
@@ -62,7 +63,7 @@ try {
       assert.equal(await example.inputValue('#rule'), 'smooth');
       assert.equal(
         await example.locator('#summary-score').textContent(),
-        'Espoo comparison · ' + expected + ' / 100'
+        'Mapped walking access · ' + expected + ' / 100'
       );
     }
     await example.goto(url + '?building=101572353H');
@@ -100,7 +101,7 @@ try {
     const school = example.getByRole('slider', { name: 'Primary school (grades 1–6)', exact: true });
     await example.waitForFunction(() => document.querySelector('.school-stages input').value === '1');
     await school.press('ArrowRight');
-    const prefs = () => example.evaluate(() => JSON.parse(localStorage.getItem('espoo-walk-preferences-v1')));
+    const prefs = () => example.evaluate(() => JSON.parse(localStorage.getItem('espoo-city-preferences-v2')));
     assert.deepEqual((await prefs()).schoolShares, [2, 1, 1]);
     assert.equal((await prefs()).weights.primary, 2.5);
     await example.selectOption('#calc-category', 'schools');
@@ -165,7 +166,7 @@ try {
     assert.equal(await example.inputValue('#rule'), 'threshold');
     await example.locator('#rule-help-title').click();
     assert.match(await example.locator('#rule-threshold-help').innerText(), /firm maximum/);
-    assert.equal(await example.locator('#summary-score').textContent(), 'Espoo comparison · 36 / 100');
+    assert.equal(await example.locator('#summary-score').textContent(), 'Mapped walking access · 9.5 / 100');
     await example.goto(url + '?pro=1&building=101843289C&lang=fi');
     await ready(example);
     await example.locator('#calc-title').click();
@@ -174,14 +175,14 @@ try {
     assert.match(await example.locator('#rule-threshold-help').innerText(), /ehdottomaan enimmäismatkaan/);
     assert.match(await example.locator('#rule-decay-help').innerText(), /lyhyempi matka on parempi/);
     const fixedBenchmark = await example.locator('#benchmark-preview').innerText();
-    assert.match(fixedBenchmark, /espoo_everyday_v1.*15–100/);
+    assert.match(fixedBenchmark, /espoo_everyday_v1.*15.*15–99,4/);
     await example.selectOption('#profile', 'everyday');
     assert.equal(await example.locator('#benchmark-preview').innerText(), fixedBenchmark);
     await example.waitForFunction(() => /41,7\s*%/.test(document.querySelector('#calc-rows tr')?.innerText));
     await example.goto(url + '?building=101843289C&lang=fi');
     await ready(example);
     assert.equal(await example.locator('#rule-help').isHidden(), true);
-    assert.equal(await example.locator('#benchmark-preview').isHidden(), true);
+    assert.equal(await example.locator('#benchmark-preview').getAttribute('hidden'), null);
     await example.locator('#recreation-title').click();
     const parkRoute = example.locator('#route-choices button').filter({ hasText: 'Lähin tarkistettu puisto' });
     await parkRoute.click();
@@ -291,11 +292,11 @@ try {
     'Katso, mihin kodista pääsee kävellen Espoossa.'
   );
   assert.equal(await p.inputValue('#rule'), 'smooth');
-  assert.equal(await p.inputValue('#colour-mode'), 'relative');
+  assert.equal(await p.inputValue('#colour-mode'), 'fixed');
   assert((await p.locator('#colour-key .swatch').count()) > 3);
   const baselineMean = await p.locator('#area-mean').innerText();
   await p.selectOption('#colour-mode', 'fixed');
-  await p.waitForFunction(() => document.getElementById('colour-key').textContent.includes('81–100'));
+  await p.waitForFunction(() => document.getElementById('colour-key').textContent.includes('>80–100'));
   assert.equal(await p.locator('#area-mean').innerText(), baselineMean);
   await p.selectOption('#colour-mode', 'relative');
   await p.selectOption('#city-district', { label: 'Leppävaara' });
@@ -317,11 +318,11 @@ try {
   assert.match(await p.locator('#route-choices').innerText(), /Ruokakaupat/);
   const rankedScore = await p.locator('#summary-score').textContent();
   const rawScore = await p.locator('#area-mean').textContent();
-  assert.match(rankedScore, /^Espoo-vertailu · /);
-  assert.match(rawScore, /^Saavutettavuus · /);
+  assert.match(rankedScore, /^Espoon prosenttipiste/);
+  assert.match(rawScore, /Kartoitettujen reittien pisteet/);
   await p.selectOption('#colour-mode', 'fixed');
-  await p.waitForFunction((s) => document.querySelector('#summary-score').textContent === s, rawScore);
-  assert.equal(await p.locator('#area-mean').textContent(), rankedScore);
+  await p.waitForFunction(() => document.querySelector('#summary-score').textContent.startsWith('Kartoitettujen reittien pisteet'));
+  assert.match(await p.locator('#area-mean').textContent(),/Mahdollinen pisteväli/);
   await p.selectOption('#colour-mode', 'relative');
   await p.locator('.route-choice').first().click();
   assert.equal(await p.locator('.route-choice').first().getAttribute('aria-pressed'), 'true');

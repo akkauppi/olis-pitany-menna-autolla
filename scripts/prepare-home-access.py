@@ -177,9 +177,11 @@ def propagate(seeds, offsets, upstream, lengths):
     return best, towards
 
 
-def driveway_direction(tags, direction):
+def driveway_direction(tags, direction, *, resident_service_roads=False):
     """Infer resident egress on a mapped outdoor driveway with no contrary access evidence."""
-    if tags.get("highway") != "service" or tags.get("service") != "driveway":
+    unclassified_destination = (resident_service_roads and not tags.get("service")
+                                and tags.get("access") == "destination")
+    if tags.get("highway") != "service" or (tags.get("service") != "driveway" and not unclassified_destination):
         return False
     permission = (
         tags.get("foot:" + direction)
@@ -266,7 +268,7 @@ def inferred_exits(
     return paths
 
 
-def build(pbf, node_ids, graph_file, output):
+def build(pbf, node_ids, graph_file, output, *, resident_service_roads=False):
     meta, ids, coords, offsets, upstream, lengths = read_graph(graph_file, node_ids)
     with pbf.open("rb") as stream:
         if hashlib.file_digest(stream, "sha256").hexdigest() != meta["sourceSha256"]:
@@ -340,8 +342,8 @@ def build(pbf, node_ids, graph_file, output):
             endpoint_direction(tags, "forward"),
             endpoint_direction(tags, "backward"),
         )
-        out = forward or driveway_direction(tags, "forward")
-        back = backward or driveway_direction(tags, "backward")
+        out = forward or driveway_direction(tags, "forward", resident_service_roads=resident_service_roads)
+        back = backward or driveway_direction(tags, "backward", resident_service_roads=resident_service_roads)
         if not (out or back):
             continue
         pts = [point(ref) for ref in way.nodes]
@@ -415,6 +417,7 @@ def build(pbf, node_ids, graph_file, output):
                 "restrictedWays": len({p["ways"][0] for p in paths.values()}),
                 "method": "Shortest directed path on the original isolated public component and one explicitly destination-permitted OSM way to the largest public weak component. Generic access=destination applies only to footway, path, steps or pedestrian; other supported classes require explicit foot access. Shared OSM vertices are required at both ends. The housing archive applies a 250 m total cap including the initial straight connector. This modeled first leg is fixed independently of the final destination.",
                 "fallbackMethod": "If ordinary routing and the explicit single-way first leg fail, follow shared OSM vertices on mapped outdoor driveways and destination-access ways to the public core. Respect pedestrian direction, blocked nodes and access restrictions. Resident egress is inferred. Maximum complete first leg 250 m.",
+                **({"residentEgressPolicy": "destination_service_road_trial_v1"} if resident_service_roads else {}),
                 "paths": paths,
                 "fallbackPaths": fallback,
             },
@@ -436,5 +439,7 @@ if __name__ == "__main__":
         "--graph", type=Path, default=ROOT / "public/atlas/espoo-walk.bin.gz"
     )
     p.add_argument("--out", type=Path, default=ROOT / "public/atlas/home-access.json")
+    p.add_argument("--resident-service-roads", action="store_true",
+                   help="Trial resident egress along mapped unclassified, destination-access service roads.")
     opts = p.parse_args()
-    build(opts.pbf, opts.node_ids, opts.graph, opts.out)
+    build(opts.pbf, opts.node_ids, opts.graph, opts.out, resident_service_roads=opts.resident_service_roads)
