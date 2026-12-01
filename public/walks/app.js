@@ -11,6 +11,7 @@ import { colourKey, displayScore, scoreReading, showRating } from './colour-key.
 import { scoreMap } from './map.js';
 import { showCalculation } from './score-breakdown.js';
 import { setupJobs } from './jobs.js';
+import { walkingPaces } from './weekly-walks.js';
 
 import {
   $,
@@ -156,6 +157,8 @@ function copy() {
     $('method-copy').innerHTML = `<h2 id="method-heading">${t('How we estimate walking','Näin kävelymatka arvioidaan')}</h2>
       <p>${t('Each trip follows the walking network from home to the nearest mapped destination. We count the same distance for the return. Minutes depend on your walking speed. Rail and bus trips include only the walk to the stop and back.', 'Matka kulkee kävelyverkkoa pitkin kotoa lähimpään kartoitettuun kohteeseen. Paluumatkalle lasketaan sama pituus. Aika riippuu valitusta kävelynopeudesta. Joukkoliikennematkasta mukaan lasketaan vain kävely pysäkille ja takaisin.')}</p>
       <p>${t('Each registered apartment counts once. The percentages include apartments with a mapped route for every trip in your week. A map tile shows what share of those apartments fits your budget.', 'Jokainen rekisteröity asunto lasketaan kerran. Prosenttiosuuksissa ovat mukana asunnot, joista on kartoitettu reitti viikkosi jokaiseen kohteeseen. Karttaruutu näyttää, kuinka suuri osa näistä asunnoista mahtuu viikkorajaasi.')}</p>
+      <details><summary>${t('Walking paces','Kävelytahdit')}</summary><ul>${walkingPaces.map(pace =>
+        `<li>${t(pace.en,pace.fi)} · ${fmt(pace.speed)} km/h</li>`).join('')}</ul></details>
       <a href="./data-sources.html?lang=${lang}">${entries['data-sources']}</a>`;
     return;
   }

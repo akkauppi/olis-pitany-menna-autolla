@@ -55,16 +55,22 @@
                 <div id="register-matches"></div>
               </form>
               <div id="site-search-box" hidden></div>
-              <details id="week-editor" hidden>
-                <summary><strong id="week-editor-title"></strong><span id="week-editor-summary"></span></summary>
-                <div class="week-editor-body">
-                  <h3 id="week-trips-title"></h3>
-                  <div id="week-trips"></div>
-                  <label for="week-add" class="week-sr" id="week-add-label"></label><select id="week-add"></select>
-                  <label class="week-pace" for="week-speed"><span id="week-speed-label"></span><output id="week-speed-value" for="week-speed"></output></label>
-                  <input id="week-speed" type="range" min="2" max="8" step="0.1" value="4.8">
-                </div>
-              </details>
+              <section id="week-routine" hidden aria-labelledby="week-profile-label">
+                <label id="week-profile-label" for="week-profile"></label>
+                <select id="week-profile"></select>
+                <details id="week-editor">
+                  <summary><strong id="week-editor-title"></strong><span id="week-editor-summary"></span></summary>
+                  <div class="week-editor-body">
+                    <h3 id="week-trips-title"></h3>
+                    <div id="week-trips"></div>
+                    <label for="week-add" class="week-sr" id="week-add-label"></label><select id="week-add"></select>
+                    <fieldset id="week-pace">
+                      <legend id="week-pace-label"></legend>
+                      <div id="week-pace-options"></div>
+                    </fieldset>
+                  </div>
+                </details>
+              </section>
               <details id="map-options">
                 <summary><span id="options-label"></span><small id="options-current"></small></summary>
                 <div class="options-body">

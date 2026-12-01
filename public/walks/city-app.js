@@ -743,7 +743,7 @@ export async function startCity(picker) {
     if (!housing) $('map-title').closest('.score-cap').hidden = false;
     const showWeek = weekly && housing;
     document.body.classList.toggle('weekly-homes',showWeek);
-    $('week-editor').hidden = $('week-chart').hidden = $('week-map-key').hidden = !showWeek;
+    $('week-routine').hidden = $('week-chart').hidden = $('week-map-key').hidden = !showWeek;
     if (!showWeek) $('week-cell').hidden = true;
     if (weekly) {
       $('limit-label').textContent = t('Walking limit','Kävelymatkan raja');

@@ -2,9 +2,9 @@
 
 *Espoolainen hypoteesi, testattuna rakennus kerrallaan.*
 
-Kuinka paljon kävelisit viikossa eri puolilla Espoota? Valitse kohteet ja käyntikerrat, säädä kävelynopeutta ja siirrä viikkorajaa jakaumassa. Kartta näyttää, missä viikon kävelyt mahtuvat valitsemaasi aikaan tai matkaan. Hae osoite nähdäksesi reitit kotiovelta. [Avaa kartta suomeksi](https://akkauppi.github.io/olis-pitany-menna-autolla/?lang=fi)
+Kuinka paljon kävelisit viikossa eri puolilla Espoota? Kokeile esimerkkiviikkoa tai kokoa omasi. Voit vaihtaa kävelytahtia ja siirtää viikkorajaa jakaumassa. Kartta näyttää, missä viikon kävelyt mahtuvat valitsemaasi aikaan tai matkaan. Hae osoite nähdäksesi reitit kotiovelta. [Avaa kartta suomeksi](https://akkauppi.github.io/olis-pitany-menna-autolla/?lang=fi)
 
-**Should’ve taken the car?** Set your weekly trips and walking speed, then drag a time or distance budget across the histogram. The map shows the share of apartments within budget in each cell. Choose a home for its weekly total and one-way walks. [Open the map in English](https://akkauppi.github.io/olis-pitany-menna-autolla/?lang=en)
+**Should’ve taken the car?** Pick an example week or set your own trips, choose a walking pace, then drag a time or distance budget across the histogram. The map shows the share of apartments within budget in each cell. Choose a home for its weekly total and one-way walks. [Open the map in English](https://akkauppi.github.io/olis-pitany-menna-autolla/?lang=en)
 
 The Pro view includes household profiles, service weights, score ranges, apartment percentiles, exports and neighbourhood studies. [Open Pro](https://akkauppi.github.io/olis-pitany-menna-autolla/?lang=en&pro=1)
 

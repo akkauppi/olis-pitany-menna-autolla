@@ -65,17 +65,31 @@ try {
     await page.waitForFunction(mapBlueMatches,false);
     await page.locator('#week-budget').fill('120');await page.locator('#week-budget').press('Tab');
     await expectCount('83,412');
+    const profile=page.getByRole('combobox',{name:'My week',exact:true});
+    assert.equal(await profile.inputValue(),'rail-two');
+    assert.equal(await page.getByRole('radio').count(),4);
+    assert(await page.getByRole('radio',{name:'Steady walk'}).isChecked());
+    for (const [id,count] of [['rail-five','38,292'],['bus-five','125,315'],['school','44,167'],
+      ['daycare','40,806'],['local','118,220'],['outdoors','58,513'],['rail-two','83,412']]) {
+      await profile.selectOption(id);
+      await expectCount(count);
+    }
     const moreRail=page.getByRole('button',{name:'Add one trip · Train, metro or tram'});
     for(let i=0;i<3;i++) await moreRail.click();
     await expectCount('38,292');
+    assert.equal(await profile.inputValue(),'custom');
+    await profile.selectOption('local');await expectCount('118,220');
+    await page.reload();await ready(page);
+    assert.equal(await profile.inputValue(),'local');
+    await profile.selectOption('custom');await expectCount('38,292');
     await page.getByRole('button',{name:'Kilometres',exact:true}).click();
     await page.waitForFunction(()=>Number(document.querySelector('#week-budget').value)===9.6);
     await expectCount('38,292');
-    await page.locator('#week-speed').fill('3');
+    await page.getByRole('radio',{name:'Slow stroll'}).check();
     await expectCount('38,292');
     await page.getByRole('button',{name:'Minutes',exact:true}).click();
-    await page.waitForFunction(()=>Number(document.querySelector('#week-budget').value)===192);
-    await page.locator('#week-speed').fill('6');
+    await page.waitForFunction(()=>Number(document.querySelector('#week-budget').value)===240);
+    await page.getByRole('radio',{name:'Brisk walk'}).check();
     await page.waitForFunction(()=>document.querySelector('#week-within-total').textContent!=='38,292');
     await page.goto(url+'?building=101591241T');
     await ready(page);
@@ -99,7 +113,15 @@ try {
     assert.equal(await page.locator('html').getAttribute('lang'),'fi');
     assert.equal(await page.locator('#week-editor').evaluate(d=>d.open),false);
     assert(await page.locator('#week-chart').isVisible());
+    const viikko=page.getByRole('combobox',{name:'Oma viikko',exact:true});
+    assert(await viikko.isVisible());
+    await viikko.selectOption('daycare');
+    assert.equal(await page.locator('#week-editor').evaluate(d=>d.open),false);
     await page.locator('#week-editor summary').click();
+    assert(await page.getByRole('radio',{name:'Reippaasti'}).isChecked());
+    assert.match(await page.locator('#week-trips').innerText(),/Päiväkoti/);
+    await page.getByRole('radio',{name:'Tasaista tahtia'}).check();
+    assert.equal(await viikko.inputValue(),'daycare');
     await page.selectOption('#week-add','park');
     await page.waitForFunction(()=>document.querySelector('#week-trips').textContent.includes('Puisto'));
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));

@@ -16,6 +16,10 @@ import {
   weeklyPopulation,
   weeklyKilometres,
   weekPreferences,
+  weekProfiles,
+  walkingPaces,
+  chooseWeekProfile,
+  setTripCount,
   histogramExtent,
   regularBins,
   splitWeek,
@@ -61,9 +65,10 @@ const palette = Array.from({ length: 101 }, (_, i) => {
   return 'rgb(' + [mix(188, 48), mix(102, 71), mix(55, 173)].join(',') + ')';
 });
 const language = {
-  'week-editor-title': t('My week', 'Oma viikko'),
+  'week-profile-label': t('My week', 'Oma viikko'),
+  'week-editor-title': t('Trips and pace', 'Matkat ja tahti'),
   'week-trips-title': t('Round trips per week', 'Edestakaisia matkoja viikossa'),
-  'week-speed-label': t('Walking speed', 'Kävelynopeus'),
+  'week-pace-label': t('Walking pace', 'Kävelytahti'),
   'week-add-label': t('Add a destination', 'Lisää kohde'),
   'week-chart-title': t('Weekly walking in Espoo', 'Viikon kävelyt Espoossa'),
   'week-budget-label': t('Weekly budget', 'Viikkoraja'),
@@ -120,12 +125,34 @@ export function setupWeek(homes, cells, state, schedule) {
       extent = 0;
       edit();
     };
-  $('week-speed').value = prefs.speed;
-  $('week-speed').oninput = (e) => {
-    prefs.speed = Number(e.target.value);
-    extent = 0;
+  const picker = $('week-profile');
+  const examples = document.createElement('optgroup');
+  examples.label = t('Example weeks', 'Esimerkkiviikot');
+  for (const [id, profile] of Object.entries(weekProfiles)) {
+    examples.append(new Option(t(profile.en, profile.fi), id));
+  }
+  const personal = new Option('', 'custom');
+  picker.append(examples, personal);
+  picker.onchange = () => {
+    chooseWeekProfile(prefs, picker.value);
+    if (prefs.profile === 'custom') $('week-editor').open = true;
     edit();
   };
+  for (const pace of walkingPaces) {
+    const label = document.createElement('label');
+    const radio = document.createElement('input');
+    radio.type = 'radio';
+    radio.name = 'walking-pace';
+    radio.value = pace.speed;
+    radio.checked = prefs.speed === pace.speed;
+    radio.onchange = () => {
+      prefs.speed = pace.speed;
+      extent = 0;
+      edit();
+    };
+    label.append(radio, t(pace.en, pace.fi));
+    $('week-pace-options').append(label);
+  }
   $('week-add').onchange = (e) => {
     const id = e.target.value;
     if (!id) return;
@@ -135,7 +162,7 @@ export function setupWeek(homes, cells, state, schedule) {
       $('jobs').querySelector('.job-row:not(:has(.clear:enabled)) .job-query')?.focus();
       return;
     }
-    prefs.trips[id] = 1;
+    setTripCount(prefs, id, 1);
     edit();
     requestAnimationFrame(() => inputRows.get(id)?.querySelector('button:last-child')?.focus());
   };
@@ -200,6 +227,11 @@ export function setupWeek(homes, cells, state, schedule) {
     else e.target.value = Number(prefs.budget.toFixed(2));
   };
   function editor(available) {
+    picker.value = prefs.profile;
+    personal.text =
+      prefs.profile === 'custom' || prefs.customTrips
+        ? t('My custom week', 'Oma muokattu viikko')
+        : t('Build my own week…', 'Koosta oma viikko…');
     const entries = Object.entries(available).filter(([id]) => Object.hasOwn(prefs.trips, id));
     const signature = JSON.stringify([available, entries.map(([id]) => id)]);
     if (signature !== lastEditor) {
@@ -227,7 +259,7 @@ export function setupWeek(homes, cells, state, schedule) {
             ' · ' +
             label;
           btn.onclick = () => {
-            prefs.trips[id] = Math.max(0, Math.min(99, prefs.trips[id] + delta));
+            setTripCount(prefs, id, Math.max(0, Math.min(99, prefs.trips[id] + delta)));
             edit();
           };
           if (delta > 0) stepper.append(number);
@@ -250,8 +282,6 @@ export function setupWeek(homes, cells, state, schedule) {
     }
     const trips = entries.reduce((sum, [id]) => sum + prefs.trips[id], 0);
     $('week-editor-summary').textContent = fmt(trips) + ' ' + t('trips / week', 'matkaa / vko');
-    $('week-speed-value').textContent = decimal.format(prefs.speed) + ' km/h';
-    $('week-speed').setAttribute('aria-valuetext', $('week-speed-value').textContent);
   }
   function calculate(sources, revision) {
     const available = { ...names, ...Object.fromEntries(state.jobs.map((j) => [j.id, j.name])) };
@@ -531,7 +561,7 @@ export function setupWeek(homes, cells, state, schedule) {
     );
   }
   function includeWorkplace(id) {
-    prefs.trips[id] ||= 1;
+    if (!prefs.trips[id]) setTripCount(prefs, id, 1);
     $('week-editor').open = true;
     edit();
     requestAnimationFrame(() => inputRows.get(id)?.querySelector('button:last-child')?.focus());

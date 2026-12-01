@@ -2,7 +2,23 @@
 
 ## Weekly walks
 
-The public city map starts with three grocery visits and two visits to the nearest train, metro or tram stop per week, a walking speed of 4.8 km/h and a 120-minute weekly budget. Each visit uses twice the measured outbound walking distance. The weekly distance is the sum of those round trips. Weekly minutes equal kilometres × 60 / walking speed in km/h. Public transport journeys include only the walk between home and the stop.
+The public city map starts with the two-day rail routine, a steady walking pace and a 120-minute weekly budget. Each example adds the trips below to three grocery visits per week.
+
+| Example week | Additional round trips from home |
+| --- | --- |
+| Rail to work · 2 days | 2 to the nearest train, metro or tram stop |
+| Rail to work · 5 days | 5 to the nearest train, metro or tram stop |
+| Bus to work · 5 days | 5 to the nearest bus stop |
+| Shops and library | 1 to the library |
+| Primary school mornings | 5 to primary school, one morning trip per weekday |
+| Day-care drop-off and pickup | 10 to day care, going out from home for drop-off and again for pickup on each weekday |
+| Parks and the seashore | 3 to a park and 1 to the seashore |
+
+These are editable examples. Changing a destination or its frequency creates a custom week. The profile picker restores that week after trying the examples. Pace and budget apply across all profiles.
+
+The four paces correspond to 2.4 km/h (slow stroll), 3.6 km/h (easy walk), 4.8 km/h (steady walk) and 6 km/h (brisk walk). An earlier saved speed maps to its closest pace.
+
+Each visit uses twice the measured outbound walking distance. The weekly distance is the sum of those round trips. Weekly minutes equal kilometres × 60 / walking speed in km/h. Public transport journeys include only the walk between home and the stop.
 
 The histogram counts registered apartments with a route for every active trip. It shows missing routes separately. The last bar collects walks beyond the labelled axis limit. Buildings and apartments on the budget line count as within budget. Each 250 m cell shows the share of its apartments with complete routes that fit the budget. A selected building or test pin uses the same calculation. Pins add no apartments to the distribution.
 

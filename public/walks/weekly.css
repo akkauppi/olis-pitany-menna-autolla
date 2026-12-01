@@ -44,13 +44,14 @@
   overflow: hidden;
   clip-path: inset(50%);
 }
-#week-editor {
+#week-routine {
   margin: 18px 0 0;
+  padding-top: 12px;
   border-top: 1px solid var(--ink);
 }
 #week-editor summary {
   cursor: pointer;
-  padding: 12px 0;
+  padding: 9px 0;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -59,9 +60,19 @@
 #week-editor summary::-webkit-details-marker {
   display: none;
 }
-#week-editor-title {
+.score-panel #week-profile-label {
+  display: block;
   font: 800 24px/1 var(--display);
   text-transform: uppercase;
+}
+.score-panel #week-profile {
+  margin: 8px 0 0;
+  font-weight: 650;
+}
+#week-editor-title {
+  font:
+    650 13px/1.35 Inter,
+    sans-serif;
 }
 #week-editor-summary {
   margin-left: auto;
@@ -82,7 +93,7 @@
   padding: 3px 0 14px;
 }
 #week-trips-title,
-.week-pace {
+#week-pace legend {
   font:
     650 13px/1.4 Inter,
     sans-serif;
@@ -126,20 +137,55 @@
   margin: 7px 0 17px;
   color: var(--blue);
 }
-.week-pace {
+#week-pace {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+#week-pace legend {
+  padding: 0;
+}
+#week-pace-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+  margin-top: 7px;
+}
+#week-pace-options label {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  gap: 7px;
+  padding: 6px 8px;
+  min-height: 36px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--paper);
+  line-height: 1.25;
+  cursor: pointer;
 }
-#week-speed-value {
-  font-variant-numeric: tabular-nums;
+#week-pace-options label:has(:checked) {
+  border-color: var(--blue);
+  color: var(--blue);
+  font-weight: 650;
 }
-#week-speed {
-  width: 100%;
-  margin: 6px 0 0;
-  min-height: 25px;
+#week-pace-options label:focus-within {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+#week-pace-options input[type='radio'] {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
   accent-color: var(--blue);
+}
+@media (pointer: coarse) {
+  #week-pace-options label {
+    min-height: 44px;
+  }
 }
 #week-chart {
   --within: #3047ad;
@@ -460,7 +506,7 @@
   }
 }
 @media (max-width: 900px) {
-  #week-editor {
+  #week-routine {
     grid-column: 1/-1;
     margin: 0;
   }
@@ -492,7 +538,7 @@
   #week-totals {
     font-size: 11px;
   }
-  #week-editor-title {
+  .score-panel #week-profile-label {
     font-size: 20px;
   }
   #week-editor summary {

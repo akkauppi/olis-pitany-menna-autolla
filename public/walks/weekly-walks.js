@@ -1,24 +1,95 @@
 // Distances in the routing archive are millimetres. A visit includes the walk back.
-export const defaultTrips = { grocery: 3, rail: 2 };
+// Keeping groceries at three visits makes the other parts of each example week comparable.
+export const weekProfiles = {
+  'rail-two': {
+    en: 'Rail to work · 2 days',
+    fi: 'Raiteilla töihin · 2 päivää',
+    trips: { grocery: 3, rail: 2 }
+  },
+  'rail-five': {
+    en: 'Rail to work · 5 days',
+    fi: 'Raiteilla töihin · 5 päivää',
+    trips: { grocery: 3, rail: 5 }
+  },
+  'bus-five': { en: 'Bus to work · 5 days', fi: 'Bussilla töihin · 5 päivää', trips: { grocery: 3, bus: 5 } },
+  local: { en: 'Shops and library', fi: 'Kauppa ja kirjasto', trips: { grocery: 3, library: 1 } },
+  school: { en: 'Primary school mornings', fi: 'Aamukävelyt alakouluun', trips: { grocery: 3, primary: 5 } },
+  daycare: {
+    en: 'Day-care drop-off and pickup',
+    fi: 'Päiväkodin viennit ja haut',
+    trips: { grocery: 3, kindergarten: 10 }
+  },
+  outdoors: {
+    en: 'Parks and the seashore',
+    fi: 'Puistot ja merenranta',
+    trips: { grocery: 3, park: 3, sea: 1 }
+  }
+};
+const defaultProfile = 'rail-two';
+export const defaultTrips = weekProfiles[defaultProfile].trips;
+
+export const walkingPaces = [
+  { en: 'Slow stroll', fi: 'Hiljalleen', speed: 2.4 },
+  { en: 'Easy walk', fi: 'Rauhallisesti', speed: 3.6 },
+  { en: 'Steady walk', fi: 'Tasaista tahtia', speed: 4.8 },
+  { en: 'Brisk walk', fi: 'Reippaasti', speed: 6 }
+];
+
 export const toWalkUnit = (km, unit, speed) => (unit === 'km' ? km : (km * 60) / speed);
 export const toKilometres = (value, unit, speed) => (unit === 'km' ? value : (value * speed) / 60);
 
+function savedTrips(value, categories) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+  return Object.fromEntries(
+    Object.entries(value).filter(
+      ([id, count]) => categories.includes(id) && Number.isInteger(count) && count >= 0 && count <= 99
+    )
+  );
+}
+
 export function weekPreferences(saved, categories) {
-  const available = new Set(categories);
-  const trips =
-    saved?.trips && typeof saved.trips === 'object' && !Array.isArray(saved.trips)
-      ? Object.fromEntries(
-          Object.entries(saved.trips).filter(
-            ([id, n]) => available.has(id) && Number.isInteger(n) && n >= 0 && n <= 99
-          )
-        )
-      : { ...defaultTrips };
+  const preferred =
+    typeof saved?.profile === 'string' && Object.hasOwn(weekProfiles, saved.profile)
+      ? saved.profile
+      : defaultProfile;
+  const preset = weekProfiles[preferred].trips;
+  const trips = savedTrips(saved?.trips, categories) ?? { ...preset };
+  // Older saves only stored trip counts. Preserve hand-edited and deliberately empty weeks.
+  const matches =
+    Object.keys(trips).length === Object.keys(preset).length &&
+    Object.entries(preset).every(([id, count]) => trips[id] === count);
+  const profile = matches && saved?.profile !== 'custom' ? preferred : 'custom';
+  const previous = Number.isFinite(saved?.speed) && saved.speed >= 2 && saved.speed <= 8 ? saved.speed : 4.8;
+  const pace = walkingPaces.reduce((closest, pace) =>
+    Math.abs(pace.speed - previous) < Math.abs(closest.speed - previous) ? pace : closest
+  );
   return {
     trips,
-    speed: Number.isFinite(saved?.speed) && saved.speed >= 2 && saved.speed <= 8 ? saved.speed : 4.8,
+    profile,
+    customTrips: profile === 'custom' ? null : savedTrips(saved?.customTrips, categories),
+    speed: pace.speed,
     unit: saved?.unit === 'km' ? 'km' : 'min',
     budget: Number.isFinite(saved?.budget) && saved.budget >= 0 && saved.budget <= 1e6 ? saved.budget : 120
   };
+}
+
+export function chooseWeekProfile(prefs, profile) {
+  if (prefs.profile === profile) return;
+  if (profile === 'custom') {
+    prefs.trips = prefs.customTrips ?? {};
+    prefs.customTrips = null;
+  } else {
+    if (!Object.hasOwn(weekProfiles, profile)) return;
+    if (prefs.profile === 'custom') prefs.customTrips = prefs.trips;
+    prefs.trips = { ...weekProfiles[profile].trips };
+  }
+  prefs.profile = profile;
+}
+
+export function setTripCount(prefs, id, count) {
+  prefs.trips[id] = count;
+  prefs.profile = 'custom';
+  prefs.customTrips = null;
 }
 
 export function weeklyKilometres(home, visits, index) {
