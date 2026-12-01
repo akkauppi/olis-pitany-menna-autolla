@@ -33,7 +33,7 @@ export async function loadGeography() {
 }
 export function appURL(file) {
   const u = new URL(file, location.href);
-  for (const key of ['area', 'lang', 'pro']) {
+  for (const key of ['area', 'lang', 'geek']) {
     const v = new URL(location.href).searchParams.get(key);
     if (v) u.searchParams.set(key, v);
   }

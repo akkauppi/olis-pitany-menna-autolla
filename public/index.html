@@ -58,18 +58,20 @@
               <section id="week-routine" hidden aria-labelledby="week-profile-label">
                 <label id="week-profile-label" for="week-profile"></label>
                 <select id="week-profile"></select>
-                <details id="week-editor">
-                  <summary><strong id="week-editor-title"></strong><span id="week-editor-summary"></span></summary>
-                  <div class="week-editor-body">
-                    <h3 id="week-trips-title"></h3>
-                    <div id="week-trips"></div>
-                    <label for="week-add" class="week-sr" id="week-add-label"></label><select id="week-add"></select>
-                    <fieldset id="week-pace">
-                      <legend id="week-pace-label"></legend>
-                      <div id="week-pace-options"></div>
-                    </fieldset>
+                <fieldset id="week-pace">
+                  <legend id="week-pace-label"></legend>
+                  <div id="week-pace-options"></div>
+                </fieldset>
+                <a class="week-jump" id="week-edit-trips" href="#week-targets"></a>
+                <section id="week-targets" aria-labelledby="week-trips-title" tabindex="-1" hidden>
+                  <div class="trip-heading"><h3 id="week-trips-title"></h3><span id="week-editor-summary"></span></div>
+                  <div id="week-trips"></div>
+                  <div class="trip-actions">
+                    <button class="textlink" id="week-add-job" type="button"></button>
+                    <button class="textlink" id="week-places" type="button"></button>
                   </div>
-                </details>
+                  <a class="week-jump" id="week-show-chart" href="#week-chart"></a>
+                </section>
               </section>
               <details id="map-options">
                 <summary><span id="options-label"></span><small id="options-current"></small></summary>
@@ -141,9 +143,9 @@
                 </div>
                 <div class="score-metrics"><span id="summary-score"></span><span id="area-mean"></span></div>
               </div>
-              <section id="week-chart" aria-labelledby="week-chart-title" hidden>
+              <section id="week-chart" tabindex="-1" aria-labelledby="week-chart-title" hidden>
                 <div class="week-chart-head"><h2 id="week-chart-title"></h2>
-                  <div id="week-units" role="group"><button id="week-unit-min" type="button"></button><button id="week-unit-km" type="button"></button></div>
+                  <div id="week-units" class="week-switch" role="group"><button id="week-unit-min" type="button"></button><button id="week-unit-km" type="button"></button></div>
                 </div>
                 <div class="week-chart-grid">
                   <div id="week-chart-body">
@@ -173,8 +175,21 @@
                   </div>
                 </div>
               </section>
+              <section id="week-map-colours" aria-labelledby="week-colours-title" hidden>
+                <div class="week-map-switch"><strong id="week-colours-title"></strong>
+                  <div class="week-switch" role="group" aria-labelledby="week-colours-title">
+                    <button id="week-colour-cutoff" type="button"></button><button id="week-colour-histogram" type="button"></button>
+                  </div>
+                </div>
+                <div id="week-map-key" hidden><span id="week-map-caption"></span>
+                  <span class="week-map-ramp"><span id="week-map-low"></span><i></i><span id="week-map-high"></span></span>
+                </div>
+              </section>
               <div class="map-surface">
                 <div id="score-map"></div>
+                <div class="map-share-actions">
+                  <button type="button" id="share-map" hidden></button><a id="my-map-link" hidden></a>
+                </div>
                 <div class="map-buttons">
                   <button id="s-minus">−</button><button id="s-fit"></button><button id="s-plus">+</button>
                 </div>
@@ -184,7 +199,6 @@
                 <span>· Espoo · HSY ·</span><span id="water-credit"></span>
                 <a id="data-sources" href="./data-sources.html">Data and licences</a>
               </div>
-              <div id="week-map-key" hidden><span id="week-map-caption"></span><span>0%</span><i></i><span>100%</span></div>
               <p id="week-cell" hidden></p>
               <div class="map-key">
                 <div class="key-setting">
@@ -297,6 +311,13 @@
         </footer>
       </div>
     </main>
+    <dialog id="share-dialog" aria-labelledby="share-title">
+      <div class="share-heading"><h2 id="share-title"></h2><button type="button" id="share-close">×</button></div>
+      <label id="share-full-option" hidden><input id="share-full" type="checkbox"> <span id="share-full-label"></span></label>
+      <p id="share-private" hidden></p>
+      <div class="share-field"><input type="url" id="share-url" readonly><button type="button" id="share-copy"></button></div>
+      <p id="share-status" role="status"></p>
+    </dialog>
     <dialog id="score-method" aria-labelledby="method-heading">
       <div class="dialog-head">
         <span class="kicker">ESPOO / ESBO</span><button id="method-close">✕</button>

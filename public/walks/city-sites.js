@@ -3,14 +3,14 @@ import { t } from '../atlas/i18n.js';
 import { serviceGroups, groupStations } from '../atlas/service-catalogue.js';
 import { makeColourScale } from './colour-scale.js';
 import { cityCatchments } from '../atlas/workplaces.js';
-import { proMode, $, fmt, labels, options, tableHeader, rowInto, destinationName, readingLink } from './controls.js';
+import { geekMode, $, fmt, labels, options, tableHeader, rowInto, destinationName, readingLink } from './controls.js';
 
 // Catchments share the worker's compact origin index. A newer request supersedes an old result.
-export function citySites(homes, osm, state, save, changed, focus, changeShoreActivity) {
+export function citySites(homes, osm, state, save, changed, focus, changeShoreActivity, sharedSite) {
   const selection = new Set(state.portfolio);
   let sites = [],
     byId = new Map(),
-    chosen = null,
+    chosen = sharedSite?.id ?? null,
     answer = null,
     revision = 0,
     request = '',
@@ -23,6 +23,7 @@ export function citySites(homes, osm, state, save, changed, focus, changeShoreAc
   const search = document.createElement('input');
   search.type = 'search';
   search.id = 'site-search';
+  search.value = sharedSite?.search ?? '';
   const searchLabel = document.createElement('label');
   searchLabel.htmlFor = search.id;
   searchLabel.textContent = t('Find a location', 'Hae kohdetta');
@@ -254,7 +255,7 @@ export function citySites(homes, osm, state, save, changed, focus, changeShoreAc
       };
       label.append(
         check,
-        ' ' + (proMode ? t('Include placed sites in residential scores', 'Käytä lisättyjä kohteita asumisen pisteissä') : t('Use these places in My week','Käytä näitä kohteita omassa viikossa'))
+        ' ' + (geekMode ? t('Include placed sites in residential scores', 'Käytä lisättyjä kohteita asumisen pisteissä') : t('Use these places in My week','Käytä näitä kohteita omassa viikossa'))
       );
       $('portfolio').append(document.createElement('br'), label);
     }
@@ -308,6 +309,7 @@ export function citySites(homes, osm, state, save, changed, focus, changeShoreAc
   return {
     render,
     pick,
+    get sharedView() { return { id: chosen, search: search.value }; },
     get placing() {
       return placing;
     },

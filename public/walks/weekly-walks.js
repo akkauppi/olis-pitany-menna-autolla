@@ -68,6 +68,7 @@ export function weekPreferences(saved, categories) {
     profile,
     customTrips: profile === 'custom' ? null : savedTrips(saved?.customTrips, categories),
     speed: pace.speed,
+    mapColours: saved?.mapColours === 'histogram' ? 'histogram' : 'cutoff',
     unit: saved?.unit === 'km' ? 'km' : 'min',
     budget: Number.isFinite(saved?.budget) && saved.budget >= 0 && saved.budget <= 1e6 ? saved.budget : 120
   };
@@ -137,21 +138,24 @@ export function histogramExtent(value) {
   return size * magnitude * regularBins;
 }
 
+// Allow for sub-millimetre floating point noise at a converted unit boundary.
+const tolerance = 1e-10;
+export function histogramBin(km, extentKm) {
+  return Math.max(0, Math.min(regularBins, Math.ceil(((km - tolerance) * regularBins) / extentKm) - 1));
+}
+
 export function splitWeek(homes, cellCount, population, cutoffKm, extentKm) {
   const binWithin = new Uint32Array(regularBins + 1),
     binOver = new Uint32Array(regularBins + 1);
   const within = new Uint32Array(cellCount),
-    measured = new Uint32Array(cellCount);
+    measured = new Uint32Array(cellCount),
+    totalKm = new Float64Array(cellCount);
   let under = 0;
-  // Suppress sub-millimetre floating point noise at a converted unit boundary.
-  const tolerance = 1e-10;
   population.distances.forEach((km, i) => {
     if (!Number.isFinite(km)) return;
     const { units, cell } = homes[i];
-    const bin = Math.max(
-      0,
-      Math.min(regularBins, Math.ceil(((km - tolerance) * regularBins) / extentKm) - 1)
-    );
+    const bin = histogramBin(km, extentKm);
+    totalKm[cell] += km * units;
     measured[cell] += units;
     if (km <= cutoffKm + tolerance) {
       within[cell] += units;
@@ -159,5 +163,6 @@ export function splitWeek(homes, cellCount, population, cutoffKm, extentKm) {
       under += units;
     } else binOver[bin] += units;
   });
-  return { within, measured, binWithin, binOver, under };
+  const meanKm = totalKm.map((sum, i) => sum / measured[i]);
+  return { within, measured, meanKm, binWithin, binOver, under };
 }

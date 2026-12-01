@@ -49,17 +49,6 @@
   padding-top: 12px;
   border-top: 1px solid var(--ink);
 }
-#week-editor summary {
-  cursor: pointer;
-  padding: 9px 0;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  list-style: none;
-}
-#week-editor summary::-webkit-details-marker {
-  display: none;
-}
 .score-panel #week-profile-label {
   display: block;
   font: 800 24px/1 var(--display);
@@ -69,28 +58,34 @@
   margin: 8px 0 0;
   font-weight: 650;
 }
-#week-editor-title {
-  font:
-    650 13px/1.35 Inter,
-    sans-serif;
+#week-targets {
+  margin-top: 16px;
+  border-top: 1px solid var(--rule);
+  padding-top: 12px;
+  scroll-margin-block: 12px;
 }
-#week-editor-summary {
-  margin-left: auto;
+.trip-heading, .trip-actions {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+#week-editor-summary, #week-pace-options small {
   color: var(--muted);
-  font:
-    12px/1.3 Inter,
-    sans-serif;
+  font-size: 11px;
+  font-weight: 450;
 }
-#week-editor summary::after {
-  content: '+';
-  color: var(--blue);
-  font-size: 18px;
+.trip-actions {
+  justify-content: start;
+  gap: 6px 16px;
 }
-#week-editor[open] summary::after {
-  content: '−';
+.trip-actions button {
+  padding: 5px 0;
+  font-size: 12px;
 }
-.week-editor-body {
-  padding: 3px 0 14px;
+.week-jump, .weekly-homes #open-jobs {
+  display: none;
 }
 #week-trips-title,
 #week-pace legend {
@@ -114,7 +109,7 @@
 .trip-stepper {
   flex: none;
   display: grid;
-  grid-template-columns: 30px 22px 30px;
+  grid-template-columns: 30px 34px 30px;
   align-items: center;
   text-align: center;
   font-variant-numeric: tabular-nums;
@@ -133,13 +128,33 @@
 .trip-stepper button:disabled {
   opacity: 0.42;
 }
-.score-panel #week-add {
-  margin: 7px 0 17px;
-  color: var(--blue);
+#week-trips input[type='number'] {
+  appearance: textfield;
+  width: 100%;
+  min-height: 29px;
+  margin: 0;
+  padding: 3px 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  text-align: center;
+  font: inherit;
+}
+#week-trips input::-webkit-inner-spin-button,
+#week-trips input::-webkit-outer-spin-button { appearance: none; }
+.trip-row label { display: flex; align-items: center; gap: 5px; cursor: pointer; }
+#week-include-places { width: 15px; height: 15px; margin: 0; accent-color: var(--blue); }
+#week-trips .has-trips input, .has-trips > :is(span, label) {
+  color: var(--ink);
+  font-weight: 650;
+}
+#week-pace-options small {
+  display: block;
+  margin-top: 2px;
 }
 #week-pace {
   min-width: 0;
-  margin: 0;
+  margin: 14px 0 0;
   padding: 0;
   border: 0;
 }
@@ -214,14 +229,14 @@
   font: 800 clamp(21px, 2vw, 29px) / 1.05 var(--display);
   text-transform: uppercase;
 }
-#week-units {
+.week-switch {
   display: inline-flex;
   border: 1px solid #9faab8;
   border-radius: 5px;
   background: var(--paper);
   padding: 2px;
 }
-#week-units button {
+.week-switch button {
   background: transparent;
   color: var(--muted);
   border: 0;
@@ -231,7 +246,7 @@
     sans-serif;
   border-radius: 3px;
 }
-#week-units button[aria-pressed='true'] {
+.week-switch button[aria-pressed='true'] {
   color: #fff;
   background: var(--ink);
 }
@@ -458,6 +473,19 @@
   margin: 8px 0;
   font-size: 14px;
 }
+#week-map-colours, .week-map-switch, .week-map-ramp {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+#week-map-colours {
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding: 0 0 10px;
+}
+.week-map-switch { gap: 5px 8px; font-size: 13px; }
+.week-map-ramp { gap: 5px; font-variant-numeric: tabular-nums; }
+.histogram-scale .week-dot:not(.missing) { visibility: hidden; }
 #week-map-key {
   display: flex;
   flex-wrap: wrap;
@@ -505,7 +533,28 @@
     grid-column: 2;
   }
 }
-@media (max-width: 900px) {
+@media (max-width: 760px), (max-width: 900px) and (min-height: 501px) {
+  .week-jump {
+    display: inline-block;
+    margin: 8px 0 0;
+    padding: 5px 0;
+    color: var(--blue);
+    font-size: 13px;
+    text-underline-offset: 3px;
+  }
+  #week-targets {
+    border-top: 2px solid var(--ink);
+    margin-block: 14px;
+  }
+  #week-targets .trip-heading { justify-content: start; gap: 12px; }
+  #week-trips {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    column-gap: 22px;
+  }
+  #week-trips input[type='number'] { font-size: 16px; }
+  #week-pace-options { grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); }
+
   #week-routine {
     grid-column: 1/-1;
     margin: 0;
@@ -526,7 +575,7 @@
     gap: 8px;
     margin-bottom: 8px;
   }
-  #week-units button {
+  .week-switch button {
     padding: 6px 8px;
   }
   .week-plot {
@@ -541,11 +590,8 @@
   .score-panel #week-profile-label {
     font-size: 20px;
   }
-  #week-editor summary {
-    padding: 8px 0;
-  }
   .trip-stepper {
-    grid-template-columns: 43px 24px 43px;
+    grid-template-columns: 42px 38px 42px;
   }
   .trip-stepper button {
     height: 40px;
@@ -603,3 +649,34 @@
     grid-row: 2;
   }
 }
+
+.map-share-actions {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.map-share-actions :is(button, a) {
+  padding: 6px 10px;
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 650 12px/1.4 Inter, sans-serif;
+}
+#share-dialog {
+  width: min(440px, calc(100vw - 32px));
+  padding: 20px;
+}
+.share-heading, .share-field { display: flex; align-items: center; gap: 8px; }
+#share-full-option { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; font-size: 13px; }
+#share-full { accent-color: var(--blue); }
+.share-heading { justify-content: space-between; margin-bottom: 12px; }
+#share-title { margin: 0; }
+#share-close { font-size: 20px; padding: 2px 8px; }
+#share-url { min-width: 0; flex: 1; padding: 8px; font-size: 16px; }
+#share-copy { padding: 10px 12px; background: var(--ink); color: white; font-weight: 650; }
+#share-dialog p { margin: 8px 0; font-size: 13px; }
+#share-status:empty { display: none; }

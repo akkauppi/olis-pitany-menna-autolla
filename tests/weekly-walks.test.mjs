@@ -13,6 +13,7 @@ import {
   weeklyKilometres,
   weeklyPopulation,
   splitWeek,
+  histogramBin,
   histogramExtent,
   toKilometres,
   toWalkUnit,
@@ -43,13 +44,17 @@ test('apartment counts reconcile across the map, the crossing bin and the long-d
     distances: [km == null ? null : km * 500000]
   }));
   const pop = weeklyPopulation(homes, [{ ...grocery, count: 1 }]);
-  const split = splitWeek(homes, 2, pop, 1.1, 24);
+  const split = splitWeek(homes, 3, pop, 1.1, 24);
   assert.equal(split.under, 10);
   assert.equal(split.binWithin[0], 6);
   assert.equal(split.binWithin[1], 4);
   assert.equal(split.binOver[1], 5);
   assert.equal(split.binOver[regularBins], 13);
-  assert.deepEqual([...split.within], [4, 6]);
+  assert.deepEqual([...split.within], [4, 6, 0]);
+  assert.equal(split.meanKm[0], (3 + 1.2 * 5 + 26 * 7) / 16);
+  assert.equal(split.meanKm[1], (0.5 * 2 + 1.1 * 4 + 25 * 6) / 12);
+  assert.ok(Number.isNaN(split.meanKm[2]));
+  assert.deepEqual([0, 1, 1.001, 24, 24.01].map(km => histogramBin(km, 24)), [0, 0, 1, 23, 24]);
   assert.equal(pop.missing, 8);
   assert.equal(
     split.measured.reduce((a, b) => a + b),
@@ -84,12 +89,13 @@ test('legacy weeks keep custom trips and migrate numeric speeds to the closest n
     profile: 'rail-two',
     customTrips: null,
     speed: 4.8,
+    mapColours: 'cutoff',
     budget: 120,
     unit: 'min'
   });
   assert.deepEqual(
-    weekPreferences({ trips: { rail: 0, grocery: -1, unknown: 3 }, speed: 99, budget: -5, unit: 'x' }, names),
-    { trips: { rail: 0 }, profile: 'custom', customTrips: null, speed: 4.8, budget: 120, unit: 'min' }
+    weekPreferences({ trips: { rail: 0, grocery: -1, unknown: 3 }, speed: 99, budget: -5, unit: 'x', mapColours: 'bad' }, names),
+    { trips: { rail: 0 }, profile: 'custom', customTrips: null, speed: 4.8, budget: 120, unit: 'min', mapColours: 'cutoff' }
   );
   for (const [previous, expected] of [
     [2, 2.4],
@@ -98,12 +104,13 @@ test('legacy weeks keep custom trips and migrate numeric speeds to the closest n
     [5.8, 6],
     [8, 6]
   ]) {
-    const restored = weekPreferences({ trips: {}, unit: 'km', speed: previous, budget: 0 }, names);
+    const restored = weekPreferences({ trips: {}, unit: 'km', speed: previous, budget: 0, mapColours: 'histogram' }, names);
     assert.deepEqual(restored, {
       trips: {},
       profile: 'custom',
       customTrips: null,
       speed: expected,
+      mapColours: 'histogram',
       budget: 0,
       unit: 'km'
     });

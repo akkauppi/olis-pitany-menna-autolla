@@ -1,6 +1,6 @@
 import { loadCityWater } from '../atlas/city-water.js';
 import { checkAssetHash, validateHousingCatalogue } from './housing-integrity.js';
-import { t, locale } from '../atlas/i18n.js';
+import { t, locale, lang } from '../atlas/i18n.js';
 import { project, extent } from '../atlas/spatial.js';
 import { serviceGroups } from '../atlas/service-catalogue.js';
 import { cityPointAccess, cityCustomDistances, cityRoutes } from '../atlas/workplaces.js';
@@ -17,6 +17,7 @@ import { colourKey, showRating } from './colour-key.js';
 import { cityMap } from './city-map.js';
 import { citySites } from './city-sites.js';
 import { routeOverlay, routeStyle, routeCategory } from './routes.js';
+import { readMapLink, mapLink, setupMapSharing } from './map-share.js';
 import { setupWeek } from './weekly-view.js';
 import { setupJobs } from './jobs.js';
 import {
@@ -26,7 +27,8 @@ import {
   options,
   reading,
   settings,
-  proMode,
+  geekMode,
+  otherModeURL,
   profileControls,
   readingLink,
   tableHeader,
@@ -76,8 +78,10 @@ export async function startCity(picker) {
   }));
   const cells = groupHomes(homes),
     ids = new Map(homes.map((h, i) => [h.id, i]));
-  const { state, save } = settings('espoo-city-settings', 'espoo-city-settings/espoo-homes-d8b521755bca5c91');
-  const weekly = !proMode;
+  const weekly = !geekMode;
+  const shared = weekly ? readMapLink(new URLSearchParams(location.search)) : null;
+  const { state, save } = settings('espoo-city-settings', 'espoo-city-settings/espoo-homes-d8b521755bca5c91', Boolean(shared));
+  if (shared) Object.assign(state, shared.state);
   if (weekly) state.mode = state.weeklyMode === 'sites' ? 'sites' : 'homes';
   document.body.classList.toggle('weekly-public', weekly);
   state.recreationWeights ??= {};
@@ -213,13 +217,13 @@ export async function startCity(picker) {
     if (focus) map.focus(point, 650);
     schedule();
   }
-  const overlay = routeOverlay(schedule, frameRoutes);
+  const overlay = routeOverlay(schedule, frameRoutes, shared?.route?.place ? null : shared?.route?.category);
   let recreationRoute = null;
-  function selectRecreationRoute(place, category) {
+  function selectRecreationRoute(place, category, restoring = false) {
     if (place) {
       if (recreationRoute?.place === place) frameRoutes(overlay.visible().filter(r => r.key === category).flatMap(r => r.points));
-      recreationRoute = { home: pin || homes[homeIndex], place, category };
-      $('score-map').querySelector('canvas').focus();
+      recreationRoute = { home: pin || homes[homeIndex], place, category, restoring };
+      if (!restoring) $('score-map').querySelector('canvas').focus();
     } else {
       if (!recreationRoute) return;
       recreationRoute = null;
@@ -242,7 +246,7 @@ export async function startCity(picker) {
     save();
     applyRecreation();
   }
-  const showRecreation = recreationPanel(metadata.graphVersion, selectRecreationRoute, state.shoreActivity, changeShoreActivity);
+  const showRecreation = recreationPanel(metadata.graphVersion, selectRecreationRoute, state.shoreActivity, changeShoreActivity, shared?.route?.place ? shared.route : null);
   $('service-routes').textContent = t('Show all routes', 'Näytä kaikki reitit');
   $('service-routes').onclick = () => {
     selectRecreationRoute(null);
@@ -251,8 +255,8 @@ export async function startCity(picker) {
   const sites = citySites(homes, [...osm, ...recreationPois], state, save, schedule, (p, z) => {
     anchor = p;
     map.focus(p, z);
-  }, changeShoreActivity);
-  const week = weekly ? setupWeek(homes,cells,state,schedule) : null;
+  }, changeShoreActivity, shared?.site);
+  const week = weekly ? setupWeek(homes,cells,state,schedule,save,shared) : null;
   const jobs = setupJobs(jobData, state, {
     save,
     onApply: week?.includeWorkplace,
@@ -264,7 +268,17 @@ export async function startCity(picker) {
     }
   });
   if (weekly) {
-    $('week-editor').open = matchMedia('(min-width: 901px)').matches;
+    setupMapSharing(full => mapLink(location.href, {
+      lang, prefs: week.prefs, state, building: inspectedId, district: $('city-district').value,
+      cell: gridSelected, viewport: map.viewport(), axis: week.sharedAxis, site: sites.sharedView,
+      route: recreationRoute ? recreationRoute.category + ':' + recreationRoute.place.id : overlay.filter
+    }, full), shared);
+    if (shared) {
+      const mine = $('my-map-link');
+      mine.textContent = t('My own map', 'Oma kartta');
+      mine.href = '?lang=' + lang;
+      mine.hidden = false;
+    }
     $('jobs-title').textContent = t('Workplaces','Työpaikat');
     $('jobs-explain').textContent = t('Find your workplace by address or enter its coordinates.','Hae työpaikka osoitteella tai syötä sen koordinaatit.');
     $('home-title').textContent = t('Walks from this home','Kävelymatkat tästä kodista');
@@ -334,10 +348,8 @@ export async function startCity(picker) {
     else u.searchParams.delete('building');
     if (district && !id) u.searchParams.set('district', district);
     else u.searchParams.delete('district');
-    history.replaceState(null, '', u);
-    if (proMode) u.searchParams.delete('pro');
-    else u.searchParams.set('pro','1');
-    $('version-link').href=u;
+    if (!shared) history.replaceState(null, '', u);
+    $('version-link').href = otherModeURL(u);
   }
   function selectHome(i, focus) {
     gridSelected = false;
@@ -531,7 +543,8 @@ export async function startCity(picker) {
           return { ...r, ...style };
         });
       },
-      Boolean(recreation)
+      Boolean(recreation && !recreationRoute.restoring),
+      weekly ? h : undefined
     );
     const visibleRoutes = overlay.visible();
     const isolated = visibleRoutes.length === 1 ? visibleRoutes[0] : null;
@@ -743,7 +756,7 @@ export async function startCity(picker) {
     if (!housing) $('map-title').closest('.score-cap').hidden = false;
     const showWeek = weekly && housing;
     document.body.classList.toggle('weekly-homes',showWeek);
-    $('week-routine').hidden = $('week-chart').hidden = $('week-map-key').hidden = !showWeek;
+    $('week-routine').hidden = $('week-targets').hidden = $('week-chart').hidden = $('week-map-colours').hidden = !showWeek;
     if (!showWeek) $('week-cell').hidden = true;
     if (weekly) {
       $('limit-label').textContent = t('Walking limit','Kävelymatkan raja');
@@ -976,5 +989,8 @@ export async function startCity(picker) {
     applyRecreation();
   }).catch(() => { recreationError = true; schedule(); });
   jobs.start();
+  if (shared?.cell && homeIndex != null) gridSelected = true;
   render();
+  if (shared?.viewport) map.focus(shared.viewport.point, shared.viewport.span);
+  else if (shared) map.fit();
 }

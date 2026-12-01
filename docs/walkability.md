@@ -14,23 +14,25 @@ The public city map starts with the two-day rail routine, a steady walking pace 
 | Day-care drop-off and pickup | 10 to day care, going out from home for drop-off and again for pickup on each weekday |
 | Parks and the seashore | 3 to a park and 1 to the seashore |
 
-These are editable examples. Changing a destination or its frequency creates a custom week. The profile picker restores that week after trying the examples. Pace and budget apply across all profiles.
+All standard destinations stay visible, including those with zero trips. Set their weekly counts directly or use the plus and minus buttons. Changing a destination or its frequency creates a custom week. The profile picker restores that week after trying the examples. Pace and budget apply across all profiles.
 
 The four paces correspond to 2.4 km/h (slow stroll), 3.6 km/h (easy walk), 4.8 km/h (steady walk) and 6 km/h (brisk walk). An earlier saved speed maps to its closest pace.
 
 Each visit uses twice the measured outbound walking distance. The weekly distance is the sum of those round trips. Weekly minutes equal kilometres × 60 / walking speed in km/h. Public transport journeys include only the walk between home and the stop.
 
-The histogram counts registered apartments with a route for every active trip. It shows missing routes separately. The last bar collects walks beyond the labelled axis limit. Buildings and apartments on the budget line count as within budget. Each 250 m cell shows the share of its apartments with complete routes that fit the budget. A selected building or test pin uses the same calculation. Pins add no apartments to the distribution.
+The histogram counts registered apartments with a route for every active trip. It shows missing routes separately. The last bar collects walks beyond the labelled axis limit. Buildings and apartments on the budget line count as within budget. Cutoff, the default map colour setting, shows the share of apartments with complete routes in each 250 m cell that fit the budget. Histogram scale colours buildings by their weekly walk using the colours of the histogram bins. For each cell it uses the mean weekly walk across apartments with complete routes. A selected building or test pin uses the same calculation. Pins add no apartments to the distribution.
 
-Switching units converts the budget. Changing speed keeps the budget in the displayed unit. Trip counts, speed, unit and budget are stored in the browser independently of Pro score weights.
+Switching units converts the budget. Changing speed keeps the budget in the displayed unit. Trip counts, pace, unit, budget and map colours are stored in the browser independently of Geek mode score weights.
 
-## Pro scoring
+**Share map** creates a link to the current weekly map or destination view. It records the map position, selection and settings. The default week only needs `?week=rail-two&lang=en`. Custom weeks encode the trips with positive counts. When a shared view uses a personal workplace, placed destination or test point, its location travels in the link. **Include all saved places and weekly trips** also carries unused workplaces and places, their inclusion setting, and the saved custom trip counts behind an example week. Shared maps open separately from the recipient’s saved settings. **My own map** returns to them.
 
-The Pro city map evaluates personal preferences and the fixed Everyday benchmark with the same building scorer. The validation report gives the measured effects of missing routes, coverage evidence and simultaneous preference changes. The earlier research memo documents the first public map and its historical comparison scale. [Current validation and replay](validation/README.md) · [Historical scoring memo](espoo-scoring-research-memo.md)
+## Scoring in Geek mode
+
+The city map in Geek mode evaluates personal preferences and the fixed Everyday benchmark with the same building scorer. The validation report gives the measured effects of missing routes, coverage evidence and simultaneous preference changes. The earlier research memo documents the first public map and its historical comparison scale. [Current validation and replay](validation/README.md) · [Historical scoring memo](espoo-scoring-research-memo.md)
 
 ## Residential locations
 
-For each residential building or map pin, the browser finds the nearest mapped destination in each service category by directed walking distance. Both endpoint connectors contribute to the length. Public scoring halves credit at each multiple of the chosen walking distance. At a 500 m target, a 500 m walk earns 50% and a 1 km walk earns 25%. Services use a common 250–1,000 m target. The two optional workplaces share a separate 1–10 km target. Pro mode can also reproduce the strict cutoff and the earlier linear decrease to zero at the limit.
+For each residential building or map pin, the browser finds the nearest mapped destination in each service category by directed walking distance. Both endpoint connectors contribute to the length. Public scoring halves credit at each multiple of the chosen walking distance. At a 500 m target, a 500 m walk earns 50% and a 1 km walk earns 25%. Services use a common 250–1,000 m target. The two optional workplaces share a separate 1–10 km target. Geek mode can also reproduce the strict cutoff and the earlier linear decrease to zero at the limit.
 
 A recorded-candidate score requires valid measured walks in every active category. A missing walk retains its original share in the evidence interval. A valid measured walk gives a conditional floor when its destination and route are accepted. A closer omitted destination can raise the score. A geographic certificate can limit that increase. Zero importance excludes an activity. Turning every importance to zero clears the personal score overlay and legend. Saved workplaces have their own importance in the same controls. An empty personal-place set with positive importance needs a settings change. While work routes are pending, the application withholds the affected result.
 

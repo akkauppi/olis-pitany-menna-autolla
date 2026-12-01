@@ -25,8 +25,9 @@ export const routeStyle = (key, title, distanceMm) => ({
   label: title + ' · ' + reading(distanceMm)
 });
 
-export function routeOverlay(paint, frame) {
+export function routeOverlay(paint, frame, initialFilter = null) {
   let currentKey = null,
+    currentOrigin = null,
     paths = [],
     filter = null;
   const choices = $('route-choices'),
@@ -49,6 +50,7 @@ export function routeOverlay(paint, frame) {
         'Näytä tämä reitti. Valitse uudelleen näyttääksesi kaikki.'
       );
       button.onclick = () => {
+        initialFilter = null;
         filter = filter === route.key ? null : route.key;
         for (const choice of choices.children)
           choice.setAttribute('aria-pressed', String(filter !== null && choice === button));
@@ -58,11 +60,15 @@ export function routeOverlay(paint, frame) {
     }
     fit.hidden = !paths.length;
   }
-  function set(key, resolve, fitOnLoad = false) {
+  function set(key, resolve, fitOnLoad = false, origin = key) {
     if (key === currentKey) return;
     currentKey = key;
     paths = [];
-    filter = null;
+    if (origin !== currentOrigin) {
+      if (currentOrigin) initialFilter = null;
+      currentOrigin = origin;
+      filter = null;
+    }
     buttons();
     panel.hidden = !key;
     if (!key) {
@@ -75,6 +81,11 @@ export function routeOverlay(paint, frame) {
       .then((all) => {
         if (key !== currentKey) return;
         paths = all.filter((p) => p.points?.length >= 2 && Number.isFinite(p.distanceMm));
+        if (initialFilter && paths.some(p => p.key === initialFilter)) {
+          filter = initialFilter;
+          initialFilter = null;
+        }
+        if (!paths.some(p => p.key === filter)) filter = null;
         $('route-status').textContent = paths.length
           ? ''
           : t('No mapped route from this point.', 'Tästä pisteestä ei löydy kävelyreittiä.');
@@ -90,12 +101,12 @@ export function routeOverlay(paint, frame) {
         retry.textContent = t('Retry', 'Yritä uudelleen');
         retry.onclick = () => {
           currentKey = null;
-          set(key, resolve, fitOnLoad);
+          set(key, resolve, fitOnLoad, origin);
         };
         choices.replaceChildren(retry);
       });
   }
-  return { set, visible };
+  return { set, visible, get filter() { return filter; } };
 }
 
 export function routeCategory(id, title) {

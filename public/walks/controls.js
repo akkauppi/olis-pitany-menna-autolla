@@ -1,6 +1,21 @@
 import { locale, t } from '../atlas/i18n.js';
 import { HOME_PROFILES, SCHOOL_STAGES, schoolWeights } from '../atlas/service-score.js';
-export const proMode = new URLSearchParams(globalThis.location?.search).get('pro') === '1';
+const modeParams = new URLSearchParams(globalThis.location?.search);
+export const geekMode = (modeParams.get('geek') ?? modeParams.get('pro')) === '1';
+export function otherModeURL(href) {
+  const url = new URL(href);
+  if (url.searchParams.has('week') || url.searchParams.has('sites')) {
+    const params = new URLSearchParams();
+    for (const key of ['lang', 'building', 'district']) {
+      if (url.searchParams.has(key)) params.set(key, url.searchParams.get(key));
+    }
+    url.search = params;
+    url.hash = '';
+  }
+  if (geekMode) url.searchParams.delete('geek');
+  else url.searchParams.set('geek', '1');
+  return url.href;
+}
 export const $ = (id) => document.getElementById(id);
 export const fmt = (n) => n.toLocaleString(locale);
 export const labels = {
@@ -113,22 +128,23 @@ export function validSavedCityPreferences(state) {
   return true;
 }
 
-export function settings(saveKey, previousKey) {
-  let state = getSaved(saveKey, previousKey ? getSaved(previousKey, {}) : {});
+export function settings(saveKey, previousKey, temporary = false) {
+  let state = temporary ? {} : getSaved(saveKey, previousKey ? getSaved(previousKey, {}) : {});
   const city = saveKey === 'espoo-city-settings';
   const earlierKey = 'espoo-walk-preferences-v1';
   const preferenceKey = city ? 'espoo-city-preferences-v2' : earlierKey;
-  const current = getSaved(preferenceKey, null);
-  const previous = city && !current ? getSaved(earlierKey, null) : null;
+  const current = temporary ? null : getSaved(preferenceKey, null);
+  const previous = !temporary && city && !current ? getSaved(earlierKey, null) : null;
   const preferenceFields = ['rule', 'limit', 'profile', 'weights', 'schoolShares', 'jobs', 'workLimit', 'colourMode'];
   const preferences = () => Object.fromEntries(preferenceFields.map((k) => [k, state[k]]));
   function save() {
+    if (temporary) return;
     putSaved(
       saveKey,
       Object.fromEntries(Object.entries(state).filter(([k]) => !preferenceFields.includes(k)))
     );
     const next = preferences();
-    if (!proMode) next.rule = getSaved(preferenceKey, {}).rule ?? studyRule;
+    if (!geekMode) next.rule = getSaved(preferenceKey, {}).rule ?? studyRule;
     putSaved(preferenceKey, next);
   }
   state = { ...state, ...(current ?? previous ?? {}) };
@@ -152,7 +168,7 @@ export function settings(saveKey, previousKey) {
     jobs: [],
     workLimit: 3000,
     ...state,
-    rule: proMode ? studyRule : 'smooth'
+    rule: geekMode ? studyRule : 'smooth'
   };
   if (Object.hasOwn(state.weights, 'transit')) {
     const { transit, ...old } = state.weights;
@@ -346,7 +362,7 @@ export function profileControls(state, save, render, schedule, extraLabels = {},
       if (field) field.value = job.weight;
     }
   }
-  $('rule').hidden = $('rule-label').hidden = $('rule-help').hidden = !proMode;
+  $('rule').hidden = $('rule-label').hidden = $('rule-help').hidden = !geekMode;
   options(
     $('rule'),
     [

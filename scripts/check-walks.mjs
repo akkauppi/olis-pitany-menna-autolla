@@ -65,10 +65,42 @@ try {
     await page.waitForFunction(mapBlueMatches,false);
     await page.locator('#week-budget').fill('120');await page.locator('#week-budget').press('Tab');
     await expectCount('83,412');
+    const cutoff = page.getByRole('button', { name: 'Cutoff', exact: true });
+    const histogram = page.getByRole('button', { name: 'Histogram scale', exact: true });
+    assert.equal(await cutoff.getAttribute('aria-pressed'), 'true');
+    assert.equal(await page.locator('#week-trips input:visible').count(), 12);
+    assert.equal(await page.getByRole('spinbutton', {name:'Pharmacy', exact:true}).inputValue(), '0');
+    await histogram.click();
+    // The canvas and bars use the same shades on either side of the budget.
+    const histogramOnMap = () => {
+      const shades = new Set([...document.querySelectorAll('.week-bar i')].map(bar =>
+        getComputedStyle(bar).backgroundColor.match(/[0-9]+/g).slice(0, 3).join(',')));
+      const canvas = document.querySelector('#score-map canvas');
+      const pixels = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
+      const seen = new Set();
+      for (let i = 0; i < pixels.length; i += 4) {
+        const rgb = pixels[i] + ',' + pixels[i + 1] + ',' + pixels[i + 2];
+        if (shades.has(rgb)) seen.add(rgb);
+        if (seen.size >= 6) return true;
+      }
+      return false;
+    };
+    await page.waitForFunction(histogramOnMap);
+    await page.locator('#week-range').press('Home'); await expectCount('0');
+    await page.waitForFunction(histogramOnMap);
+    await page.reload(); await ready(page);
+    assert.equal(await histogram.getAttribute('aria-pressed'), 'true');
+    assert.match(await page.locator('#week-map-high').innerText(), /min/);
+    await page.getByRole('button',{name:'Kilometres',exact:true}).click();
+    await page.waitForFunction(() => document.querySelector('#week-map-high').textContent.endsWith('km'));
+    await page.getByRole('button',{name:'Minutes',exact:true}).click();
+    await cutoff.click();
+    await page.locator('#week-budget').fill('120'); await page.locator('#week-budget').press('Tab');
+    await expectCount('83,412');
     const profile=page.getByRole('combobox',{name:'My week',exact:true});
     assert.equal(await profile.inputValue(),'rail-two');
     assert.equal(await page.getByRole('radio').count(),4);
-    assert(await page.getByRole('radio',{name:'Steady walk'}).isChecked());
+    assert(await page.getByRole('radio',{name:'Steady walk 4.8 km/h',exact:true}).isChecked());
     for (const [id,count] of [['rail-five','38,292'],['bus-five','125,315'],['school','44,167'],
       ['daycare','40,806'],['local','118,220'],['outdoors','58,513'],['rail-two','83,412']]) {
       await profile.selectOption(id);
@@ -104,38 +136,161 @@ try {
     await page.waitForFunction(()=>Number(document.querySelector('#week-budget').value)>0);
     const before=await count.innerText();
     await page.reload();await ready(page);await expectCount(before);
-    await page.click('#version-link');await ready(page);
+    await page.getByRole('link',{name:'Geek mode', exact:true}).click();await ready(page);
+    assert.equal(new URL(page.url()).searchParams.get('geek'), '1');
     assert(await page.locator('#week-chart').isHidden());
     assert(await page.locator('#profile').isVisible());
     await page.click('#version-link');await ready(page);await expectCount(before);
     await page.setViewportSize({width:390,height:844});
     await page.selectOption('#language','fi');await ready(page);
     assert.equal(await page.locator('html').getAttribute('lang'),'fi');
-    assert.equal(await page.locator('#week-editor').evaluate(d=>d.open),false);
+    assert.equal(await page.locator('#week-trips input:visible').count(),12);
     assert(await page.locator('#week-chart').isVisible());
     const viikko=page.getByRole('combobox',{name:'Oma viikko',exact:true});
     assert(await viikko.isVisible());
     await viikko.selectOption('daycare');
-    assert.equal(await page.locator('#week-editor').evaluate(d=>d.open),false);
-    await page.locator('#week-editor summary').click();
-    assert(await page.getByRole('radio',{name:'Reippaasti'}).isChecked());
+    assert.equal(await page.locator('#week-trips input:visible').count(),12);
+    await page.locator('#week-edit-trips').click();
+    assert(await page.getByRole('radio',{name:'Reippaasti 6 km/h',exact:true}).isChecked());
     assert.match(await page.locator('#week-trips').innerText(),/Päiväkoti/);
-    await page.getByRole('radio',{name:'Tasaista tahtia'}).check();
+    await page.getByRole('radio',{name:'Tasaista tahtia 4,8 km/h',exact:true}).check();
     assert.equal(await viikko.inputValue(),'daycare');
-    await page.selectOption('#week-add','park');
-    await page.waitForFunction(()=>document.querySelector('#week-trips').textContent.includes('Puisto'));
+    const park = page.getByRole('spinbutton',{name:'Puisto',exact:true});
+    assert.equal(await park.inputValue(), '0');
+    await park.fill('7'); await park.press('Tab');
+    await page.waitForFunction(() => document.querySelector('#week-profile').value === 'custom');
+    await page.getByRole('button',{name:'Vähennä yksi matka · Puisto',exact:true}).click();
+    await page.waitForFunction(() => document.querySelector('#week-trips input[aria-label="Puisto"]').value === '6');
+    await viikko.selectOption('local');
+    await page.waitForFunction(() => document.querySelector('#week-trips input[aria-label="Puisto"]').value === '0');
+    await viikko.selectOption('custom');
+    await page.waitForFunction(() => document.querySelector('#week-trips input[aria-label="Puisto"]').value === '6');
+    assert(await page.getByRole('link',{name:'Nörttitila',exact:true}).isVisible());
+    await page.setViewportSize({width:320,height:740});
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await page.locator('#week-show-chart').click();
+    assert(await page.locator('#week-chart').evaluate(el => el.getBoundingClientRect().top < 80));
     await page.click('#sites-mode');await page.locator('#week-chart').waitFor({state:'hidden'});
+    assert(await page.locator('#week-targets').isHidden());
+    assert(await page.locator('#week-map-colours').isHidden());
     await page.click('#homes-mode');await page.locator('#week-chart').waitFor();
     assert.deepEqual(errors,[]);
   } finally {await weeklyContext.close();}
-  // Legacy scoring preferences continue to migrate in Pro.
+  // Share using the actual clipboard, then open the link over independent saved settings.
+  const sender = await browser.newContext({locale:'en-US', permissions:['clipboard-read','clipboard-write']});
+  const receiver = await browser.newContext({locale:'en-US'});
+  try {
+    const from = await sender.newPage(), to = await receiver.newPage();
+    await to.goto(url); await ready(to);
+    await to.selectOption('#week-profile','school');
+    await to.waitForFunction(() => JSON.parse(localStorage.getItem('espoo-weekly-walks-v1')).profile === 'school');
+    const saved = await to.evaluate(() => JSON.stringify({...localStorage}));
+    await from.goto(url + '?lang=fi&building=101591241T'); await ready(from);
+    await from.getByRole('spinbutton',{name:'Kirjasto',exact:true}).fill('4');
+    await from.getByRole('radio',{name:'Hiljalleen 2,4 km/h'}).check();
+    await from.click('#week-unit-km'); await from.click('#week-colour-histogram');
+    const route = from.locator('#route-choices .route-choice').filter({hasText:/Ruokakau/}).first();
+    await route.click();
+    await from.click('#s-plus');
+    await from.getByRole('button',{name:'Jaa kartta',exact:true}).click();
+    const link = await from.locator('#share-url').inputValue();
+    const q = new URL(link).searchParams;
+    assert.equal(q.get('week'),'g3.r2.l4');
+    assert.equal(q.get('building'),'101591241T');
+    assert.equal(q.get('route'),'grocery');
+    assert(q.has('v') && link.length < url.length + 135);
+    await from.getByRole('button',{name:'Kopioi linkki'}).click();
+    await from.waitForFunction(() => document.querySelector('#share-status').textContent === 'Linkki kopioitu');
+    assert.equal(await from.evaluate(() => navigator.clipboard.readText()), link);
+    await to.goto(link); await ready(to);
+    assert.equal(await to.locator('html').getAttribute('lang'),'fi');
+    assert.equal(await to.getByRole('spinbutton',{name:'Kirjasto',exact:true}).inputValue(),'4');
+    assert.equal(await to.locator('#week-colour-histogram').getAttribute('aria-pressed'),'true');
+    assert.equal(await to.locator('#week-unit-km').getAttribute('aria-pressed'),'true');
+    assert.equal(await to.locator('#summary-score').innerText(),await from.locator('#summary-score').innerText());
+    assert.equal(await to.locator('#week-within-total').innerText(),await from.locator('#week-within-total').innerText());
+    await to.locator('#route-choices button[aria-pressed=true]').waitFor();
+    assert.match(await to.locator('#route-choices button[aria-pressed=true]').innerText(),/Ruokakau/);
+    await to.click('#share-map');
+    const reshared = new URL(await to.locator('#share-url').inputValue());
+    assert.equal(reshared.searchParams.get('v'), q.get('v'));
+    await to.click('#share-close');
+    await to.selectOption('#week-profile','daycare');
+    assert.equal(await to.evaluate(() => JSON.stringify({...localStorage})), saved);
+    await to.click('#my-map-link'); await ready(to);
+    assert.equal(await to.locator('#week-profile').inputValue(),'school');
+
+    await from.click('#share-close');
+    await from.click('#sites-mode'); await from.locator('#site-search').waitFor();
+    await from.selectOption('#business-category','library');
+    await from.selectOption('#score-limit','350');
+    await from.locator('#site-search').fill('Tapiola');
+    await from.waitForFunction(() => [...document.querySelector('#site-list').options].some(o => /Tapiola/i.test(o.text)));
+    const site = await from.locator('#site-list option').filter({hasText:/Tapiola/i}).first().getAttribute('value');
+    await from.selectOption('#site-list', site);
+    await from.click('#toggle-site');
+    await from.click('#share-map');
+    await to.goto(await from.locator('#share-url').inputValue()); await ready(to);
+    assert(await to.locator('#week-chart').isHidden());
+    assert.equal(await to.locator('#business-category').inputValue(),'library');
+    assert.equal(await to.locator('#site-list').inputValue(), site);
+    assert.equal(await to.locator('#score-limit').inputValue(),'350');
+    assert.match(await to.locator('#toggle-site').innerText(), /Poista/);
+    // A sender can also include inactive addresses and the personal week saved behind a preset.
+    await from.evaluate(async () => {
+      const { project } = await import('./atlas/spatial.js');
+      const personal = JSON.parse(localStorage.getItem('espoo-city-preferences-v2'));
+      personal.jobs = [
+        { id:'work1', name:'Office A', lon:24.83, lat:60.18, weight:4 },
+        { id:'work2', name:'Office B', lon:24.828, lat:60.185, weight:1 }
+      ];
+      localStorage.setItem('espoo-city-preferences-v2', JSON.stringify(personal));
+      const city = JSON.parse(localStorage.getItem('espoo-city-settings'));
+      Object.assign(city, { weeklyMode:'homes', includeCustom:true,
+        custom:[{id:'placed-training', category:'custom', name:'Practice', point:project([24.82,60.18])}] });
+      localStorage.setItem('espoo-city-settings',JSON.stringify(city));
+      localStorage.setItem('espoo-weekly-walks-v1',JSON.stringify({profile:'rail-two',
+        trips:{grocery:3,rail:2}, customTrips:{work1:5,work2:1,custom:4,library:3}}));
+    });
+    await from.goto(url + '?lang=en'); await ready(from);
+    await from.click('#share-map');
+    assert.equal(new URL(await from.locator('#share-url').inputValue()).searchParams.has('work1'), false);
+    await from.getByRole('checkbox',{name:'Include all saved places and weekly trips'}).check();
+    await to.goto(await from.locator('#share-url').inputValue()); await ready(to);
+    assert.equal(await to.locator('#week-profile').inputValue(),'rail-two');
+    await to.selectOption('#week-profile','custom');
+    for (const [label, count] of [['Office A','5'],['Office B','1'],['My places','4'],['Library','3']])
+      await to.waitForFunction(([name, value]) => [...document.querySelectorAll('#week-trips input')].some(input => input.ariaLabel === name && input.value === value), [label, count]);
+    await to.waitForFunction(() => !document.querySelector('#week-chart-body').hidden);
+    await to.click('#share-map');
+    assert(await to.locator('#share-private').isVisible());
+    const resharedPlaces = new URL(await to.locator('#share-url').inputValue()).searchParams;
+    assert.equal(resharedPlaces.get('work1'), '24.83,60.18,Office A');
+    assert(resharedPlaces.get('place').includes('Practice'));
+    await to.click('#share-close');
+    await to.getByRole('checkbox',{name:'Include my places in this week'}).uncheck();
+    await to.waitForFunction(() => document.querySelector('#week-trips input[aria-label="My places"]').disabled);
+    await to.click('#share-map');
+    const paused = await to.locator('#share-url').inputValue();
+    await to.goto(paused); await ready(to);
+    const myPlaces = to.getByRole('spinbutton',{name:'My places',exact:true});
+    assert(await myPlaces.isDisabled());
+    assert.equal(await myPlaces.inputValue(),'4');
+    await to.getByRole('checkbox',{name:'Include my places in this week'}).check();
+    await to.waitForFunction(() => !document.querySelector('#week-trips input[aria-label="My places"]').disabled);
+
+    await to.goto(url + '?geek=1'); await ready(to);
+    assert(await to.locator('#share-map').isHidden());
+  } finally { await sender.close(); await receiver.close(); }
+  // Legacy scoring preferences continue to migrate in Geek mode.
   const savedContext = await browser.newContext({ locale: 'en-US' });
   savedContext.setDefaultTimeout(120000);
   try {
     const example = await savedContext.newPage();
     await example.goto(url + '?pro=1');
     await ready(example);
+    assert.equal(new URL(example.url()).searchParams.get('geek'), '1');
+    assert.equal(new URL(example.url()).searchParams.has('pro'), false);
     await example.selectOption('#profile', 'family');
     await example.evaluate(() => {
       const key = 'espoo-walk-preferences-v1';
@@ -148,7 +303,7 @@ try {
       ['101591243V', '45.6'],
       ['101591241T', '44.8']
     ]) {
-      await example.goto(url + '?pro=1&building=' + id);
+      await example.goto(url + '?geek=1&building=' + id);
       await ready(example);
       assert.equal(await example.inputValue('#profile'), 'family');
       assert.equal(await example.inputValue('#rule'), 'smooth');
@@ -157,7 +312,7 @@ try {
         'Mapped walking access · ' + expected + ' / 100'
       );
     }
-    await example.goto(url + '?pro=1&building=101572353H');
+    await example.goto(url + '?geek=1&building=101572353H');
     await ready(example);
     await example.waitForSelector('.route-choice');
     assert.match(await example.locator('#home-description').innerText(), /Estimated first leg/);
@@ -217,7 +372,7 @@ try {
     assert.match(await example.locator('#map-title').innerText(), /250 m grid cell/i);
     // Check a real mixed tile and a tile without any Everyday scores at grid zoom.
     for (const [id, included, total] of [['1042483278',41,45], ['103254568H',0,2]]) {
-      await example.goto(url + '?pro=1&building=' + id + '&lang=en');
+      await example.goto(url + '?geek=1&building=' + id + '&lang=en');
       await ready(example);
       await example.selectOption('#profile','everyday');
       await example.selectOption('#colour-mode','fixed');
@@ -234,7 +389,7 @@ try {
     }
     // A first visit on a phone exposes lookup and the map, with secondary choices one tap away.
     await example.setViewportSize({ width: 390, height: 844 });
-    await example.goto(url + '?pro=1&lang=fi');
+    await example.goto(url + '?geek=1&lang=fi');
     await ready(example);
     assert.equal(await example.locator('#map-options').evaluate(el => el.open), false);
     assert.equal(await example.locator('#register-query').isVisible(), true);
@@ -269,7 +424,7 @@ try {
     }
     await example.selectOption('#business-category', 'primary');
     await example.waitForFunction(() => document.querySelector('#rank-rows').childElementCount === 0);
-    await example.goto(url + '?pro=1&building=101591241T');
+    await example.goto(url + '?geek=1&building=101591241T');
     await ready(example);
     await example.selectOption('#rule','threshold');
     await example.waitForFunction(()=>document.querySelector('#summary-score').textContent.includes('9.5 / 100'));
@@ -278,7 +433,7 @@ try {
     await example.locator('#rule-help-title').click();
     assert.match(await example.locator('#rule-threshold-help').innerText(), /firm maximum/);
     assert.equal(await example.locator('#summary-score').textContent(), 'Mapped walking access · 9.5 / 100');
-    await example.goto(url + '?pro=1&building=101843289C&lang=fi');
+    await example.goto(url + '?geek=1&building=101843289C&lang=fi');
     await ready(example);
     await example.locator('#calc-title').click();
     await example.locator('#rule-help-title').click();
@@ -290,7 +445,7 @@ try {
     await example.selectOption('#profile', 'everyday');
     assert.equal(await example.locator('#benchmark-preview').innerText(), fixedBenchmark);
     await example.waitForFunction(() => /41,7\s*%/.test(document.querySelector('#calc-rows tr')?.innerText));
-    await example.goto(url + '?pro=1&building=101843289C&lang=fi');
+    await example.goto(url + '?geek=1&building=101843289C&lang=fi');
     await ready(example);
     assert.equal(await example.locator('#rule-help').isHidden(), false);
     assert.equal(await example.locator('#benchmark-preview').getAttribute('hidden'), null);
@@ -355,7 +510,7 @@ try {
     await beach.click();
     await example.waitForFunction(() => document.querySelector('#site-detail').textContent.includes('asuntoa kävelyetäisyydellä'));
     assert.match(await example.locator('#summary-score').innerText(), /Matinkylän uimaranta/);
-    await example.goto(url + '?pro=1&building=101119332X&lang=en');
+    await example.goto(url + '?geek=1&building=101119332X&lang=en');
     await ready(example);
     await example.locator('#recreation-title').click();
     await example.locator('#recreation-results summary').first().waitFor();
@@ -365,7 +520,7 @@ try {
       ['1010805264', 'Sorvalammen uimaranta', '643 m', '125 m walking lane'],
       ['101090006X', 'Myllyjärven uimaranta (etelä)', '687 m', '40 m of estimated walking'],
     ]) {
-      await example.goto(url + '?pro=1&lang=en&building=' + home);
+      await example.goto(url + '?geek=1&lang=en&building=' + home);
       await ready(example);
       await example.locator('#recreation-title').click();
       await example.selectOption('#shore-activity', 'bathing');
@@ -404,7 +559,7 @@ try {
       await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
       return window.mapCamera;
     });
-  await p.goto(url + '?pro=1');
+  await p.goto(url + '?geek=1');
   await ready(p);
   assert.equal(await p.locator('html').getAttribute('lang'), 'fi');
   const attribution = p.locator('.map-credits').filter({ has: p.getByText('© OpenStreetMap contributors', { exact: true }) });
@@ -436,9 +591,9 @@ try {
   await p.waitForFunction(() => document.querySelector('#home-list').options.length > 1);
   assert.equal(await p.locator('#area-button').isVisible(), true);
   assert.equal(await p.locator('#area-dialog').count(), 1);
-  const proUrl = new URL(p.url());
-  proUrl.searchParams.set('pro', '1');
-  await p.goto(proUrl.href);
+  const geekUrl = new URL(p.url());
+  geekUrl.searchParams.set('geek', '1');
+  await p.goto(geekUrl.href);
   await ready(p);
   await p.getByRole('button', { name: 'Rajaa tutkimusalue' }).click();
   await p.waitForFunction(
@@ -491,7 +646,7 @@ try {
   assert.equal(await p.getByRole('slider', { name: 'Bus stops', exact: true }).count(), 1);
   assert.equal(await p.getByRole('slider', { name: 'Rail, metro and tram' }).count(), 1);
   const inspection = await context.newPage();
-  await inspection.goto(url + '?pro=1&lang=en');
+  await inspection.goto(url + '?geek=1&lang=en');
   await ready(inspection);
   await inspection.fill('#register-query', 'Bistervägen 8 A, 02150 Esbo');
   await inspection.click('#register-find');
@@ -520,7 +675,7 @@ try {
   const check = await browser.newContext({storageState: await context.storageState()});
   try {
     const home = await check.newPage();
-    await home.goto(url + '?pro=1&lang=en&building=101843289C');
+    await home.goto(url + '?geek=1&lang=en&building=101843289C');
     await ready(home);
     await home.selectOption('#colour-mode', 'evidence');
     await home.waitForFunction(() => document.querySelector('#map-legend').textContent.includes('width in points'));
@@ -760,7 +915,7 @@ try {
     outside.every((s) => s.startsWith('https://kartat.espoo.fi/') || s.startsWith('https://api.hel.fi/'))
   );
   console.log(
-    'Weekly walks, budget map colours, Pro scoring, workplaces, destinations and saved studies passed under the GitHub Pages project path in Finnish and English.'
+    'Weekly walks, both map colour modes, shared maps, Geek mode scoring, workplaces, destinations and saved studies passed under the GitHub Pages project path in Finnish and English.'
   );
 } finally {
   await browser.close();

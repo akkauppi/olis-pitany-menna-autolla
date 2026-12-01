@@ -610,6 +610,11 @@ export function cityMap(container, { districts, water, homes, cells, cellSize = 
     fit,
     zoom,
     focus,
+    viewport() {
+      if (factor === 1 && samePoint(centre, centreAtFit)) return null;
+      const c = camera();
+      return { point: [...centre], span: Math.min(c.w, c.h) / c.scale };
+    },
     destroy() {
       observer.disconnect();
       events.abort();

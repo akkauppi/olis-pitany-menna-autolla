@@ -199,7 +199,7 @@ function resultGroup(key, label, matches, onRoute, open) {
   return details;
 }
 
-export function recreationPanel(graphVersion, onRoute, initialActivity, onActivity) {
+export function recreationPanel(graphVersion, onRoute, initialActivity, onActivity, sharedRoute) {
   const panel = $('recreation'), results = $('recreation-results'), activity = $('shore-activity');
   $('recreation-title').textContent = t('Explore shore and park routes', 'Katso rantojen ja puistojen reitit');
   $('recreation-note').textContent = t('Choose a place to see the walk to its access point.', 'Valitse kohde, niin näet kävelyreitin sen kulkupisteeseen.');
@@ -233,6 +233,12 @@ export function recreationPanel(graphVersion, onRoute, initialActivity, onActivi
       if (selection !== current) return;
       current.places = recreationDistances(walks);
       display();
+      if (selection.route && panel.open) {
+        const { category, place } = selection.route;
+        const match = current.places.find(p => p.id === place && p.categories.includes(category) && p.endpoint);
+        if (match) onRoute(match, category, true);
+        selection.route = null;
+      }
     } catch {
       if (selection !== current) return;
       requested = null;
@@ -245,7 +251,11 @@ export function recreationPanel(graphVersion, onRoute, initialActivity, onActivi
     activity.value = selectedActivity;
     panel.hidden = !h;
     if ((current?.h ?? null) !== h) {
-      current = h ? { h, pin } : null;
+      current = h ? { h, pin, route: sharedRoute } : null;
+      if (current && sharedRoute) {
+        sharedRoute = null;
+        panel.open = true;
+      }
       results.replaceChildren();
     }
     if (current) current.activity = selectedActivity;
