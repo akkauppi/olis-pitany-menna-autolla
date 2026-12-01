@@ -1,7 +1,7 @@
 {
   "edition": "public-runtime-sha256/v1",
-  "contentId": "2b93fbb59bc617aed99d1ee43be34b68577e61327666af47ccc0af9d805ccb9e",
-  "baseCommit": "86d51e4da1bfe81d802ed6181c36f043478da951",
+  "contentId": "2de270e66ec8ab865072caabfd54b9946bdfc7ea412d599b5d7d59e278da4fed",
+  "baseCommit": "c7c097115300e3f5026425b14f4e5aa736d84e82",
   "dirtyRelevant": [],
   "sha256": {
     "atlas/address.js": "e2cf311f8704788f0db504dc7b5395091b2f3ecf8179823efad1d53f0a92ea4c",
@@ -28,7 +28,7 @@
     "atlas/walk-source.js": "3010ea955b858b4fa01bcf8bacd03191f5cb2c406a337ed1f83f35b9e636a807",
     "atlas/workplace-worker.js": "a8ff146d624bcde78ee47325fcb5fe696835865b7c125ce742801daec421b17d",
     "atlas/workplaces.js": "5c8e793464d190ae8791e875d23672672e0a8359c3942df1592f91c433484914",
-    "index.html": "bbe77dc7e2c0ddffc149ddfbe1eec5e5f5b012c524ad465099251a4cde278cc2",
+    "index.html": "997bc674f9fb2de0162b24aecb748bf6c2ddf6dbc6b41233e8a9cfcf9cb75e6f",
     "vendor/etmerc.js": "c2c05212d8aed05a2fa8021066a80fa445468223c6cd612e26c358ea2cb29609",
     "walks/access-population.js": "a6b9a95d23cb0f692fc6fb408f2f687ee84134bb178bc9c4dad98d091bacf18e",
     "walks/access-score.js": "c1ba244a2e25cb1f3509367bb685110f761394cb2dfd993ced7b000c5a480948",
@@ -39,7 +39,7 @@
     "walks/building-register.js": "972b57bf4915a8eff183711745e99a86c9c737f95cfdf3341b2fdeeb041f637d",
     "walks/city-access-view.js": "2d26538f2cc4baaf898634fafc2e7fbd0856fd3c966e180e735d1bba1604b0d5",
     "walks/city-access.js": "1a3c385dce792b690b4636f284955ec5e95b287d3b666b0c2476cce13d98149a",
-    "walks/city-app.js": "e7b8b873a079f11d410185a2eb68d9197b964390bd9338994646fd6045929672",
+    "walks/city-app.js": "99281a3c086068a4e663ad583523f256deb1f557dbd18a1121eb32e877d4ab9b",
     "walks/city-basemap.js": "50b7b4e55f4a49fedd58f3c8ebcb3950f6810e89999da9b6de3b8d807eb5dc89",
     "walks/city-data.js": "68b857e9e8ca356d33dce66ddc5572a79557837fb9435b300b781561e41357ed",
     "walks/city-map.js": "39a2804c1b365bf5cddb0dd070990b08fa51da23b2a9d0258a791940bc7b680d",
@@ -64,6 +64,6 @@
     "walks/style.css": "7556dfd738f16666919a59d0da980e550ed716050726e8c51b470f8454182183",
     "walks/weekly-view.js": "02a222cf9726fdacd367aac8904a193f3d25f3fb1ee88ed0ff41da420b41b112",
     "walks/weekly-walks.js": "10c29fc680a6fd515278d79ea9609b7a7a05ea55cab29a2ac0320686154afbe9",
-    "walks/weekly.css": "10671a371b1f2c8af4b29e3ac71a5ac5be65862fb1ca3251f07465be5866bb4f"
+    "walks/weekly.css": "945f30935a9c1f9f21045f32afa058e3bef99c3effb5ddbcd93569bb5d43f898"
   }
 }
