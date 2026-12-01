@@ -160,7 +160,7 @@ export function buildingInspector(housing, select, changed) {
       } else {
         const eligible = housing.residentialUseCodes.includes(b.useCode);
         add(
-          t('Residential score', 'Asumisen pisteytys'),
+          t('Housing sample', 'Asuntoaineisto'),
           !eligible
             ? t(
                 'Outside the residential principal-use classes',

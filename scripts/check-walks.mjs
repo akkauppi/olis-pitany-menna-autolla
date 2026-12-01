@@ -40,12 +40,79 @@ try {
   await mkdir(path.join(root, 'artifacts'), { recursive: true });
   const context = await browser.newContext({ locale: 'fi-FI', viewport: { width: 1440, height: 980 } });
   context.setDefaultTimeout(120000);
-  // An old research preference must not restore the binary cut-off on the public map.
+  const weeklyContext=await browser.newContext({locale:'en-US',viewport:{width:1360,height:900}});
+  try {
+    const page=await weeklyContext.newPage();
+    const errors=[];
+    page.on('pageerror',error=>errors.push(error.message));
+    await page.goto(url);
+    await ready(page);
+    const count=page.locator('#week-within-total');
+    const expectCount=value=>page.waitForFunction(n=>document.querySelector('#week-within-total').textContent===n,value);
+    await expectCount('83,412');
+    assert(await page.locator('#score-settings').isHidden());
+    assert(await page.locator('#export-score').isHidden());
+    assert(await page.locator('#area-button').isHidden());
+    const mapBlueMatches=expected=> {
+      const canvas=document.querySelector('#score-map canvas'), ctx=canvas.getContext('2d');
+      const pixels=ctx.getImageData(0,0,canvas.width,canvas.height).data;
+      for(let i=0;i<pixels.length;i+=4)
+        if(pixels[i]===48 && pixels[i+1]===71 && pixels[i+2]===173) return expected;
+      return !expected;
+    };
+    await page.waitForFunction(mapBlueMatches,true);
+    await page.locator('#week-range').press('Home');await expectCount('0');
+    await page.waitForFunction(mapBlueMatches,false);
+    await page.locator('#week-budget').fill('120');await page.locator('#week-budget').press('Tab');
+    await expectCount('83,412');
+    const moreRail=page.getByRole('button',{name:'Add one trip · Train, metro or tram'});
+    for(let i=0;i<3;i++) await moreRail.click();
+    await expectCount('38,292');
+    await page.getByRole('button',{name:'Kilometres',exact:true}).click();
+    await page.waitForFunction(()=>Number(document.querySelector('#week-budget').value)===9.6);
+    await expectCount('38,292');
+    await page.locator('#week-speed').fill('3');
+    await expectCount('38,292');
+    await page.getByRole('button',{name:'Minutes',exact:true}).click();
+    await page.waitForFunction(()=>Number(document.querySelector('#week-budget').value)===192);
+    await page.locator('#week-speed').fill('6');
+    await page.waitForFunction(()=>document.querySelector('#week-within-total').textContent!=='38,292');
+    await page.goto(url+'?building=101591241T');
+    await ready(page);
+    assert(await page.locator('#week-selected').isVisible());
+    assert.match(await page.locator('#home-dist').innerText(),/min.*m/);
+    const range=page.locator('#week-range');
+    await range.focus(); await range.press('Home');
+    await expectCount('0');
+    const bounds=await range.boundingBox();
+    await page.mouse.move(bounds.x+2,bounds.y+bounds.height/2);
+    await page.mouse.down();await page.mouse.move(bounds.x+bounds.width*.6,bounds.y+bounds.height/2);await page.mouse.up();
+    await page.waitForFunction(()=>Number(document.querySelector('#week-budget').value)>0);
+    const before=await count.innerText();
+    await page.reload();await ready(page);await expectCount(before);
+    await page.click('#version-link');await ready(page);
+    assert(await page.locator('#week-chart').isHidden());
+    assert(await page.locator('#profile').isVisible());
+    await page.click('#version-link');await ready(page);await expectCount(before);
+    await page.setViewportSize({width:390,height:844});
+    await page.selectOption('#language','fi');await ready(page);
+    assert.equal(await page.locator('html').getAttribute('lang'),'fi');
+    assert.equal(await page.locator('#week-editor').evaluate(d=>d.open),false);
+    assert(await page.locator('#week-chart').isVisible());
+    await page.locator('#week-editor summary').click();
+    await page.selectOption('#week-add','park');
+    await page.waitForFunction(()=>document.querySelector('#week-trips').textContent.includes('Puisto'));
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await page.click('#sites-mode');await page.locator('#week-chart').waitFor({state:'hidden'});
+    await page.click('#homes-mode');await page.locator('#week-chart').waitFor();
+    assert.deepEqual(errors,[]);
+  } finally {await weeklyContext.close();}
+  // Legacy scoring preferences continue to migrate in Pro.
   const savedContext = await browser.newContext({ locale: 'en-US' });
   savedContext.setDefaultTimeout(120000);
   try {
     const example = await savedContext.newPage();
-    await example.goto(url);
+    await example.goto(url + '?pro=1');
     await ready(example);
     await example.selectOption('#profile', 'family');
     await example.evaluate(() => {
@@ -53,13 +120,13 @@ try {
       const prefs = JSON.parse(localStorage.getItem('espoo-city-preferences-v2'));
       localStorage.removeItem('espoo-city-preferences-v2');
       const { primary, lowerSecondary, upperSecondary, ...rest } = prefs.weights;
-      localStorage.setItem(key, JSON.stringify({ ...prefs, rule: 'threshold', weights: { ...rest, school: 5 } }));
+      localStorage.setItem(key, JSON.stringify({ ...prefs, rule: 'smooth', weights: { ...rest, school: 5 } }));
     });
     for (const [id, expected] of [
       ['101591243V', '45.6'],
       ['101591241T', '44.8']
     ]) {
-      await example.goto(url + '?building=' + id);
+      await example.goto(url + '?pro=1&building=' + id);
       await ready(example);
       assert.equal(await example.inputValue('#profile'), 'family');
       assert.equal(await example.inputValue('#rule'), 'smooth');
@@ -68,7 +135,7 @@ try {
         'Mapped walking access · ' + expected + ' / 100'
       );
     }
-    await example.goto(url + '?building=101572353H');
+    await example.goto(url + '?pro=1&building=101572353H');
     await ready(example);
     await example.waitForSelector('.route-choice');
     assert.match(await example.locator('#home-description').innerText(), /Estimated first leg/);
@@ -128,7 +195,7 @@ try {
     assert.match(await example.locator('#map-title').innerText(), /250 m grid cell/i);
     // Check a real mixed tile and a tile without any Everyday scores at grid zoom.
     for (const [id, included, total] of [['1042483278',41,45], ['103254568H',0,2]]) {
-      await example.goto(url + '?building=' + id + '&lang=en');
+      await example.goto(url + '?pro=1&building=' + id + '&lang=en');
       await ready(example);
       await example.selectOption('#profile','everyday');
       await example.selectOption('#colour-mode','fixed');
@@ -145,7 +212,7 @@ try {
     }
     // A first visit on a phone exposes lookup and the map, with secondary choices one tap away.
     await example.setViewportSize({ width: 390, height: 844 });
-    await example.goto(url + '?lang=fi');
+    await example.goto(url + '?pro=1&lang=fi');
     await ready(example);
     assert.equal(await example.locator('#map-options').evaluate(el => el.open), false);
     assert.equal(await example.locator('#register-query').isVisible(), true);
@@ -182,6 +249,9 @@ try {
     await example.waitForFunction(() => document.querySelector('#rank-rows').childElementCount === 0);
     await example.goto(url + '?pro=1&building=101591241T');
     await ready(example);
+    await example.selectOption('#rule','threshold');
+    await example.waitForFunction(()=>document.querySelector('#summary-score').textContent.includes('9.5 / 100'));
+    await ready(example);
     assert.equal(await example.inputValue('#rule'), 'threshold');
     await example.locator('#rule-help-title').click();
     assert.match(await example.locator('#rule-threshold-help').innerText(), /firm maximum/);
@@ -198,9 +268,9 @@ try {
     await example.selectOption('#profile', 'everyday');
     assert.equal(await example.locator('#benchmark-preview').innerText(), fixedBenchmark);
     await example.waitForFunction(() => /41,7\s*%/.test(document.querySelector('#calc-rows tr')?.innerText));
-    await example.goto(url + '?building=101843289C&lang=fi');
+    await example.goto(url + '?pro=1&building=101843289C&lang=fi');
     await ready(example);
-    assert.equal(await example.locator('#rule-help').isHidden(), true);
+    assert.equal(await example.locator('#rule-help').isHidden(), false);
     assert.equal(await example.locator('#benchmark-preview').getAttribute('hidden'), null);
     await example.locator('#recreation-title').click();
     const parkRoute = example.locator('#route-choices button').filter({ hasText: 'Lähin tarkistettu puisto' });
@@ -263,7 +333,7 @@ try {
     await beach.click();
     await example.waitForFunction(() => document.querySelector('#site-detail').textContent.includes('asuntoa kävelyetäisyydellä'));
     assert.match(await example.locator('#summary-score').innerText(), /Matinkylän uimaranta/);
-    await example.goto(url + '?building=101119332X&lang=en');
+    await example.goto(url + '?pro=1&building=101119332X&lang=en');
     await ready(example);
     await example.locator('#recreation-title').click();
     await example.locator('#recreation-results summary').first().waitFor();
@@ -273,7 +343,7 @@ try {
       ['1010805264', 'Sorvalammen uimaranta', '643 m', '125 m walking lane'],
       ['101090006X', 'Myllyjärven uimaranta (etelä)', '687 m', '40 m of estimated walking'],
     ]) {
-      await example.goto(url + '?lang=en&building=' + home);
+      await example.goto(url + '?pro=1&lang=en&building=' + home);
       await ready(example);
       await example.locator('#recreation-title').click();
       await example.selectOption('#shore-activity', 'bathing');
@@ -312,7 +382,7 @@ try {
       await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
       return window.mapCamera;
     });
-  await p.goto(url);
+  await p.goto(url + '?pro=1');
   await ready(p);
   assert.equal(await p.locator('html').getAttribute('lang'), 'fi');
   const attribution = p.locator('.map-credits').filter({ has: p.getByText('© OpenStreetMap contributors', { exact: true }) });
@@ -342,8 +412,8 @@ try {
   await p.selectOption('#colour-mode', 'relative');
   await p.selectOption('#city-district', { label: 'Leppävaara' });
   await p.waitForFunction(() => document.querySelector('#home-list').options.length > 1);
-  assert.equal(await p.locator('#area-button').isVisible(), false);
-  assert.equal(await p.locator('#area-dialog').count(), 0);
+  assert.equal(await p.locator('#area-button').isVisible(), true);
+  assert.equal(await p.locator('#area-dialog').count(), 1);
   const proUrl = new URL(p.url());
   proUrl.searchParams.set('pro', '1');
   await p.goto(proUrl.href);
@@ -399,7 +469,7 @@ try {
   assert.equal(await p.getByRole('slider', { name: 'Bus stops', exact: true }).count(), 1);
   assert.equal(await p.getByRole('slider', { name: 'Rail, metro and tram' }).count(), 1);
   const inspection = await context.newPage();
-  await inspection.goto(url + '?lang=en');
+  await inspection.goto(url + '?pro=1&lang=en');
   await ready(inspection);
   await inspection.fill('#register-query', 'Bistervägen 8 A, 02150 Esbo');
   await inspection.click('#register-find');
@@ -428,7 +498,7 @@ try {
   const check = await browser.newContext({storageState: await context.storageState()});
   try {
     const home = await check.newPage();
-    await home.goto(url + '?lang=en&building=101843289C');
+    await home.goto(url + '?pro=1&lang=en&building=101843289C');
     await ready(home);
     await home.selectOption('#colour-mode', 'evidence');
     await home.waitForFunction(() => document.querySelector('#map-legend').textContent.includes('width in points'));
@@ -668,7 +738,7 @@ try {
     outside.every((s) => s.startsWith('https://kartat.espoo.fi/') || s.startsWith('https://api.hel.fi/'))
   );
   console.log(
-    'Walkability passed for both languages, two workplaces, weighted area scores, site editing, and a saved neighbourhood study under the GitHub Pages project path.'
+    'Weekly walks, budget map colours, Pro scoring, workplaces, destinations and saved studies passed under the GitHub Pages project path in Finnish and English.'
   );
 } finally {
   await browser.close();

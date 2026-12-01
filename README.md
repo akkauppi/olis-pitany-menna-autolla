@@ -2,9 +2,11 @@
 
 *Espoolainen hypoteesi, testattuna rakennus kerrallaan.*
 
-Kuinka pitkälle kotiovelta pääsee kävellen? Valitse espoolainen rakennus ja katso kävelyreitit ruokakauppaan, kirjastoon, eri kouluasteille ja joukkoliikenteeseen. Liikepaikkanäkymässä voit kysyä asian toisin päin: kuinka monta asuntoa on kävelyetäisyydellä kohteesta? [Avaa kartta suomeksi](https://akkauppi.github.io/olis-pitany-menna-autolla/?lang=fi)
+Kuinka paljon kävelisit viikossa eri puolilla Espoota? Valitse kohteet ja käyntikerrat, säädä kävelynopeutta ja siirrä viikkorajaa jakaumassa. Kartta näyttää, missä viikon kävelyt mahtuvat valitsemaasi aikaan tai matkaan. Hae osoite nähdäksesi reitit kotiovelta. [Avaa kartta suomeksi](https://akkauppi.github.io/olis-pitany-menna-autolla/?lang=fi)
 
-**Should’ve taken the car?** Explore everyday walks across Espoo. Find an address, choose a household profile, adjust the service weights or add up to two workplaces. Switch to Business locations to compare how many apartments can reach each site on foot. Selecting multiple sites counts each apartment once. [Open the map in English](https://akkauppi.github.io/olis-pitany-menna-autolla/?lang=en)
+**Should’ve taken the car?** Set your weekly trips and walking speed, then drag a time or distance budget across the histogram. The map shows the share of apartments within budget in each cell. Choose a home for its weekly total and one-way walks. [Open the map in English](https://akkauppi.github.io/olis-pitany-menna-autolla/?lang=en)
+
+The Pro view includes household profiles, service weights, score ranges, apartment percentiles, exports and neighbourhood studies. [Open Pro](https://akkauppi.github.io/olis-pitany-menna-autolla/?lang=en&pro=1)
 
 The bundled edition covers 37,576 residential buildings. It uses a directed walking network and reviewed locations for groceries, pharmacies, public libraries, three school stages and rail. Bus stops and day care have separate weights. Routing and scoring run in the browser, and the map picks Finnish or English from the browser language. [Scoring and data sources](docs/walkability.md) · [How the walking network was built](docs/atlas-workplaces.md) · [Attribution](THIRD_PARTY_NOTICES.md)
 

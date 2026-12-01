@@ -13,7 +13,7 @@ function contains(ring, [x, y]) {
   return inside;
 }
 const $ = (id) => document.getElementById(id);
-export function setupJobs(data, state, { save, point, onResult }) {
+export function setupJobs(data, state, { save, point, onResult, onApply }) {
   $('jobs-title').textContent = t(
     'Personalise with one or two workplaces',
     'Muokkaa pisteitä yhdellä tai kahdella työpaikalla'
@@ -69,8 +69,8 @@ export function setupJobs(data, state, { save, point, onResult }) {
           missing.join(', ') +
           ' · ' +
           t(
-            'no mapped walking vertex within 250 m. Personalised scores need a connected workplace or a zero weight.',
-            'ei kävelyverkon solmua 250 metrin säteellä. Pisteitä varten siirrä työpaikkaa tai valitse sen tärkeydeksi 0.'
+            'no mapped walking connection within 250 m. Choose a nearby entrance.',
+            'ei kävely-yhteyttä 250 metrin säteellä. Valitse läheinen sisäänkäynti.'
           );
       onResult(result, false);
     } catch (e) {
@@ -178,6 +178,7 @@ export function setupJobs(data, state, { save, point, onResult }) {
         feedback.textContent = t('Applied.', 'Käytössä.');
         save();
         update();
+        onApply?.(id);
       } catch (e) {
         feedback.textContent = e.message;
       }

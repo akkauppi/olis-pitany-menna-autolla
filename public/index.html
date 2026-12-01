@@ -13,6 +13,7 @@
     <link rel="preload" href="./fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="./atlas/style.css" />
     <link rel="stylesheet" href="./walks/style.css" />
+    <link rel="stylesheet" href="./walks/weekly.css" />
   </head>
   <body>
     <header class="mast">
@@ -29,6 +30,7 @@
             <option value="fi">FI</option>
             <option value="en">EN</option>
           </select>
+          <a id="version-link" hidden></a>
           <button id="method"><span id="method-label"></span></button><button id="area-button" class="export" hidden></button>
         </nav>
       </div>
@@ -53,6 +55,16 @@
                 <div id="register-matches"></div>
               </form>
               <div id="site-search-box" hidden></div>
+              <details id="week-editor" hidden>
+                <summary><strong id="week-editor-title"></strong><span id="week-editor-summary"></span></summary>
+                <div class="week-editor-body">
+                  <h3 id="week-trips-title"></h3>
+                  <div id="week-trips"></div>
+                  <label for="week-add" class="week-sr" id="week-add-label"></label><select id="week-add"></select>
+                  <label class="week-pace" for="week-speed"><span id="week-speed-label"></span><output id="week-speed-value" for="week-speed"></output></label>
+                  <input id="week-speed" type="range" min="2" max="8" step="0.1" value="4.8">
+                </div>
+              </details>
               <details id="map-options">
                 <summary><span id="options-label"></span><small id="options-current"></small></summary>
                 <div class="options-body">
@@ -123,6 +135,38 @@
                 </div>
                 <div class="score-metrics"><span id="summary-score"></span><span id="area-mean"></span></div>
               </div>
+              <section id="week-chart" aria-labelledby="week-chart-title" hidden>
+                <div class="week-chart-head"><h2 id="week-chart-title"></h2>
+                  <div id="week-units" role="group"><button id="week-unit-min" type="button"></button><button id="week-unit-km" type="button"></button></div>
+                </div>
+                <div class="week-chart-grid">
+                  <div id="week-chart-body">
+                    <div class="week-budget-row">
+                      <label for="week-budget" id="week-budget-label"></label>
+                      <span class="week-amount"><input id="week-budget" type="number" min="0" max="1000000" inputmode="decimal"><span id="week-budget-unit"></span></span><span id="week-axis-y"></span>
+                    </div>
+                    <div class="week-plot">
+                      <div class="week-y"><span id="week-ymax"></span><span>0</span></div>
+                      <div class="week-plot-inner">
+                        <div id="week-bars" role="img"></div>
+                        <div class="week-track">
+                          <i id="week-cutoff" aria-hidden="true"></i><i id="week-marker" hidden aria-hidden="true"></i>
+                          <input id="week-range" type="range" min="0" step="any" aria-describedby="week-chart-hint">
+                        </div>
+                        <div class="week-axis"><span>0</span><span id="week-tick-mid"></span><span id="week-tick-end"></span></div>
+                        <span id="week-tail" class="week-tail"></span>
+                      </div>
+                    </div>
+                    <div class="week-chart-notes"><span id="week-chart-hint"></span><strong id="week-selected" hidden></strong></div>
+                  </div>
+                  <p id="week-empty" hidden></p><span id="week-announcement" class="week-sr" role="status"></span>
+                  <div id="week-totals" role="group">
+                    <div><i class="week-dot within"></i><span id="week-within-label"></span><strong id="week-within-count"></strong><small id="week-within-total"></small></div>
+                    <div><i class="week-dot over"></i><span id="week-over-label"></span><strong id="week-over-count"></strong><small id="week-over-total"></small></div>
+                    <div><i class="week-dot missing"></i><span id="week-missing-label"></span><strong id="week-missing-count"></strong></div>
+                  </div>
+                </div>
+              </section>
               <div class="map-surface">
                 <div id="score-map"></div>
                 <div class="map-buttons">
@@ -134,6 +178,8 @@
                 <span>· Espoo · HSY ·</span><span id="water-credit"></span>
                 <a id="data-sources" href="./data-sources.html">Data and licences</a>
               </div>
+              <div id="week-map-key" hidden><span id="week-map-caption"></span><span>0%</span><i></i><span>100%</span></div>
+              <p id="week-cell" hidden></p>
               <div class="map-key">
                 <div class="key-setting">
                   <label for="colour-mode" id="colour-label"></label>

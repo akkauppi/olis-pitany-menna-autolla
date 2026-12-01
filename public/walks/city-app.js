@@ -17,6 +17,7 @@ import { colourKey, showRating } from './colour-key.js';
 import { cityMap } from './city-map.js';
 import { citySites } from './city-sites.js';
 import { routeOverlay, routeStyle, routeCategory } from './routes.js';
+import { setupWeek } from './weekly-view.js';
 import { setupJobs } from './jobs.js';
 import {
   $,
@@ -25,6 +26,7 @@ import {
   options,
   reading,
   settings,
+  proMode,
   profileControls,
   readingLink,
   tableHeader,
@@ -75,9 +77,12 @@ export async function startCity(picker) {
   const cells = groupHomes(homes),
     ids = new Map(homes.map((h, i) => [h.id, i]));
   const { state, save } = settings('espoo-city-settings', 'espoo-city-settings/espoo-homes-d8b521755bca5c91');
+  const weekly = !proMode;
+  if (weekly) state.mode = state.weeklyMode === 'sites' ? 'sites' : 'homes';
+  document.body.classList.toggle('weekly-public', weekly);
   state.recreationWeights ??= {};
   if (!['any', 'path', 'bathing'].includes(state.shoreActivity)) state.shoreActivity = 'any';
-  let recreationIndex = null, recreationError = false;
+  let recreationIndex = null, recreationError = false, recreationRevision = 0;
   // Keep homes in the stable archive order used by the worker and the map.
   const jobData = {
     origin: [0, 0],
@@ -159,7 +164,7 @@ export async function startCity(picker) {
       }
       if (hit.cellIndex != null) {
         const cell = cells[hit.cellIndex];
-        const scored = cell.indices.filter(i => homes[i].units > 0 && Number.isFinite(statistics.rows[i].result.recordedCandidateScore));
+        const scored = weekly ? cell.indices : cell.indices.filter(i => homes[i].units > 0 && Number.isFinite(statistics.rows[i].result.recordedCandidateScore));
         if (!scored.length) return;
         const i = scored.reduce(
           (best, i) =>
@@ -168,7 +173,7 @@ export async function startCity(picker) {
         );
         selectHome(i, false);
         gridSelected = true;
-        $('cell-calculation').open = true;
+        if (!weekly) $('cell-calculation').open = true;
         return;
       }
       anchor = hit.point;
@@ -222,7 +227,10 @@ export async function startCity(picker) {
     schedule();
   }
   function applyRecreation() {
-    if (recreationIndex) homes.forEach((h, i) => { h.recreation = recreationIndex(i, state.shoreActivity); });
+    if (recreationIndex) {
+      homes.forEach((h, i) => { h.recreation = recreationIndex(i, state.shoreActivity); });
+      recreationRevision++;
+    }
     if (pin?.recreationPlaces) pin.recreation = pinRecreation(pin.recreationPlaces, state.shoreActivity);
     if (recreationCategories.some(k=>state.recreationWeights[k]>0)) scoreKey = '';
     schedule();
@@ -244,8 +252,10 @@ export async function startCity(picker) {
     anchor = p;
     map.focus(p, z);
   }, changeShoreActivity);
+  const week = weekly ? setupWeek(homes,cells,state,schedule) : null;
   const jobs = setupJobs(jobData, state, {
     save,
+    onApply: week?.includeWorkplace,
     point: () => state.homePoint ?? null,
     onResult: (v, busy) => {
       jobResult = v;
@@ -253,8 +263,14 @@ export async function startCity(picker) {
       schedule();
     }
   });
+  if (weekly) {
+    $('week-editor').open = matchMedia('(min-width: 901px)').matches;
+    $('jobs-title').textContent = t('Workplaces','Työpaikat');
+    $('jobs-explain').textContent = t('Find your workplace by address or enter its coordinates.','Hae työpaikka osoitteella tai syötä sen koordinaatit.');
+    $('home-title').textContent = t('Walks from this home','Kävelymatkat tästä kodista');
+  }
   const showKey = colourKey(state, save, schedule, true);
-  const showAccessKey = setupAccessKey(state, save, schedule);
+  const showAccessKey = weekly ? null : setupAccessKey(state, save, schedule);
   let comparisonIndex = null;
   $('keep-comparison').onclick = () => { comparisonIndex = comparisonIndex === homeIndex ? null : homeIndex; schedule(); };
   options($('compare-district'), [['',t('Choose a district','Valitse kaupunginosa')], ...districts.districts.map(d=>[d.id,d.name])], '');
@@ -298,7 +314,7 @@ export async function startCity(picker) {
   reviewNote.className = 'explain';
   reviewNote.textContent = coverageNote;
   shoreControls.append(activityControl, reviewNote);
-  const syncProfile = profileControls(state, save, schedule, schedule, recreationLabels, shoreControls);
+  const syncProfile = weekly ? null : profileControls(state, save, schedule, schedule, recreationLabels, shoreControls);
   $('recreation-coverage').textContent = coverageNote;
   function nearby(p) {
     const candidates = [];
@@ -319,6 +335,9 @@ export async function startCity(picker) {
     if (district && !id) u.searchParams.set('district', district);
     else u.searchParams.delete('district');
     history.replaceState(null, '', u);
+    if (proMode) u.searchParams.delete('pro');
+    else u.searchParams.set('pro','1');
+    $('version-link').href=u;
   }
   function selectHome(i, focus) {
     gridSelected = false;
@@ -492,10 +511,10 @@ export async function startCity(picker) {
     if (recreationRoute?.home !== h) recreationRoute = null;
     const recreation = recreationRoute?.place;
     $('service-routes').hidden = !recreation;
-    const scoringOff = statistics.scenario.profile.status === 'invalid';
+    const scoringOff = !weekly && statistics.scenario.profile.status === 'invalid';
     const paths = recreation
       ? [{ key: recreationRoute.category, title: recreation.name, site: recreation.endpoint, distance: recreation.distanceMm }]
-      : scoringOff ? [] : items.filter(d => d.site && d.distance != null && d.distance >= 0 && (!d.workplace || d.weight > 0));
+      : scoringOff ? [] : items.filter(d => d.site && d.distance != null && d.distance >= 0 && (weekly ? week.prefs.trips[d.key] > 0 : !d.workplace || d.weight > 0));
     const useEntry = h && !pin;
     overlay.set(
       h && paths.length ? JSON.stringify([h.point, h.node, recreation?.id, paths.map(d => [d.key, d.site.point, d.distance])]) : null,
@@ -537,6 +556,23 @@ export async function startCity(picker) {
         'From the route endpoint to the mapped shoreline, in a straight line: ',
         'Reitin päätepisteestä kartan rantaviivaan linnuntietä: ') + Math.round(gap) + ' m.';
     }
+    updateHomeMenu(h);
+    const address = inspector.address(inspectedId);
+    $('drop-home').setAttribute('aria-pressed', String(placingHome));
+    const mapView = {
+      locations: [], reachable: null, selectedPoint: selected, selectedHomeId: inspectedId,
+      drop: placingHome, watersideSection: section, routes: visibleRoutes
+    };
+    if (weekly) {
+      const fields = week.render({sources:sources(),revision:recreationRevision,home:h,index:pin?null:homeIndex,
+        address,items,inspected:inspectedId,pinPending,cell:gridSelected && h ? h.cell : null});
+      $('district-access').hidden = $('area-denominator').hidden = true;
+      $('area-mean').hidden = !$('summary-score').textContent;
+      $('map-hint').textContent = placingHome ? t('Choose a point on the map.','Valitse piste kartalta.') : '';
+      readingLink(h ? 'home-reading' : inspectedId ? 'building-inspector' : null);
+      if (h) $('reading-link').textContent=t('See trips ↓','Katso matkat ↓');
+      return {...mapView,...fields};
+    }
     const selectedResult = h ? assessment(h, pin ? null : homeIndex).result : null;
     evidenceCalculation(items, selectedResult, state);
     const preview = $('benchmark-preview');
@@ -562,7 +598,6 @@ export async function startCity(picker) {
     evidenceCell(scoringOff || homeIndex === null ? null : cells[homes[homeIndex].cell], homes, statistics);
     const rating = accessRating(selectedResult,statistics.reference,state.colourMode);
     const selectedCell = gridSelected && homeIndex !== null ? cells[homes[homeIndex].cell] : null;
-    const address = inspector.address(inspectedId);
     $('map-title').textContent = inspectedId
       ? address || t('Selected building', 'Valittu rakennus')
       : selected ? t('Your test point', 'Oma testipiste') : t('Choose a home on the map', 'Valitse koti kartalta');
@@ -629,22 +664,6 @@ export async function startCity(picker) {
     if (h?.access?.kind === 'inferred') {
       $('home-description').textContent += ' · ' + t('Estimated first leg on mapped local access ways', 'Reitin alkuosa on arvioitu kartoitettuja tonttireittejä pitkin');
     }
-    const menu = [['', t('Choose a building on the map', 'Valitse rakennus kartalta')]];
-    if (state.homePoint) menu.push(['point', t('Your test point', 'Oma testipiste')]);
-    const names = shortlist.map((i) => inspector.address(homes[i].id) || homes[i].id);
-    const seen = new Set(), repeated = new Set();
-    for (const name of names) {
-      if (seen.has(name)) repeated.add(name);
-      seen.add(name);
-    }
-    shortlist.forEach((i, index) => {
-      const { id, units } = homes[i];
-      const label = names[index] + ' · ' + fmt(units) + ' ' + t('apartments', 'asuntoa');
-      menu.push([id, repeated.has(names[index]) ? label + ' · ' + id : label]);
-    });
-    $('home-list').hidden = $('home-list-label').hidden = menu.length === 1;
-    $('home-list').disabled = menu.length === 1;
-    options($('home-list'), menu, pin || pinPending ? 'point' : h?.id || '');
     tableHeader('home-head', [
       t('Type of place', 'Kohdetyyppi'),
       t('Nearest destination', 'Lähin kohde'),
@@ -665,21 +684,45 @@ export async function startCity(picker) {
           'Zoom in to choose an individual building.',
           'Lähennä karttaa, niin voit valita yksittäisen rakennuksen.'
         );
-    $('drop-home').setAttribute('aria-pressed', String(placingHome));
     return {
-      locations: [],
-      reachable: null,
-      selectedPoint: selected,
-      selectedHomeId: inspectedId,
-      drop: placingHome,
-      watersideSection: section,
-      routes: visibleRoutes
+      ...mapView,
+      colourScale:scoringOff ? null : {colour:result=>mapValue(result,state.colourMode,statistics.reference)},
+      individualPercentiles:state.colourMode === 'relative',
+      homeResult: i=>statistics.rows[i].result,
+      cellResult: i=>statistics.cells[i].scoredHomes,
+      tooltip: hit => {
+        if (scoringOff) return statusText(statistics.scenario.profile);
+        const i = hit.homeIndex;
+        if (i != null) {
+          const rating = accessRating(statistics.rows[i].result,statistics.reference,state.colourMode);
+          return homes[i].id+' · '+rating.primary+' · '+rating.secondary;
+        }
+        return hit.cellIndex == null ? '' : tileText(statistics.cells[hit.cellIndex]);
+      }
     };
+  }
+  function updateHomeMenu(h) {
+    const menu = [['', t('Choose a building on the map', 'Valitse rakennus kartalta')]];
+    if (state.homePoint) menu.push(['point', t('Your test point', 'Oma testipiste')]);
+    const names = shortlist.map((i) => inspector.address(homes[i].id) || homes[i].id);
+    const seen = new Set(), repeated = new Set();
+    for (const name of names) {
+      if (seen.has(name)) repeated.add(name);
+      seen.add(name);
+    }
+    shortlist.forEach((i, index) => {
+      const { id, units } = homes[i];
+      const label = names[index] + ' · ' + fmt(units) + ' ' + t('apartments', 'asuntoa');
+      menu.push([id, repeated.has(names[index]) ? label + ' · ' + id : label]);
+    });
+    $('home-list').hidden = $('home-list-label').hidden = menu.length === 1;
+    $('home-list').disabled = menu.length === 1;
+    options($('home-list'), menu, pin || pinPending ? 'point' : h?.id || '');
   }
   function render() {
     syncCustom();
-    updateScores();
-    syncProfile();
+    if (!weekly) updateScores();
+    syncProfile?.();
     const housing = state.mode === 'homes';
     $('homes-mode').setAttribute('aria-pressed', String(housing));
     $('sites-mode').setAttribute('aria-pressed', String(!housing));
@@ -697,31 +740,24 @@ export async function startCity(picker) {
     }
     $('register-search').hidden = !housing;
     $('site-search-box').hidden = housing;
+    if (!housing) $('map-title').closest('.score-cap').hidden = false;
+    const showWeek = weekly && housing;
+    document.body.classList.toggle('weekly-homes',showWeek);
+    $('week-editor').hidden = $('week-chart').hidden = $('week-map-key').hidden = !showWeek;
+    if (!showWeek) $('week-cell').hidden = true;
+    if (weekly) {
+      $('limit-label').textContent = t('Walking limit','Kävelymatkan raja');
+      $('options-current').textContent = housing ? $('city-district').selectedOptions[0]?.textContent : fmt(state.limit)+' m';
+    }
     const view = housing ? homeView() : sites.render();
-    $('colour-key').closest('.map-key').hidden = false;
-    if (housing) showAccessKey(statistics.reference, statistics.scenario.profile);
+    $('colour-key').closest('.map-key').hidden = showWeek;
+    if (showWeek) {
+      $('map-legend').textContent='';
+      $('legend-details').hidden=true;
+    } else if (housing) showAccessKey(statistics.reference, statistics.scenario.profile);
     else { showKey(view.colourScale,true); $('district-access').hidden = true; }
-    const scoringOff = housing && statistics.scenario.profile.status === 'invalid';
-    const scale = scoringOff ? null : housing ? {colour:r=>mapValue(r,state.colourMode,statistics.reference)} : view.colourScale;
-    map.update({
-      colourScale: scale,
-      mode: state.mode,
-      individualPercentiles: housing && state.colourMode === 'relative',
-      homeResult: i=>statistics.rows[i].result,
-      cellResult: i=>statistics.cells[i].scoredHomes,
-      tooltip: hit => {
-        if (scoringOff) return statusText(statistics.scenario.profile);
-        const i = hit.homeIndex;
-        if (i != null) {
-          const rating = accessRating(statistics.rows[i].result,statistics.reference,state.colourMode);
-          return homes[i].id+' · '+rating.primary+' · '+rating.secondary;
-        }
-        return hit.cellIndex == null ? '' : tileText(statistics.cells[hit.cellIndex]);
-      },
-      routes: [],
-      ...view
-    });
-    if (state.restoreNotice) $('map-hint').textContent = t('Invalid saved scoring settings. Restored the Everyday defaults.','Virheelliset tallennetut pisteasetukset. Arjen oletusasetukset palautettiin.');
+    map.update({ mode: state.mode, routes: [], ...view });
+    if (!weekly && state.restoreNotice) $('map-hint').textContent = t('Invalid saved scoring settings. Restored the Everyday defaults.','Virheelliset tallennetut pisteasetukset. Arjen oletusasetukset palautettiin.');
     if (message) $('map-hint').textContent = message;
     if (recreationError) $('map-hint').textContent = t('Reviewed recreation walks could not be loaded. Reload to retry.', 'Virkistyskohteiden matkoja ei voitu ladata. Yritä uudelleen lataamalla sivu.');
     if (customError)
@@ -729,6 +765,12 @@ export async function startCity(picker) {
         'Could not calculate walking access to your places.',
         'Omien kohteiden saavutettavuutta ei voitu laskea.'
       );
+    if (weekly) {
+      $('export-score').hidden = housing;
+      $('export-score').textContent = t('Export destinations ↓','Lataa kohteet ↓');
+      document.body.dataset.ready='true';
+      return;
+    }
     $('export-score').disabled = jobPending || customPending || pinPending || !['complete','bounded'].includes(statistics.city.status);
   }
   function clearSelection() {
@@ -775,6 +817,7 @@ export async function startCity(picker) {
   $('homes-mode').onclick = () => {
     sites.cancel();
     state.mode = 'homes';
+    if (weekly) state.weeklyMode = 'homes';
     if (inspectedId) rememberPlace(inspectedId);
     message = '';
     save();
@@ -783,6 +826,7 @@ export async function startCity(picker) {
   $('sites-mode').onclick = () => {
     placingHome = false;
     state.mode = 'sites';
+    if (weekly) state.weeklyMode = 'sites';
     rememberPlace(null, anchor ? districtFor(anchor)?.id : null);
     message = '';
     save();
@@ -831,6 +875,11 @@ export async function startCity(picker) {
     source.timestamp.slice(0, 10) + ' · ' + t('Destination review', 'Kohteiden tarkistus') + ' ' +
     source.publicSources.destinationReview.reviewed;
   $('export-score').onclick = async () => {
+    if (weekly) {
+      try { download({schema:'espoo-destinations/v1', provenance:metadata, ...await sites.export()}); }
+      catch { message=t('Export failed. Try again.','Vienti epäonnistui. Yritä uudelleen.'); schedule(); }
+      return;
+    }
     syncCustom(); updateScores();
     if (jobPending || customPending || pinPending || statistics.calculating || !['complete','bounded'].includes(statistics.city.status)) return;
     $('export-score').disabled = true;

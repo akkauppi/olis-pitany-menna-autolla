@@ -493,7 +493,7 @@ export function cityMap(container, { districts, water, homes, cells, cellSize = 
       } else {
         const cell = indices.get(key(tileX(point[0]), tileY(point[1])));
         if (cell?.index >= 0 && (view.mode === 'sites' ||
-            (view.colourScale && Number.isFinite(view.cellResult(cell.index).recordedCandidateMean)))) result.cellIndex = cell.index;
+            (view.cellSelectable ? view.cellSelectable(cell.index) : view.colourScale && Number.isFinite(view.cellResult(cell.index).recordedCandidateMean)))) result.cellIndex = cell.index;
       }
     }
     return result;

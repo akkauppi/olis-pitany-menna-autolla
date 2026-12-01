@@ -3,7 +3,7 @@ import { t } from '../atlas/i18n.js';
 import { serviceGroups, groupStations } from '../atlas/service-catalogue.js';
 import { makeColourScale } from './colour-scale.js';
 import { cityCatchments } from '../atlas/workplaces.js';
-import { $, fmt, labels, options, tableHeader, rowInto, destinationName, readingLink } from './controls.js';
+import { proMode, $, fmt, labels, options, tableHeader, rowInto, destinationName, readingLink } from './controls.js';
 
 // Catchments share the worker's compact origin index. A newer request supersedes an old result.
 export function citySites(homes, osm, state, save, changed, focus, changeShoreActivity) {
@@ -254,7 +254,7 @@ export function citySites(homes, osm, state, save, changed, focus, changeShoreAc
       };
       label.append(
         check,
-        ' ' + t('Include placed sites in residential scores', 'Käytä lisättyjä kohteita asumisen pisteissä')
+        ' ' + (proMode ? t('Include placed sites in residential scores', 'Käytä lisättyjä kohteita asumisen pisteissä') : t('Use these places in My week','Käytä näitä kohteita omassa viikossa'))
       );
       $('portfolio').append(document.createElement('br'), label);
     }

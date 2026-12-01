@@ -1,6 +1,16 @@
-# How Espoo on foot scores a walk
+# Walking times and accessibility in Espoo
 
-The current Espoo map evaluates personal preferences and the fixed Everyday benchmark with the same building scorer. The validation report gives the measured effects of missing routes, coverage evidence and simultaneous preference changes. The earlier research memo documents the first public map and its historical comparison scale. [Current validation and replay](validation/README.md) · [Historical scoring memo](espoo-scoring-research-memo.md)
+## Weekly walks
+
+The public city map starts with three grocery visits and two visits to the nearest train, metro or tram stop per week, a walking speed of 4.8 km/h and a 120-minute weekly budget. Each visit uses twice the measured outbound walking distance. The weekly distance is the sum of those round trips. Weekly minutes equal kilometres × 60 / walking speed in km/h. Public transport journeys include only the walk between home and the stop.
+
+The histogram counts registered apartments with a route for every active trip. It shows missing routes separately. The last bar collects walks beyond the labelled axis limit. Buildings and apartments on the budget line count as within budget. Each 250 m cell shows the share of its apartments with complete routes that fit the budget. A selected building or test pin uses the same calculation. Pins add no apartments to the distribution.
+
+Switching units converts the budget. Changing speed keeps the budget in the displayed unit. Trip counts, speed, unit and budget are stored in the browser independently of Pro score weights.
+
+## Pro scoring
+
+The Pro city map evaluates personal preferences and the fixed Everyday benchmark with the same building scorer. The validation report gives the measured effects of missing routes, coverage evidence and simultaneous preference changes. The earlier research memo documents the first public map and its historical comparison scale. [Current validation and replay](validation/README.md) · [Historical scoring memo](espoo-scoring-research-memo.md)
 
 ## Residential locations
 
