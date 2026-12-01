@@ -24,7 +24,7 @@ The histogram counts registered apartments with a route for every active trip. I
 
 Switching units converts the budget. Changing speed keeps the budget in the displayed unit. Trip counts, pace, unit, budget and map colours are stored in the browser independently of Geek mode score weights.
 
-**Share map** creates a link to the current weekly map or destination view. It records the map position, selection and settings. The default week only needs `?week=rail-two&lang=en`. Custom weeks encode the trips with positive counts. When a shared view uses a personal workplace, placed destination or test point, its location travels in the link. **Include all saved places and weekly trips** also carries unused workplaces and places, their inclusion setting, and the saved custom trip counts behind an example week. Shared maps open separately from the recipient’s saved settings. **My own map** returns to them.
+**Share map** creates a link to the current weekly map or destination view. It records the map position, selection and settings. The default week only needs `?week=rail-two&lang=en`. Custom weeks encode the trips with positive counts. When a shared view uses a personal workplace, placed destination or test point, its location travels in the link. **Include all saved places and weekly trips** also carries unused workplaces and places, their inclusion setting, and the saved custom trip counts behind an example week. Shared maps open separately from the recipient’s saved settings. The header logo opens the recipient’s saved map.
 
 ## Scoring in Geek mode
 

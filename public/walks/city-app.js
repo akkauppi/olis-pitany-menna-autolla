@@ -274,10 +274,9 @@ export async function startCity(picker) {
       route: recreationRoute ? recreationRoute.category + ':' + recreationRoute.place.id : overlay.filter
     }, full), shared);
     if (shared) {
-      const mine = $('my-map-link');
-      mine.textContent = t('My own map', 'Oma kartta');
-      mine.href = '?lang=' + lang;
-      mine.hidden = false;
+      const brand = $('brand');
+      brand.href = '?lang=' + lang;
+      brand.ariaLabel = t('Espoo on foot · Home', 'Espoo jalan · Etusivu');
     }
     $('jobs-title').textContent = t('Workplaces','Työpaikat');
     $('jobs-explain').textContent = t('Find your workplace by address or enter its coordinates.','Hae työpaikka osoitteella tai syötä sen koordinaatit.');

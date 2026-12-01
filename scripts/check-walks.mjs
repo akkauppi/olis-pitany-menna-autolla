@@ -217,7 +217,8 @@ try {
     await to.click('#share-close');
     await to.selectOption('#week-profile','daycare');
     assert.equal(await to.evaluate(() => JSON.stringify({...localStorage})), saved);
-    await to.click('#my-map-link'); await ready(to);
+    await to.getByRole('link',{name:'Espoo jalan · Etusivu'}).click(); await ready(to);
+    assert.equal(new URL(to.url()).search, '?lang=fi');
     assert.equal(await to.locator('#week-profile').inputValue(),'school');
 
     await from.click('#share-close');

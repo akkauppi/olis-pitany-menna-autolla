@@ -650,15 +650,10 @@
   }
 }
 
-.map-share-actions {
+#share-map {
   position: absolute;
   top: 10px;
   left: 10px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.map-share-actions :is(button, a) {
   padding: 6px 10px;
   border: 1px solid var(--ink);
   border-radius: 4px;
